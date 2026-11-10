@@ -14,8 +14,7 @@ import {
   Plus,
   TrendingUp,
   UserRoundPlus,
-  Sparkles,
-  ImagePlus,
+  Image as ImageIcon,
   Wand2,
   Download,
 } from 'lucide-react';
@@ -317,7 +316,7 @@ export const MarketingPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             <div className="lg:col-span-5 space-y-6">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/80 dark:bg-indigo-500/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-300">
-                <Sparkles className="h-3 w-3" />
+                <ImageIcon className="h-3 w-3" />
                 New · AI Image Studio
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.1]">
@@ -327,12 +326,12 @@ export const MarketingPage: React.FC = () => {
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-                Describe the shot you need, or upload a product photo as a reference. Image Studio turns it into polished product imagery and mockups in seconds.
+                Describe the shot you need and Image Studio turns it into polished product imagery and mockups in seconds.
               </p>
               <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
                 {[
                   '10 free generations every day',
-                  'Reference images for product mockups',
+                  'Multiple styles and aspect ratios',
                   'Private history and instant downloads',
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
@@ -363,7 +362,7 @@ export const MarketingPage: React.FC = () => {
                     <div className="flex items-center justify-between border-b border-slate-200/70 dark:border-white/10 pb-3">
                       <div className="flex items-center gap-2">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
-                          <Sparkles className="h-3.5 w-3.5" />
+                          <ImageIcon className="h-3.5 w-3.5" />
                         </span>
                         <div>
                           <p className="text-xs font-bold text-slate-900 dark:text-slate-100">Image Studio</p>
@@ -401,15 +400,6 @@ export const MarketingPage: React.FC = () => {
                               {ratio}
                             </span>
                           ))}
-                        </div>
-                        <div className="flex items-center gap-2 rounded-lg border border-dashed border-slate-300/80 dark:border-white/15 p-1.5">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-indigo-100 to-sky-100 text-indigo-500 dark:from-indigo-500/20 dark:to-sky-500/20 dark:text-indigo-300">
-                            <ImagePlus className="h-3.5 w-3.5" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[8px] font-semibold text-slate-700 dark:text-slate-300">Reference image</p>
-                            <p className="text-[7px] text-slate-400">Product or logo</p>
-                          </div>
                         </div>
                         <NavLink
                           to="/login"

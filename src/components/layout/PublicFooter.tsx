@@ -13,7 +13,7 @@ export const PublicFooter: React.FC = () => {
             <div className="w-8 h-8 flex items-center justify-center text-white font-bold">
               <img src={MY_BUSINESS_OS_ICON} alt={PLATFORM_NAME} className="w-full h-full object-contain" />
             </div>
-            <span className="text-lg font-bold text-white">{PLATFORM_NAME}</span>
+            <span className="text-lg font-bold text-white">My Business <span className="text-[#22D3EE]">OS</span></span>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
             The complete operating system for modern business teams. Bookings, POS, Orders, Invoices, Inventory, and CRM in one platform.

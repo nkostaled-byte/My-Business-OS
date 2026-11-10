@@ -429,7 +429,6 @@ export const api = {
     style?: string;
     background?: string;
     aspectRatio?: string;
-    referenceImageData?: string;
     assetType?: 'product' | 'service';
     purpose?: 'product' | 'service' | 'gallery';
   }): Promise<ApiResponse<{ imageData: string; approvalToken: string; expiresIn: number }>> {
@@ -460,7 +459,6 @@ export const api = {
     style: string;
     aspectRatio: string;
     requestId: string;
-    referenceImageData?: string;
   }): Promise<ApiResponse<{ generation: ImageStudioGeneration; usage: ImageStudioUsage }>> {
     return this.post(API.imageStudio.generate, data, { timeoutMs: 120_000 });
   },
