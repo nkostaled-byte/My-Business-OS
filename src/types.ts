@@ -54,8 +54,12 @@ export interface Booking {
   bookingCode: string;
   clientName: string;
   clientPhone?: string;
+  serviceId?: string;
   serviceName: string;
+  staffId?: string;
   staffName?: string;
+  durationMinutes?: number;
+  startTime?: string;
   date: string;
   time: string;
   status: BookingStatus;
@@ -74,6 +78,12 @@ export interface Product {
   imageUrl?: string;
   status: 'in-stock' | 'low-stock' | 'out-of-stock';
   displayOnWebsite?: boolean;
+  /** Website only: canonical URL segment (/product/<slug>). Never derive it from the name. */
+  slug?: string | null;
+  /** Website only: long copy used on the product page and in structured data. */
+  description?: string;
+  /** Website only: bullet list of what the arrangement includes. */
+  whatsIncluded?: string[];
 }
 
 export interface Service {
@@ -98,6 +108,7 @@ export interface Customer {
   ordersCount: number;
   lastVisit?: string;
   avatarUrl?: string;
+  notes?: string | null;
 }
 
 export interface InventoryItem {

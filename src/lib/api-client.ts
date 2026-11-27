@@ -423,6 +423,32 @@ export const api = {
     return this.del('/api/upload', { params: { key } });
   },
 
+  /**
+   * Start one site build covering every pending edit.
+   * POST /api/publish
+   */
+  async publishSite(): Promise<
+    ApiResponse<{ publishedAt?: string; skipped?: boolean; reason?: string; lastPublishedAt?: string }>
+  > {
+    return this.post('/api/publish', {});
+  },
+
+  /**
+   * Whether to show the publish control, and whether the site is stale.
+   * GET /api/publish
+   */
+  async getPublishStatus(): Promise<
+    ApiResponse<{
+      hasWebsite: boolean;
+      siteUrl: string;
+      configured: boolean;
+      lastPublishedAt: string | null;
+      hasUnpublishedChanges: boolean;
+    }>
+  > {
+    return this.get('/api/publish');
+  },
+
   async generateProductImage(data: {
     prompt: string;
     productName?: string;

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
@@ -6,9 +6,17 @@ import { Modal } from '../components/common/Modal';
 import { EmptyState } from '../components/common/EmptyState';
 import { MotionCard } from '../components/common/MotionCard';
 import { ImageUploadInput } from '../components/common/ImageUploadInput';
-import { Package, Plus, Edit3, Trash2, Search, Hash, Wand2, Loader2 } from 'lucide-react';
+import { Package, Plus, Edit3, Trash2, Search, Hash, Wand2, Loader2, UploadCloud } from 'lucide-react';
 import api from '../lib/api-client';
 import type { Product } from '../types';
+
+interface PublishStatus {
+  hasWebsite: boolean;
+  siteUrl: string;
+  configured: boolean;
+  lastPublishedAt: string | null;
+  hasUnpublishedChanges: boolean;
+}
 
 export const ProductsPage: React.FC = () => {
   const { products, addProduct, updateResource, deleteResource } = useData();
@@ -20,6 +28,51 @@ export const ProductsPage: React.FC = () => {
   const [deleting, setDeleting] = useState<string | null>(null);
   const uploadedKeyRef = useRef<string | null>(null);
 
+  // Publish gate. Saves only touch Supabase; the live site rebuilds when this
+  // button is pressed, so a session of edits costs one deploy.
+  const [publishStatus, setPublishStatus] = useState<PublishStatus | null>(null);
+  const [publishing, setPublishing] = useState(false);
+
+  const refreshPublishStatus = useCallback(async () => {
+    try {
+      const result = await api.getPublishStatus();
+      if (result.success && result.data) setPublishStatus(result.data);
+    } catch {
+      // Status is cosmetic; never block the page on it.
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPublishStatus();
+  }, [refreshPublishStatus]);
+
+  const handlePublish = async () => {
+    if (publishing) return;
+    setPublishing(true);
+    try {
+      const result = await api.publishSite();
+      if (result.success) {
+        const skipped = result.data?.skipped;
+        addToast({
+          title: skipped ? 'Build already running' : 'Publishing',
+          message: skipped
+            ? 'A build started moments ago. Your changes will appear shortly.'
+            : 'Your site is rebuilding. Changes appear in about a minute.',
+          type: 'success',
+        });
+        await refreshPublishStatus();
+      } else {
+        addToast({
+          title: 'Publish failed',
+          message: result.error || 'Could not start the build.',
+          type: 'error',
+        });
+      }
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   // Form State
   const [name, setName] = useState('');
   const [category, setCategory] = useState('');
@@ -29,6 +82,9 @@ export const ProductsPage: React.FC = () => {
   const [stock, setStock] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [displayOnWebsite, setDisplayOnWebsite] = useState(false);
+  const [slug, setSlug] = useState('');
+  const [description, setDescription] = useState('');
+  const [whatsIncluded, setWhatsIncluded] = useState('');
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [aiStyle, setAiStyle] = useState('Clean studio product photography');
@@ -56,6 +112,17 @@ export const ProductsPage: React.FC = () => {
     return `${clean}-${suffix}`;
   };
 
+  // Only ever used for new products. An existing product's slug is its live URL,
+  // so editing a name must not touch it.
+  const slugify = (value: string): string =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const includeLines = (value: string): string[] =>
+    value.split('\n').map((line) => line.trim()).filter(Boolean);
+
   const resetForm = () => {
     setName('');
     setCategory('');
@@ -65,6 +132,9 @@ export const ProductsPage: React.FC = () => {
     setStock('');
     setImageUrl('');
     setDisplayOnWebsite(false);
+    setSlug('');
+    setDescription('');
+    setWhatsIncluded('');
   };
 
   const closeModal = () => {
@@ -147,6 +217,9 @@ export const ProductsPage: React.FC = () => {
     setStock(String(product.stock));
     setImageUrl(product.imageUrl || '');
     setDisplayOnWebsite(product.displayOnWebsite || false);
+    setSlug(product.slug || '');
+    setDescription(product.description || '');
+    setWhatsIncluded((product.whatsIncluded || []).join('\n'));
     setIsModalOpen(true);
   };
 
@@ -164,10 +237,14 @@ export const ProductsPage: React.FC = () => {
         stock: parseInt(stock, 10) || 0,
         imageUrl: imageUrl || undefined,
         displayOnWebsite,
+        slug: slug.trim() || null,
+        description: description.trim(),
+        whatsIncluded: includeLines(whatsIncluded),
       } as Partial<Product>);
       if (success) {
         addToast({ title: 'Product Updated', message: `"${name}" has been updated.`, type: 'success' });
         uploadedKeyRef.current = null;
+        refreshPublishStatus();
         closeModal();
       } else {
         addToast({ title: 'Update Failed', message: 'Could not update the product.', type: 'error' });
@@ -183,10 +260,14 @@ export const ProductsPage: React.FC = () => {
         stock: parseInt(stock, 10) || 0,
         imageUrl: imageUrl || undefined,
         displayOnWebsite,
+        slug: slug.trim() || slugify(name),
+        description: description.trim(),
+        whatsIncluded: includeLines(whatsIncluded),
       });
       if (result) {
         addToast({ title: 'Product Added', message: `"${name}" is now in your catalog.`, type: 'success' });
         uploadedKeyRef.current = null;
+        refreshPublishStatus();
         closeModal();
       } else {
         addToast({ title: 'Failed to Add Product', message: 'Could not save the product.', type: 'error' });
@@ -200,6 +281,7 @@ export const ProductsPage: React.FC = () => {
     const success = await deleteResource('products', id);
     if (success) {
       addToast({ title: 'Product Deleted', message: `"${productName}" has been removed.`, type: 'success' });
+      refreshPublishStatus();
     } else {
       addToast({ title: 'Delete Failed', message: 'Could not delete the product.', type: 'error' });
     }
@@ -222,17 +304,62 @@ export const ProductsPage: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             Manage retail products, stock levels, and pricing.
           </p>
+          {publishStatus?.hasWebsite && (
+            <p className="text-[11px] mt-1 text-slate-400 dark:text-slate-500">
+              {!publishStatus.configured
+                ? 'Publishing is not connected for this site yet.'
+                : publishStatus.hasUnpublishedChanges
+                  ? 'Unpublished changes — your live site updates after you publish.'
+                  : publishStatus.lastPublishedAt
+                    ? `Live site last published ${new Date(publishStatus.lastPublishedAt).toLocaleString()}`
+                    : 'Not published yet'}
+            </p>
+          )}
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Product</span>
-        </motion.button>
+        <div className="flex flex-wrap items-center gap-2">
+          {publishStatus?.hasWebsite && (
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handlePublish}
+              disabled={publishing || !publishStatus.configured}
+              title={
+                publishStatus.configured
+                  ? 'Build the site once with every pending change'
+                  : 'No deploy hook is configured for this account.'
+              }
+              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                publishStatus.hasUnpublishedChanges && publishStatus.configured
+                  ? 'text-white bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20'
+                  : 'text-slate-700 dark:text-slate-200 glass-subtle'
+              }`}
+            >
+              {publishing ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <UploadCloud className="w-4 h-4" />
+              )}
+              <span>
+                {publishing
+                  ? 'Publishing…'
+                  : publishStatus.hasUnpublishedChanges
+                    ? 'Publish changes'
+                    : 'Published'}
+              </span>
+            </motion.button>
+          )}
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={openAddModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Product</span>
+          </motion.button>
+        </div>
       </div>
 
       <div className="relative max-w-sm">
@@ -388,6 +515,25 @@ export const ProductsPage: React.FC = () => {
             />
           </div>
 
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Website URL slug
+            </label>
+            <div className="flex items-center gap-1 rounded-xl glass-subtle px-3.5 py-2">
+              <span className="text-[11px] text-slate-400 shrink-0">/product/</span>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => setSlug(e.target.value)}
+                placeholder={editingProduct ? undefined : 'generated from the name'}
+                className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 dark:text-slate-100 font-mono focus:outline-hidden"
+              />
+            </div>
+            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+              This is the page's address in Google. Leave it alone on a live product, or the old link stops working.
+            </p>
+          </div>
+
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
@@ -454,6 +600,40 @@ export const ProductsPage: React.FC = () => {
             <Wand2 className="w-3.5 h-3.5" />
             Create with Image AI
           </button>
+
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+              <span className="text-[10px] uppercase tracking-wider text-slate-400">Website listing</span>
+              <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Description
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={3}
+                placeholder="What the customer is buying, in the florist's own words. Used on the product page and in search results."
+                className="w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 resize-y"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                What's included
+              </label>
+              <textarea
+                value={whatsIncluded}
+                onChange={(e) => setWhatsIncluded(e.target.value)}
+                rows={4}
+                placeholder={'One item per line, e.g.\n50 fresh long-stemmed roses\nDelicate gypsophila accents\nSignature wrap & ribbon'}
+                className="w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 resize-y"
+              />
+            </div>
+          </div>
 
           <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <input
