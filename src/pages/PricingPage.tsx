@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import { PRICING_PLANS, type PricingPlan } from '../data/pricingData';
+import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
 import { api, getStoredToken } from '../lib/api-client';
 import {
   Check,
@@ -111,26 +112,6 @@ export const PricingPage: React.FC = () => {
     },
   ];
 
-  const comparisonRows = [
-    { feature: 'Orders', free: true, starter: true, business: true, professional: true },
-    { feature: 'Customers (CRM)', free: true, starter: true, business: true, professional: true },
-    { feature: 'Bookings & Appointments', free: true, starter: true, business: true, professional: true },
-    { feature: 'Overview Dashboard', free: true, starter: true, business: true, professional: true },
-    { feature: 'Products & Services Catalog', free: false, starter: true, business: true, professional: true },
-    { feature: 'POS', free: false, starter: true, business: true, professional: true },
-    { feature: 'Contact Forms', free: false, starter: true, business: true, professional: true },
-    { feature: 'Basic Analytics', free: true, starter: true, business: true, professional: true },
-    { feature: 'Online Bookings & E-Commerce', free: false, starter: false, business: true, professional: true },
-    { feature: 'Team Members & Staff Access', free: false, starter: false, business: true, professional: true },
-    { feature: 'Invoices & PDFs', free: false, starter: false, business: true, professional: true },
-    { feature: 'Website Manager & Custom Branding', free: false, starter: false, business: true, professional: true },
-    { feature: 'Gallery & Reviews', free: false, starter: false, business: true, professional: true },
-    { feature: 'Reports & Exports', free: false, starter: false, business: true, professional: true },
-    { feature: 'Inventory Tracking', free: false, starter: false, business: false, professional: true },
-    { feature: 'Advanced Analytics', free: false, starter: false, business: false, professional: true },
-    { feature: 'Priority Support', free: false, starter: false, business: false, professional: true },
-  ];
-
   return (
     <div className="py-12 sm:py-16 selection:bg-indigo-100 selection:text-indigo-900 relative">
       {/* Background Glow */}
@@ -209,7 +190,7 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div id="pricing-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div id="pricing-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
             const billingText = isYearly ? plan.yearlyBillingText : plan.monthlyBillingText;
@@ -331,7 +312,7 @@ export const PricingPage: React.FC = () => {
               Compare plans
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Complete capability breakdown across all Business OS tiers.
+              Complete capability breakdown across all My Business OS tiers.
             </p>
           </div>
 
@@ -340,17 +321,18 @@ export const PricingPage: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-xs font-bold text-slate-900 dark:text-white">
-                    <th className="py-5 px-6 sm:px-8 w-2/5">Features</th>
-                    <th className="py-5 px-4 text-center w-[15%]">Free</th>
-                    <th className="py-5 px-4 text-center w-[15%]">Starter</th>
-                    <th className="py-5 px-4 text-center w-[15%]">Business</th>
-                    <th className="py-5 px-4 text-center w-[15%] text-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30">
-                      Professional
+                    <th className="py-5 px-6 sm:px-8 w-[30%]">Features</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Free</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Starter</th>
+                    <th className="py-5 px-4 text-center w-[14%] text-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30">
+                      Growth
                     </th>
+                    <th className="py-5 px-4 text-center w-[14%]">Business</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Professional</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
-                  {comparisonRows.map((row, idx) => (
+                  {PRICING_COMPARISON_ROWS.map((row, idx) => (
                     <tr
                       key={idx}
                       className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors"
@@ -372,6 +354,13 @@ export const PricingPage: React.FC = () => {
                           <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
                         )}
                       </td>
+                      <td className="py-4 px-4 text-center bg-indigo-50/20 dark:bg-indigo-950/10">
+                        {row.growth ? (
+                          <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
+                        ) : (
+                          <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
+                        )}
+                      </td>
                       <td className="py-4 px-4 text-center">
                         {row.business ? (
                           <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
@@ -379,7 +368,7 @@ export const PricingPage: React.FC = () => {
                           <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
                         )}
                       </td>
-                      <td className="py-4 px-4 text-center bg-indigo-50/20 dark:bg-indigo-950/10">
+                      <td className="py-4 px-4 text-center">
                         {row.professional ? (
                           <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
                         ) : (

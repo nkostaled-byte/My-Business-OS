@@ -5,7 +5,8 @@ import { useToast } from '../context/ToastContext';
 import { Order, OrderStatus } from '../types';
 import { DataTable, Column } from '../components/common/DataTable';
 import { Modal } from '../components/common/Modal';
-import { ShoppingBag, Eye, Plus, Trash2 } from 'lucide-react';
+import { hasFeature } from '../config/plans';
+import { ShoppingBag, Eye, Plus, Trash2, Sparkles } from 'lucide-react';
 
 type OrderLineItem = {
   description: string;
@@ -16,7 +17,7 @@ type OrderLineItem = {
 };
 
 export const OrdersPage: React.FC = () => {
-  const { orders, products, services, addOrder, updateResource, refreshResource } = useData();
+  const { orders, products, services, addOrder, updateResource, refreshResource, plan } = useData();
   const { addToast } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -108,7 +109,11 @@ export const OrdersPage: React.FC = () => {
   const nextStatuses = (s: OrderStatus): { label: string; status: OrderStatus; color: string }[] => {
     const all: { label: string; status: OrderStatus; color: string }[] = [
       { label: 'Pending', status: 'pending', color: 'bg-blue-50 text-blue-600 hover:bg-blue-100' },
+      { label: 'Payment received', status: 'paid', color: 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100' },
       { label: 'Processing', status: 'processing', color: 'bg-amber-50 text-amber-600 hover:bg-amber-100' },
+      { label: 'Ready for collection', status: 'ready', color: 'bg-sky-50 text-sky-600 hover:bg-sky-100' },
+      { label: 'Out for delivery', status: 'out_for_delivery', color: 'bg-violet-50 text-violet-600 hover:bg-violet-100' },
+      { label: 'Delivered', status: 'delivered', color: 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' },
       { label: 'Completed', status: 'completed', color: 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' },
       { label: 'Cancelled', status: 'cancelled', color: 'bg-rose-50 text-rose-600 hover:bg-rose-100' },
       { label: 'Refunded', status: 'refunded', color: 'bg-slate-50 text-slate-600 hover:bg-slate-100' },
@@ -118,8 +123,12 @@ export const OrdersPage: React.FC = () => {
 
   const getStatusBadge = (s: OrderStatus) => {
     switch (s) {
-      case 'completed': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Completed</span>;
+      case 'paid': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">Paid</span>;
       case 'processing': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">Processing</span>;
+      case 'ready': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800">Ready</span>;
+      case 'out_for_delivery': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800">Out for delivery</span>;
+      case 'delivered': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Delivered</span>;
+      case 'completed': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">Completed</span>;
       case 'pending': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">Pending</span>;
       case 'cancelled': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800">Cancelled</span>;
       case 'refunded': return <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Refunded</span>;
@@ -176,12 +185,24 @@ export const OrdersPage: React.FC = () => {
   ];
 
   const statusFlow: Record<OrderStatus, OrderStatus[]> = {
-    pending: ['processing', 'cancelled'],
-    processing: ['completed', 'cancelled'],
+    pending: ['paid', 'processing', 'cancelled'],
+    paid: ['processing', 'cancelled'],
+    processing: ['ready', 'cancelled'],
+    ready: ['out_for_delivery', 'delivered', 'cancelled'],
+    out_for_delivery: ['delivered', 'cancelled'],
+    delivered: ['refunded'],
     completed: ['refunded'],
-    cancelled: ['pending'],
+    cancelled: [],
     refunded: [],
   };
+
+  const shippingStatuses: OrderStatus[] = ['processing', 'ready', 'out_for_delivery', 'delivered'];
+  const canUseShipping = hasFeature('order_shipping', plan);
+  const selectedStatuses = selectedOrder
+    ? (statusFlow[selectedOrder.status] ?? []).filter(
+        (next) => canUseShipping || !shippingStatuses.includes(next)
+      )
+    : [];
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
@@ -362,22 +383,46 @@ export const OrdersPage: React.FC = () => {
             {/* Status change */}
             <div className="border-t border-slate-200/50 dark:border-white/5 pt-4">
               <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Change Status</h4>
-              <div className="flex flex-wrap gap-2">
-                {statusFlow[selectedOrder.status]?.length === 0 ? (
-                  <span className="text-xs text-slate-400 italic">No further status changes available.</span>
-                ) : (
-                  statusFlow[selectedOrder.status]?.map((ns) => {
-                    const target = nextStatuses(selectedOrder.status).find((a) => a.status === ns);
-                    return (
-                      <button
-                        key={ns}
-                        onClick={() => handleStatusChange(selectedOrder, ns)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${target?.color || 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+              <div className="space-y-3">
+                {!canUseShipping && (
+                  <div className="flex items-start gap-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 p-3">
+                    <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                        Shipping status is a Professional feature
+                      </p>
+                      <a
+                        href="/app/billing"
+                        className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
                       >
-                        Mark as {ns.charAt(0).toUpperCase() + ns.slice(1)}
-                      </button>
-                    );
-                  })
+                        Upgrade to Professional
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {selectedStatuses.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {selectedStatuses.map((ns) => {
+                      const target = nextStatuses(selectedOrder.status).find((a) => a.status === ns);
+                      const label = target?.label || ns;
+                      return (
+                        <button
+                          key={ns}
+                          onClick={() => handleStatusChange(selectedOrder, ns)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${target?.color || 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                        >
+                          Mark as {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {canUseShipping && selectedStatuses.length === 0 && (
+                  <span className="text-xs text-slate-400 italic">
+                    No further status changes available.
+                  </span>
                 )}
               </div>
             </div>

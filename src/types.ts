@@ -1,4 +1,13 @@
-export type OrderStatus = 'pending' | 'processing' | 'completed' | 'cancelled' | 'refunded';
+export type OrderStatus =
+  | 'pending'
+  | 'paid'
+  | 'processing'
+  | 'ready'
+  | 'out_for_delivery'
+  | 'delivered'
+  | 'completed'
+  | 'cancelled'
+  | 'refunded';
 export type BookingStatus = 'upcoming' | 'confirmed' | 'completed' | 'cancelled' | 'in-progress';
 export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled';
 export type PaymentMethod = 'cash' | 'card' | 'eft' | 'online';
@@ -47,6 +56,8 @@ export interface Order {
   createdAt: string;
   paymentMethod?: PaymentMethod;
   isPos?: boolean;
+  fulfillment?: string;
+  statusUpdatedAt?: string;
 }
 
 export interface Booking {

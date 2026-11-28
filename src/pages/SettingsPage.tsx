@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import api from '../lib/api-client';
 import { PRICING_PLANS } from '../data/pricingData';
+import { getSeatLimit } from '../config/plans';
 import { Modal } from '../components/common/Modal';
 import {
   Building2, 
@@ -45,6 +46,7 @@ export const SettingsPage: React.FC = () => {
     setProfileEmail,
     profileAvatar,
     setProfileAvatar,
+    plan,
   } = useData();
 
   const [activeTab, setActiveTab] = useState<'general' | 'business' | 'website' | 'team' | 'notifications' | 'billing' | 'account' | 'invoice'>('general');
@@ -105,6 +107,10 @@ export const SettingsPage: React.FC = () => {
   const [inviteResult, setInviteResult] = useState<{ member: any; tempPassword: string } | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
 
+  const seatLimit = getSeatLimit(plan);
+  const seatsUsed = teamMembers.filter((member) => member.active !== false).length + 1;
+  const seatsFull = seatsUsed >= seatLimit;
+
   // Load persisted settings on mount so saved values are shown.
   useEffect(() => {
     let cancelled = false;
@@ -163,7 +169,7 @@ export const SettingsPage: React.FC = () => {
   };
 
   const handleInvite = async () => {
-    if (!inviteName.trim() || !inviteEmail.trim()) return;
+    if (!inviteName.trim() || !inviteEmail.trim() || seatsFull) return;
     setInviting(true);
     const result = await api.post<any>('/api/dashboard/team_members/invite', {
       name: inviteName.trim(),
@@ -480,7 +486,28 @@ export const SettingsPage: React.FC = () => {
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Invite staff and admins to log into the same dashboard. Staff are limited to operational pages (POS, inventory, orders) and cannot access settings or billing.
                   </p>
+                  <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {seatsUsed} of {seatLimit} {seatLimit === 1 ? 'seat' : 'seats'} used
+                    {seatsFull && (
+                      <>
+                        {' · '}
+                        <button
+                          type="button"
+                          onClick={() => navigate('/app/billing')}
+                          className="text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                        >
+                          Upgrade for more seats
+                        </button>
+                      </>
+                    )}
+                  </p>
                 </div>
+
+                {seatsFull && (
+                  <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300">
+                    Your plan is at its seat limit. Remove a team member or upgrade to invite someone new.
+                  </div>
+                )}
 
                 {/* Invite Form */}
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-3">
@@ -513,7 +540,7 @@ export const SettingsPage: React.FC = () => {
                         whileTap={{ scale: 0.98 }}
                         type="button"
                         onClick={handleInvite}
-                        disabled={inviting || !inviteName.trim() || !inviteEmail.trim()}
+                        disabled={inviting || seatsFull || !inviteName.trim() || !inviteEmail.trim()}
                         className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md disabled:opacity-50 cursor-pointer"
                       >
                         {inviting ? 'Inviting...' : 'Invite'}
@@ -595,7 +622,7 @@ export const SettingsPage: React.FC = () => {
               <motion.div key="billing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Subscription & Billing</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Manage your My Grafix OS plan and payment methods.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Manage your My Business OS plan and payment methods.</p>
                 </div>
 
                 <div className="p-6 rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-sky-600 text-white space-y-4 shadow-lg">

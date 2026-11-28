@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { PRICING_PLANS, HOSTING_PLANS, type PricingPlan } from '../data/pricingData';
+import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
 import { api, type SubscriptionStatus, type SubscriptionProduct } from '../lib/api-client';
 import {
   Check,
@@ -123,26 +124,6 @@ export const BillingPage: React.FC = () => {
     },
   ];
 
-  const comparisonRows = [
-    { feature: 'Orders', free: true, starter: true, business: true, professional: true },
-    { feature: 'Customers (CRM)', free: true, starter: true, business: true, professional: true },
-    { feature: 'Bookings & Appointments', free: true, starter: true, business: true, professional: true },
-    { feature: 'Overview Dashboard', free: true, starter: true, business: true, professional: true },
-    { feature: 'Products & Services Catalog', free: false, starter: true, business: true, professional: true },
-    { feature: 'POS', free: false, starter: true, business: true, professional: true },
-    { feature: 'Contact Forms', free: false, starter: true, business: true, professional: true },
-    { feature: 'Basic Analytics', free: true, starter: true, business: true, professional: true },
-    { feature: 'Online Bookings & E-Commerce', free: false, starter: false, business: true, professional: true },
-    { feature: 'Team Members & Staff Access', free: false, starter: false, business: true, professional: true },
-    { feature: 'Invoices & PDFs', free: false, starter: false, business: true, professional: true },
-    { feature: 'Website Manager & Custom Branding', free: false, starter: false, business: true, professional: true },
-    { feature: 'Gallery & Reviews', free: false, starter: false, business: true, professional: true },
-    { feature: 'Reports & Exports', free: false, starter: false, business: true, professional: true },
-    { feature: 'Inventory Tracking', free: false, starter: false, business: false, professional: true },
-    { feature: 'Advanced Analytics', free: false, starter: false, business: false, professional: true },
-    { feature: 'Priority Support', free: false, starter: false, business: false, professional: true },
-  ];
-
   return (
     <div className="space-y-12 py-4">
       {/* Current Workspace Plan Banner */}
@@ -261,8 +242,8 @@ export const BillingPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Pricing Cards Grid (4 plans) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      {/* Pricing Cards Grid (5 plans) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 items-stretch">
         {PRICING_PLANS.map((plan) => {
           const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
           const billingText = isYearly ? plan.yearlyBillingText : plan.monthlyBillingText;
@@ -517,7 +498,7 @@ export const BillingPage: React.FC = () => {
             Plan capability comparison
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Capability comparison across Free, Starter, Business, and Professional tiers.
+            Capability comparison across Free, Starter, Growth, Business, and Professional tiers.
           </p>
         </div>
 
@@ -526,17 +507,18 @@ export const BillingPage: React.FC = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                   <tr className="border-b border-slate-200/50 dark:border-white/5 bg-slate-50/60 dark:bg-white/5 text-xs font-bold text-slate-900 dark:text-white">
-                    <th className="py-5 px-6 sm:px-8 w-2/5">Capability</th>
-                    <th className="py-5 px-4 text-center w-[15%]">Free</th>
-                    <th className="py-5 px-4 text-center w-[15%]">Starter</th>
-                    <th className="py-5 px-4 text-center w-[15%] text-indigo-600 bg-indigo-50/40 dark:bg-indigo-500/10">
-                      Business
+                    <th className="py-5 px-6 sm:px-8 w-[30%]">Capability</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Free</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Starter</th>
+                    <th className="py-5 px-4 text-center w-[14%] text-indigo-600 bg-indigo-50/40 dark:bg-indigo-500/10">
+                      Growth
                     </th>
-                    <th className="py-5 px-4 text-center w-[15%]">Professional</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Business</th>
+                    <th className="py-5 px-4 text-center w-[14%]">Professional</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/50 dark:divide-white/5 text-xs sm:text-sm">
-                  {comparisonRows.map((row, idx) => (
+                  {PRICING_COMPARISON_ROWS.map((row, idx) => (
                     <tr
                       key={idx}
                       className="hover:bg-white/50 dark:hover:bg-white/5 transition-colors"
@@ -559,6 +541,13 @@ export const BillingPage: React.FC = () => {
                         )}
                       </td>
                       <td className="py-4 px-4 text-center bg-indigo-50/20 dark:bg-indigo-500/10">
+                        {row.growth ? (
+                          <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
+                        ) : (
+                          <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
+                        )}
+                      </td>
+                      <td className="py-4 px-4 text-center">
                         {row.business ? (
                           <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
                         ) : (
