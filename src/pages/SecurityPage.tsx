@@ -155,7 +155,7 @@ export const SecurityPage: React.FC = () => {
             </p>
           </div>
           <a
-            href="mailto:designmygrafix@gmail.com"
+            href="mailto:hello@mygrafixmedia.com"
             className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md whitespace-nowrap transition-all"
           >
             Contact Security Team

@@ -141,7 +141,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       bullets: [
         'Cape Town Office: 124 Long Street, Cape Town City Centre, 8001, South Africa',
         'Business hours: Monday to Friday 08:00–18:00 SAST; Saturday 09:00–14:00 SAST',
-        'Email: designmygrafix@gmail.com',
+        'Email: hello@mygrafixmedia.com',
       ],
     },
   },
@@ -186,7 +186,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
         'Encrypted data storage',
         'Automated backups',
         'Role-based staff access',
-        'Responsible disclosure: designmygrafix@gmail.com',
+        'Responsible disclosure: hello@mygrafixmedia.com',
       ],
     },
   },

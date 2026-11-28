@@ -60,25 +60,25 @@ export const ContactPage: React.FC = () => {
       icon: UsersRound,
       title: 'Sales & Growth',
       desc: 'Talk with our advisors about custom software, pricing, and scaling your business.',
-      contact: 'designmygrafix@gmail.com'
+      contact: 'hello@mygrafixmedia.com'
     },
     {
       icon: HelpCircle,
       title: 'Customer Support',
       desc: 'Need technical assistance with your website, orders, or POS? Reach out to our support team.',
-      contact: 'designmygrafix@gmail.com'
+      contact: 'hello@mygrafixmedia.com'
     },
     {
       icon: Handshake,
       title: 'Partnerships',
       desc: 'Explore agency partnerships, integration collaborations, and affiliate opportunities.',
-      contact: 'designmygrafix@gmail.com'
+      contact: 'hello@mygrafixmedia.com'
     },
     {
       icon: MessageSquare,
       title: 'General Enquiries',
       desc: 'For media, press, and general questions regarding our platform.',
-      contact: 'designmygrafix@gmail.com'
+      contact: 'hello@mygrafixmedia.com'
     }
   ];
 
@@ -268,10 +268,10 @@ export const ContactPage: React.FC = () => {
                   Thanks for getting in touch. We will reply to {formData.email} within one business
                   day. If you need to reach us directly, email{' '}
                   <a
-                    href="mailto:designmygrafix@gmail.com"
+                    href="mailto:hello@mygrafixmedia.com"
                     className="font-semibold text-indigo-600 hover:underline"
                   >
-                    designmygrafix@gmail.com
+                    hello@mygrafixmedia.com
                   </a>
                   .
                 </p>

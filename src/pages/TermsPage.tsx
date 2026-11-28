@@ -88,7 +88,7 @@ export const TermsPage: React.FC = () => {
               <li><strong>Prorated Refunds:</strong> Annual subscriptions may be eligible for prorated refunds.</li>
               <li><strong>No Refund:</strong> No refund for partial months of service.</li>
             </ul>
-            <p>To request a refund, contact designmygrafix@gmail.com with your account details and reason for cancellation.</p>
+            <p>To request a refund, contact hello@mygrafixmedia.com with your account details and reason for cancellation.</p>
           </section>
 
           <section id="acceptable" className="space-y-4">
@@ -216,7 +216,7 @@ export const TermsPage: React.FC = () => {
             <p className="font-bold mb-2">Contact Us</p>
             <p>For questions regarding these Terms of Service, please contact:</p>
             <p className="mt-2"><strong>My Grafix Media</strong></p>
-            <p>Email: designmygrafix@gmail.com</p>
+            <p>Email: hello@mygrafixmedia.com</p>
             <p className="mt-4">These Terms of Service are effective as of August 13, 2026.</p>
           </div>
         </div>
