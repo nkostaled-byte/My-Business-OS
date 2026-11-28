@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { BookingOverviewData } from '../../types';
 import { EmptyState } from '../common/EmptyState';
@@ -11,6 +11,7 @@ interface BookingsDonutChartProps {
 }
 
 export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview }) => {
+  const reduceMotion = useReducedMotion();
   const hasData = overview && overview.total > 0;
 
   const chartData = hasData
@@ -50,7 +51,11 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
       ) : (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 my-auto">
           {/* Donut Chart Container */}
-          <div className="relative w-36 h-36 shrink-0">
+          <div
+            className="relative w-36 h-36 shrink-0"
+            role="img"
+            aria-label={`Bookings overview: ${overview.completed} completed, ${overview.upcoming} upcoming, ${overview.cancelled} cancelled`}
+          >
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -61,7 +66,7 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
                   outerRadius={58}
                   paddingAngle={3}
                   dataKey="value"
-                  isAnimationActive={true}
+                  isAnimationActive={!reduceMotion}
                   animationDuration={1000}
                 >
                   {chartData.map((entry, index) => (
@@ -74,7 +79,7 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
               <span className="text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-none">
                 {overview.total}
               </span>
-              <span className="text-[10px] font-medium text-slate-400 mt-0.5">
+              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                 Total Bookings
               </span>
             </div>
@@ -95,7 +100,7 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
                       {item.name}
                     </span>
                   </div>
-                  <span className="text-slate-400 font-medium">
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">
                     {item.value} ({percent}%)
                   </span>
                 </div>

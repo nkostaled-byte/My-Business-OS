@@ -33,7 +33,7 @@ const STATUS_BAR: Record<LeadStatus, string> = {
 };
 
 const inputCls =
-  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all';
+  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
 
 export const LeadsPage: React.FC = () => {
   const { success, error } = useToast();

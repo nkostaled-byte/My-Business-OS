@@ -60,7 +60,13 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       
       {/* Toast Overlay Container — full-width above safe area on mobile,
           bottom-right capped card on desktop */}
-      <div className="fixed z-50 flex flex-col gap-2 pointer-events-none inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full max-w-sm">
+      <div
+        role="region"
+        aria-label="Notifications"
+        aria-live="polite"
+        aria-atomic="false"
+        className="fixed z-50 flex flex-col gap-2 pointer-events-none inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full max-w-sm"
+      >
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div
@@ -109,10 +115,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => removeToast(toast.id)}
-                className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg transition-colors cursor-pointer"
+                aria-label="Dismiss notification"
+                className="absolute top-1.5 right-1.5 min-h-11 min-w-11 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg transition-colors cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4 mx-auto" />
               </button>
 
               {/* Progress bar animation */}

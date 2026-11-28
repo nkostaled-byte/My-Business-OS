@@ -54,7 +54,7 @@ export const MarketingPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <NavLink
                   to="/app"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-500/25 active:scale-[0.98] transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-500/25 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 >
                   <span>Get Started</span>
                   <ArrowRight className="w-4 h-4" />
@@ -122,16 +122,16 @@ export const MarketingPage: React.FC = () => {
 
                     {/* Stat cards — mirrors the real StatCard component */}
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="relative overflow-hidden rounded-lg bg-slate-900 dark:bg-[#12161c] p-2.5 text-white">
+                      <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-500 p-2.5 text-white">
                         <div className="absolute right-2 bottom-1 opacity-20 pointer-events-none">
                           <svg width="70" height="26" viewBox="0 0 120 50" fill="none" aria-hidden="true">
                             <path d="M0 40 Q 30 10, 60 30 T 120 10" stroke="currentColor" strokeWidth="3" fill="none" />
                           </svg>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[8px] font-semibold text-slate-300 uppercase tracking-wider">Total Revenue</span>
+                          <span className="text-[8px] font-semibold text-indigo-100 uppercase tracking-wider">Total Revenue</span>
                           <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center">
-                            <CircleDollarSign className="w-3 h-3 text-slate-200" />
+                            <CircleDollarSign className="w-3 h-3 text-indigo-100" />
                           </span>
                         </div>
                         <p className="text-base font-bold mt-1.5">R42,680</p>
@@ -294,7 +294,7 @@ export const MarketingPage: React.FC = () => {
               return (
                 <div
                   key={i}
-                  className="glass-panel p-6 rounded-3xl hover:border-indigo-400/50 transition-all hover:-translate-y-1 group"
+                  className="glass-panel p-6 rounded-3xl hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:-translate-y-1 group"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                     <Icon className="w-6 h-6" />
@@ -348,7 +348,7 @@ export const MarketingPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <NavLink
                   to="/login"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-indigo-500/25 transition-all hover:bg-indigo-500 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-indigo-500/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-indigo-500 active:scale-[0.98]"
                 >
                   <Wand2 className="h-4 w-4" />
                   <span>Generate Image</span>
@@ -471,7 +471,7 @@ export const MarketingPage: React.FC = () => {
           </p>
           <NavLink
             to="/app"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl text-sm font-bold text-slate-900 bg-white hover:bg-indigo-50 shadow-2xl transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl text-sm font-bold text-slate-900 bg-white hover:bg-indigo-50 shadow-2xl transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           >
             <span>Launch Dashboard Now</span>
             <ArrowRight className="w-4 h-4" />

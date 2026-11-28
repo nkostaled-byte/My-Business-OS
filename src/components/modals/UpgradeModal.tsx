@@ -102,7 +102,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
             return (
               <div
                 key={plan.id}
-                className={`glass-panel rounded-2xl p-5 flex flex-col justify-between transition-all relative ${
+                className={`glass-panel rounded-2xl p-5 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] relative ${
                   plan.isPopular
                     ? 'border-2 border-indigo-500 shadow-indigo-500/10'
                     : ''
@@ -179,7 +179,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                       type="button"
                       onClick={() => handleSelectPlan(plan.id)}
                       disabled={loadingPlanId !== null}
-                      className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
+                      className={`w-full py-2.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
                           ? 'text-white bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20'
                           : 'text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'

@@ -5,6 +5,15 @@
 /* ─────────────────────────────────────────────────────────────
    Design System — "Neutral + indigo" (Stripe/Apple inspired)
    ───────────────────────────────────────────────────────────── */
+:root {
+  /* Chart text uses a dedicated token so light/dark stay legible. */
+  --color-chart-tick: #64748b;
+}
+
+.dark {
+  --color-chart-tick: #94a3b8;
+}
+
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 
@@ -186,11 +195,48 @@
     color: rgb(226 232 240);
   }
 
-  /* Mobile touch target improvements */
+  /* Mobile touch target improvements. Buttons (including icon-only actions)
+     reach the 44px guideline; inline links keep a smaller floor. */
   @media (max-width: 640px) {
-    button, a, [role="button"] {
+    button,
+    [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    a {
       min-height: 36px;
     }
+    header a,
+    aside a,
+    nav a {
+      min-height: 44px;
+    }
+  }
+
+  /* Lift low-contrast secondary text in light mode. Dark mode already has
+     enough contrast for slate-400 but slate-500 needs the same lift. */
+  html:not(.dark) .text-slate-400 {
+    color: #5b6b7c;
+  }
+  html:not(.dark) .text-slate-500 {
+    color: #475569;
+  }
+  .dark .text-slate-500 {
+    color: #94a3b8;
+  }
+  html:not(.dark) input::placeholder,
+  html:not(.dark) textarea::placeholder {
+    color: #5b6b7c;
+    opacity: 1;
+  }
+
+  /* Keep dense metadata readable: 9/10/11px labels become 11/12px. */
+  .text-\[9px\] {
+    font-size: 0.6875rem;
+  }
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 0.75rem;
   }
 }
 
@@ -254,6 +300,25 @@
   }
 }
 
+/* Replace translucent materials with solid surfaces when the user asks for
+   reduced transparency or higher contrast. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass-panel,
+  .glass-nav,
+  .glass-strong,
+  .glass-subtle {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: #ffffff;
+  }
+  .dark .glass-panel,
+  .dark .glass-nav,
+  .dark .glass-strong,
+  .dark .glass-subtle {
+    background-color: #12161c;
+  }
+}
+
 @layer base {
   /* Single visible focus style; components may refine it, not remove it. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -313,4 +378,34 @@
     font-weight: bold;
     font-size: 13px;
   }
+}
+
+/* Unlayered accessibility overrides. These intentionally win over Tailwind
+   utilities so low-contrast and sub-12px text is fixed without rewriting
+   hundreds of class lists. */
+html:not(.dark) .text-slate-400 {
+  color: #5b6b7c;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #475569;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #5b6b7c;
+  opacity: 1;
+}
+
+.text-\[9px\] {
+  font-size: 0.6875rem;
+}
+
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 0.75rem;
 }

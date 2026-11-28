@@ -337,7 +337,7 @@ export const ImageStudioPage: React.FC = () => {
                       key={option.id}
                       type="button"
                       onClick={() => setStyle(option.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         active
                           ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
                           : 'border border-slate-200/80 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20'
@@ -363,7 +363,7 @@ export const ImageStudioPage: React.FC = () => {
                       key={ratio.id}
                       type="button"
                       onClick={() => setAspectRatio(ratio.id)}
-                      className={`flex flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-center transition-all cursor-pointer ${
+                      className={`flex flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-center transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         active
                           ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
                           : 'border-slate-200/80 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20'
@@ -381,7 +381,7 @@ export const ImageStudioPage: React.FC = () => {
               type="button"
               onClick={handleGenerate}
               disabled={generating || exhausted || prompt.trim().length < 3}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:bg-indigo-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-indigo-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {generating ? (
                 <>
@@ -586,7 +586,7 @@ export const ImageStudioPage: React.FC = () => {
                     downloadImage(item);
                   }}
                   disabled={downloadingId === item.id}
-                  className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/85 text-slate-700 opacity-100 shadow-sm backdrop-blur transition-all hover:bg-white sm:opacity-0 sm:group-hover:opacity-100 disabled:opacity-60 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:bg-slate-900 cursor-pointer"
+                  className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/85 text-slate-700 opacity-100 shadow-sm backdrop-blur transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-white sm:opacity-0 sm:group-hover:opacity-100 disabled:opacity-60 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:bg-slate-900 cursor-pointer"
                   aria-label="Download image"
                 >
                   {downloadingId === item.id ? (

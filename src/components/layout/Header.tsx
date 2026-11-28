@@ -65,6 +65,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -215,6 +216,48 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const renderSearchDropdown = () => (
+    <AnimatePresence>
+      {searchOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.15 }}
+          className="absolute top-full left-0 right-0 mt-1 rounded-lg glass-strong py-1.5 z-50 max-h-64 overflow-y-auto shadow-lg"
+        >
+          {searching && (
+            <div className="flex items-center justify-center py-3">
+              <Loader2 className="w-4 h-4 animate-spin text-slate-400" />
+            </div>
+          )}
+          {!searching && searchResults.length === 0 && (
+            <div className="px-3 py-3 text-xs text-slate-500 text-center">
+              No results found
+            </div>
+          )}
+          {!searching &&
+            searchResults.map((result) => (
+              <button
+                key={`${result.result_type}-${result.id}`}
+                onClick={() => handleSearchResultClick(result)}
+                className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <p className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
+                  {result.title}
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                  <span className="capitalize">{result.result_type}</span>
+                  <span>·</span>
+                  <span>{result.subtitle}</span>
+                </p>
+              </button>
+            ))}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
   const handleLogout = async () => {
     await signOut();
     navigate('/login', { replace: true });
@@ -229,20 +272,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 lg:left-64 z-30 glass-nav px-3 sm:px-6 py-2.5 sm:py-3 transition-colors border-b border-slate-200/60 dark:border-slate-800/60" style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top, 0px))' }}>
-      <div className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto" ref={searchRef}>
+      <div className="flex items-center justify-between gap-4">
         {/* Left Side: Mobile Menu Button & Search */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md" ref={searchRef}>
+        <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-2 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5" />
           </motion.button>
 
           <div className="relative w-full hidden sm:block">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
             <input
               type="text"
               placeholder="Search anything..."
@@ -250,49 +294,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
               onFocus={() => { if (searchResults.length > 0) setSearchOpen(true); }}
-              className="w-full pl-9 pr-4 py-2 glass-subtle rounded-lg text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 transition-all"
+              className="w-full pl-9 pr-4 py-2 glass-subtle rounded-lg text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             />
 
             {/* Search Results Dropdown */}
-            <AnimatePresence>
-              {searchOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 right-0 mt-1 rounded-lg glass-strong py-1.5 z-50 max-h-64 overflow-y-auto shadow-lg"
-                >
-                  {searching && (
-                    <div className="flex items-center justify-center py-3">
-                      <Loader2 className="w-4 h-4 animate-spin text-slate-400" />
-                    </div>
-                  )}
-                  {!searching && searchResults.length === 0 && (
-                    <div className="px-3 py-3 text-xs text-slate-400 text-center">
-                      No results found
-                    </div>
-                  )}
-                  {!searching && searchResults.map((result) => (
-                    <button
-                      key={`${result.result_type}-${result.id}`}
-                      onClick={() => handleSearchResultClick(result)}
-                      className="w-full text-left px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                    >
-                      <p className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
-                        {result.title}
-                      </p>
-                      <p className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                        <span className="capitalize">{result.result_type}</span>
-                        <span>·</span>
-                        <span>{result.subtitle}</span>
-                      </p>
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {renderSearchDropdown()}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen((open) => !open)}
+            aria-expanded={mobileSearchOpen}
+            aria-controls="dashboard-mobile-search"
+            aria-label={mobileSearchOpen ? 'Close search' : 'Open search'}
+            className="sm:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <Search className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Right Side: Theme Toggle, Notifications, Profile */}
@@ -300,18 +318,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="relative w-16 h-8 shrink-0 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors cursor-pointer flex items-center p-1"
+            role="switch"
+            aria-checked={theme === 'dark'}
             aria-label="Toggle light and dark mode"
+            className="relative w-20 h-11 shrink-0 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors cursor-pointer flex items-center p-1.5"
           >
-            <span className="absolute left-1.5 text-slate-400">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
               <Sun className="w-4 h-4" />
             </span>
-            <span className="absolute right-1.5 text-slate-400">
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
               <Moon className="w-4 h-4" />
             </span>
             <span
-              className={`absolute top-1/2 left-1 w-6 h-6 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform duration-200 ${
-                theme === 'dark' ? 'translate-x-8' : 'translate-x-0'
+              className={`absolute top-1/2 left-1.5 w-8 h-8 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform duration-200 ${
+                theme === 'dark' ? 'translate-x-9' : 'translate-x-0'
               }`}
             />
           </button>
@@ -321,7 +341,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => setNotificationsOpen(!notificationsOpen)}
-              className="relative p-2 rounded-xl text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-expanded={notificationsOpen}
+              aria-haspopup="menu"
+              className="relative min-h-11 min-w-11 rounded-xl text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               aria-label="Notifications"
             >
               <Bell className="w-4 h-4" />
@@ -395,7 +417,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => setProfileOpen(!profileOpen)}
-              className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-expanded={profileOpen}
+              aria-haspopup="menu"
+              aria-label="Open profile menu"
+              className="flex min-h-11 items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
                 <img
                 src={profileAvatar}
@@ -466,6 +491,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             </AnimatePresence>
           </div>
         </div>
+      </div>
+
+      {mobileSearchOpen && (
+        <div id="dashboard-mobile-search" className="sm:hidden absolute left-0 right-0 top-full z-40 px-1 pt-2">
+          <div className="relative glass-strong rounded-xl p-2 shadow-lg">
+            <Search className="w-4 h-4 absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+            <input
+              type="search"
+              autoFocus
+              placeholder="Search anything..."
+              aria-label="Search anything"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              onFocus={() => { if (searchResults.length > 0) setSearchOpen(true); }}
+              className="w-full pl-10 pr-4 py-2.5 glass-subtle rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
+            />
+            {renderSearchDropdown()}
+          </div>
+        </div>
+      )}
       </div>
     </header>
   );

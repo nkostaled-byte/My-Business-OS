@@ -275,7 +275,7 @@ export const FormsPage: React.FC = () => {
             <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex gap-3">
               <a 
                 href={`mailto:${selectedSubmission.senderEmail}?subject=Re: ${selectedSubmission.subject || selectedSubmission.formName}`}
-                className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all"
+                className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               >
                 <Mail className="w-4 h-4" /> Reply via Email
               </a>

@@ -253,7 +253,7 @@ export const BillingPage: React.FC = () => {
             <motion.div
               key={plan.id}
               whileHover={{ y: -4 }}
-              className={`rounded-[28px] p-6 border flex flex-col justify-between transition-all relative ${
+              className={`rounded-[28px] p-6 border flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] relative ${
                 plan.isPopular
                   ? 'border-2 border-indigo-600 dark:border-indigo-500 glass-panel shadow-2xl shadow-indigo-500/20'
                   : 'glass-panel'
@@ -404,7 +404,7 @@ export const BillingPage: React.FC = () => {
               <motion.div
                 key={plan.id}
                 whileHover={{ y: -4 }}
-                className={`rounded-[28px] p-6 border flex flex-col justify-between transition-all relative ${
+                className={`rounded-[28px] p-6 border flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] relative ${
                   plan.isPopular
                     ? 'border-2 border-emerald-500 glass-panel shadow-2xl shadow-emerald-500/10'
                     : 'glass-panel'

@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 
 const PLATFORM_NAME = 'My Business OS';
 
 export const PublicHeader: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
     { name: 'Features', path: '/features' },
@@ -64,37 +65,84 @@ export const PublicHeader: React.FC = () => {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
           <button
             onClick={toggleTheme}
-            className="relative w-16 h-8 shrink-0 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors cursor-pointer flex items-center p-1"
+            role="switch"
+            aria-checked={theme === 'dark'}
             aria-label="Toggle dark mode"
+            className="relative w-20 h-11 shrink-0 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors cursor-pointer flex items-center p-1.5"
           >
-            <span className="absolute left-1.5 text-slate-400">
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
               <Sun className="w-4 h-4" />
             </span>
-            <span className="absolute right-1.5 text-slate-400">
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
               <Moon className="w-4 h-4" />
             </span>
             <span
-              className={`absolute top-1/2 left-1 w-6 h-6 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform duration-200 ${
-                theme === 'dark' ? 'translate-x-8' : 'translate-x-0'
+              className={`absolute top-1/2 left-1.5 w-8 h-8 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform duration-200 ${
+                theme === 'dark' ? 'translate-x-9' : 'translate-x-0'
               }`}
             />
           </button>
 
           <NavLink
             to="/login"
-            className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 transition-colors px-1 sm:px-2 whitespace-nowrap"
+            className="inline-flex min-h-11 items-center text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 transition-colors px-1 sm:px-2 whitespace-nowrap"
           >
             Sign in
           </NavLink>
 
           <NavLink
             to="/login"
-            className="hidden sm:inline-block px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all cursor-pointer"
+            className="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
           >
             Get Started
           </NavLink>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-expanded={mobileOpen}
+            aria-controls="public-mobile-nav"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <nav
+          id="public-mobile-nav"
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-slate-200/60 dark:border-slate-800 glass-strong px-4 py-3"
+        >
+          <div className="space-y-1">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
+                  }`
+                }
+              >
+                {item.name}
+              </NavLink>
+            ))}
+            <NavLink
+              to="/login"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex min-h-11 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white hover:bg-indigo-500"
+            >
+              Get Started
+            </NavLink>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

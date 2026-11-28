@@ -305,7 +305,7 @@ export const SettingsPage: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                 isActive
                   ? 'text-indigo-600 dark:text-indigo-400 font-bold'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
@@ -423,7 +423,7 @@ export const SettingsPage: React.FC = () => {
                         <Building2 className="w-7 h-7 text-slate-400" />
                       )}
                     </div>
-                    <label className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer inline-flex items-center gap-2">
+                    <label className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer inline-flex items-center gap-2">
                       <Upload className="w-3.5 h-3.5" /> Upload Logo
                       <input type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />
                     </label>
@@ -657,7 +657,7 @@ export const SettingsPage: React.FC = () => {
                   <button 
                     type="button" 
                     onClick={() => navigate('/app/billing')}
-                    className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all"
+                    className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   >
                     Upgrade Plan
                   </button>
@@ -821,7 +821,7 @@ export const SettingsPage: React.FC = () => {
                     <button 
                       type="button"
                       onClick={() => addToast('Please contact support to delete your account', 'error')}
-                      className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition-all"
+                      className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     >
                       Delete Account
                     </button>
@@ -834,7 +834,7 @@ export const SettingsPage: React.FC = () => {
           <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
             <button
               type="submit"
-              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-all cursor-pointer flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex items-center gap-2"
             >
               <Save className="w-4 h-4" /> Save Changes
             </button>

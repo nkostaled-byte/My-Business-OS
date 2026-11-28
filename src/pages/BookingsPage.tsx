@@ -138,7 +138,7 @@ export const BookingsPage: React.FC = () => {
           <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl self-start sm:self-auto border border-slate-200 dark:border-slate-700">
             <button 
               onClick={() => setViewMode('calendar')} 
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 viewMode === 'calendar' 
                   ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -148,7 +148,7 @@ export const BookingsPage: React.FC = () => {
             </button>
             <button 
               onClick={() => setViewMode('list')} 
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 viewMode === 'list' 
                   ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -340,7 +340,7 @@ export const BookingsPage: React.FC = () => {
               return (
                 <div 
                   key={idx} 
-                  className={`min-h-[60px] sm:min-h-[100px] p-1 sm:p-2 rounded-xl sm:rounded-2xl border transition-all ${
+                  className={`min-h-[60px] sm:min-h-[100px] p-1 sm:p-2 rounded-xl sm:rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     isToday 
                       ? 'border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20' 
                       : 'border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30'
@@ -442,7 +442,7 @@ export const BookingsPage: React.FC = () => {
                     handleMarkComplete(selectedBooking.id, e);
                     setSelectedBooking(null);
                   }}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 >
                   <CheckCircle className="w-4 h-4" /> Mark Complete
                 </button>
@@ -453,7 +453,7 @@ export const BookingsPage: React.FC = () => {
                     handleCancelBooking(selectedBooking.id, e);
                     setSelectedBooking(null);
                   }}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition-all"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 >
                   <XCircle className="w-4 h-4" /> Cancel Booking
                 </button>

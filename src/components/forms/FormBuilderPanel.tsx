@@ -106,7 +106,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                 isActive
                   ? 'glass-subtle text-indigo-600 dark:text-indigo-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -144,7 +144,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                 <button
                   type="button"
                   onClick={() => updateConfig({ previewTheme: 'light' })}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     config.previewTheme === 'light'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 dark:text-slate-300'
@@ -155,7 +155,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                 <button
                   type="button"
                   onClick={() => updateConfig({ previewTheme: 'dark' })}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     config.previewTheme === 'dark'
                       ? 'bg-slate-900 text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-300'
@@ -350,7 +350,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                         onChange={() => handleFieldToggle(field.id)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-indigo-600"></div>
                     </label>
                   </div>
                 </div>
@@ -535,7 +535,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                       onChange={(e) => updateConfig({ [item.key]: e.target.checked })}
                       className="sr-only peer"
                     />
-                    <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                    <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-indigo-600"></div>
                   </label>
                 </div>
               ))}

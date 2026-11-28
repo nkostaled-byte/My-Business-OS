@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useData } from '../../context/DataContext';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
 import { getPageMinPlan, getPlanTier, PLAN_NAMES } from '../../config/plans';
 import {
@@ -62,6 +63,30 @@ export const navItems = [
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, role }) => {
   const { businessName, businessLogo, plan, planTier } = useData();
   const [upgradePlan, setUpgradePlan] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
+  );
+  const asideRef = useRef<HTMLElement>(null);
+  const upgradeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useFocusTrap(asideRef, !isDesktop && mobileOpen);
+  useFocusTrap(upgradeRef, Boolean(upgradePlan));
+
+  useEffect(() => {
+    if (!upgradePlan) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setUpgradePlan(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [upgradePlan]);
 
   // Items that are hidden entirely (role-based) vs. visible-but-locked (plan-based).
   const visibleNav: typeof navItems = [];
@@ -107,6 +132,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
 
       {/* Sidebar container */}
       <aside
+        ref={asideRef}
+        aria-label="Main navigation"
+        inert={!isDesktop && !mobileOpen}
         className={`fixed top-0 bottom-0 left-0 z-40 w-64 glass-strong border-r border-slate-200/70 dark:border-white/5 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
@@ -133,14 +161,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            aria-label="Close navigation"
+            className="lg:hidden min-h-11 min-w-11 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </motion.button>
         </div>
 
         {/* Navigation list */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 scrollbar-thin">
+        <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-1 scrollbar-thin">
           {visibleNav.map((item) => {
             const Icon = item.icon;
             return (
@@ -198,7 +227,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
               })}
             </div>
           )}
-        </div>
+        </nav>
 
         {/* Bottom Upgrade Button */}
         <div className="p-3 border-t border-slate-100 dark:border-slate-800">
@@ -213,7 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
           <NavLink
             to="/app/billing"
             onClick={onCloseMobile}
-            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 rounded-lg active:scale-[0.98] transition-all cursor-pointer"
+            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 rounded-lg active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
           >
             Upgrade Now
           </NavLink>
@@ -238,11 +267,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
-              <div className="max-w-md w-full text-center glass-strong rounded-3xl px-6 py-8 pointer-events-auto">
+              <div
+                ref={upgradeRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="upgrade-title"
+                className="max-w-md w-full text-center glass-strong rounded-3xl px-6 py-8 pointer-events-auto"
+              >
                 <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-950/50 flex items-center justify-center">
                   <Lock className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
                 </div>
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                <h3 id="upgrade-title" className="text-lg font-extrabold text-slate-900 dark:text-white">
                   This feature requires the {upgradeRequiredName} plan
                 </h3>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -256,7 +291,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                   <Link
                     to="/app/billing"
                     onClick={() => setUpgradePlan(null)}
-                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-all cursor-pointer"
+                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
                   >
                     View Plans &amp; Upgrade
                   </Link>

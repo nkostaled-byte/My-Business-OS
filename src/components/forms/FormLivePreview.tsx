@@ -21,7 +21,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
 
   return (
     <div
-      className={`rounded-3xl border transition-all shadow-xl p-6 sm:p-8 flex flex-col justify-between h-[750px] overflow-y-auto ${
+      className={`rounded-3xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-xl p-6 sm:p-8 flex flex-col justify-between h-[750px] overflow-y-auto ${
         isDark ? 'bg-slate-950 text-slate-100 border-slate-800' : 'bg-white text-slate-900 border-slate-200'
       }`}
       style={{ backgroundColor: isDark ? '#090d16' : config.backgroundColor }}
@@ -97,7 +97,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         placeholder={field.placeholder}
                         value={formData[field.id] || ''}
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
-                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-all focus:outline-none focus:ring-2 resize-none ${
+                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 resize-none ${
                           isDark
                             ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
                             : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
@@ -108,7 +108,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         required={field.required}
                         value={formData[field.id] || ''}
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
-                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-all focus:outline-none focus:ring-2 ${
+                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 ${
                           isDark
                             ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
                             : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
@@ -126,7 +126,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         placeholder={field.placeholder}
                         value={formData[field.id] || ''}
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
-                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-all focus:outline-none focus:ring-2 ${
+                        className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 ${
                           isDark
                             ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
                             : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
@@ -148,7 +148,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
 
             <button
               type="submit"
-              className={`mt-2 py-3 px-6 ${config.borderRadius} ${config.fontSize} font-bold shadow-md transition-all flex items-center justify-center gap-2 ${
+              className={`mt-2 py-3 px-6 ${config.borderRadius} ${config.fontSize} font-bold shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 ${
                 config.buttonWidth === 'full' ? 'w-full' : 'w-auto'
               }`}
               style={{

@@ -104,7 +104,7 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
           <button
             type="button"
             onClick={() => setTab('upload')}
-            className={`px-2 py-0.5 rounded-md transition-all cursor-pointer ${
+            className={`px-2 py-0.5 rounded-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               tab === 'upload'
                 ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs font-semibold'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -115,7 +115,7 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
           <button
             type="button"
             onClick={() => setTab('url')}
-            className={`px-2 py-0.5 rounded-md transition-all cursor-pointer ${
+            className={`px-2 py-0.5 rounded-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               tab === 'url'
                 ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-2xs font-semibold'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -162,7 +162,7 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
               onClick={() => !isUploading && fileInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-all ${
+              className={`border-2 border-dashed rounded-2xl p-4 text-center cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 isUploading
                   ? 'border-indigo-300 bg-indigo-50/50 dark:bg-indigo-950/20 cursor-wait'
                   : isDragging

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { Product, CartItem, PaymentMethod, Order } from '../types';
 import { EmptyState } from '../components/common/EmptyState';
 import { Modal } from '../components/common/Modal';
+import { useFocusTrap } from '../lib/useFocusTrap';
 import { MotionCard } from '../components/common/MotionCard';
 import { ExportDropdown } from '../components/common/ExportDropdown';
 import {
@@ -38,10 +39,22 @@ export const POSPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'all' | 'products' | 'services'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [cart, setCart] = useState<CartItem[]>([]);
+  const cartPanelRef = useRef<HTMLDivElement>(null);
   const [discountPercent, setDiscountPercent] = useState<number>(0);
   const [taxPercent] = useState<number>(15); // 15% VAT
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const checkoutRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(checkoutRef, isCheckoutOpen);
+
+  useEffect(() => {
+    if (!isCheckoutOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsCheckoutOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isCheckoutOpen]);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const [saleCompleted, setSaleCompleted] = useState<boolean>(false);
   const [completedOrderNum, setCompletedOrderNum] = useState<string>('');
@@ -268,7 +281,7 @@ export const POSPage: React.FC = () => {
         <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 self-start sm:self-auto">
           <button
             onClick={() => setViewMode('register')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               viewMode === 'register'
                 ? 'glass-panel text-indigo-600 dark:text-indigo-400'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -279,7 +292,7 @@ export const POSPage: React.FC = () => {
           </button>
           <button
             onClick={() => setViewMode('history')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               viewMode === 'history'
                 ? 'glass-panel text-indigo-600 dark:text-indigo-400'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -325,7 +338,7 @@ export const POSPage: React.FC = () => {
                     <button
                       key={cat}
                       onClick={() => setActiveCategory(cat)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         activeCategory === cat
                           ? 'bg-indigo-600 text-white shadow-xs'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -354,7 +367,7 @@ export const POSPage: React.FC = () => {
                       whileHover={{ scale: 1.01, y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => addToCart(item)}
-                      className="glass-panel p-3 rounded-2xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-all cursor-pointer flex flex-col justify-between group"
+                      className="glass-panel p-3 rounded-2xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex flex-col justify-between group"
                     >
                       <div>
                         <div className="relative h-24 rounded-xl overflow-hidden mb-2 bg-slate-100 dark:bg-slate-800">
@@ -394,7 +407,7 @@ export const POSPage: React.FC = () => {
             </div>
 
             {/* Right Column: Cart Panel & Checkout (4-5 cols) */}
-            <div className="lg:col-span-5 xl:col-span-4 glass-panel rounded-2xl p-5 space-y-4">
+            <div ref={cartPanelRef} className="lg:col-span-5 xl:col-span-4 glass-panel rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                   <Receipt className="w-5 h-5 text-indigo-600" />
@@ -516,6 +529,24 @@ export const POSPage: React.FC = () => {
                 </div>
               )}
             </div>
+
+            {/* Mobile shortcut: the cart sits below the catalog, so give the
+                total a sticky jump target instead of a long scroll. */}
+            {cart.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  cartPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="lg:hidden fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] z-30 flex min-h-12 items-center justify-between rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white shadow-lg shadow-indigo-500/30"
+              >
+                <span>
+                  {cart.reduce((sum, item) => sum + item.quantity, 0)} items · R
+                  {grandTotal.toFixed(2)}
+                </span>
+                <span>View cart</span>
+              </button>
+            )}
           </motion.div>
         ) : (
           /* ================= POS HISTORY VIEW ================= */
@@ -613,7 +644,7 @@ export const POSPage: React.FC = () => {
                     <button
                       key={pm}
                       onClick={() => setHistoryPaymentFilter(pm)}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         historyPaymentFilter === pm
                           ? 'glass-panel text-indigo-600 dark:text-indigo-400'
                           : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
@@ -702,11 +733,17 @@ export const POSPage: React.FC = () => {
       {/* Checkout Payment Modal */}
       {isCheckoutOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-900/60 backdrop-blur-xs">
-          <div className="glass-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-md w-full space-y-5 animate-in zoom-in-95 max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
+          <div
+            ref={checkoutRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pos-checkout-title"
+            className="glass-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 max-w-md w-full space-y-5 animate-in zoom-in-95 max-h-[calc(100dvh-1.5rem)] overflow-y-auto"
+          >
             {!saleCompleted ? (
               <>
                 <div className="text-center">
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                  <h3 id="pos-checkout-title" className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
                     Select Payment Method
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -783,7 +820,7 @@ export const POSPage: React.FC = () => {
                         key={pm.id}
                         type="button"
                         onClick={() => setPaymentMethod(pm.id as PaymentMethod)}
-                        className={`p-3 rounded-2xl border flex flex-col items-center gap-2 cursor-pointer transition-all ${
+                        className={`p-3 rounded-2xl border flex flex-col items-center gap-2 cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                           paymentMethod === pm.id
                             ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-bold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50'

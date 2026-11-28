@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 
 interface ModalProps {
   isOpen: boolean;
@@ -19,6 +20,9 @@ export const Modal: React.FC<ModalProps> = ({
   children,
   maxWidth = 'max-w-xl',
 }) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(modalRef, isOpen);
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -50,6 +54,7 @@ export const Modal: React.FC<ModalProps> = ({
 
           {/* Modal Container */}
           <motion.div
+            ref={modalRef}
             role="dialog"
             aria-modal="true"
             aria-label={title}
@@ -74,7 +79,7 @@ export const Modal: React.FC<ModalProps> = ({
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                className="min-h-11 min-w-11 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />

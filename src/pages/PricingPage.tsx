@@ -159,6 +159,9 @@ export const PricingPage: React.FC = () => {
 
             <button
               type="button"
+              role="switch"
+              aria-checked={isYearly}
+              aria-label="Bill yearly and save 20%"
               onClick={() => setIsYearly(!isYearly)}
               className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
                 isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
@@ -201,7 +204,7 @@ export const PricingPage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className={`glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all relative ${
+                className={`glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] relative ${
                   plan.isPopular
                     ? 'border-2 border-indigo-500 shadow-indigo-500/20 lg:-translate-y-2'
                     : ''
@@ -265,7 +268,7 @@ export const PricingPage: React.FC = () => {
                       type="button"
                       disabled={checkoutLoading !== null}
                       onClick={() => handleCheckout(plan)}
-                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
+                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
                           ? 'text-white bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20'
                           : 'text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
@@ -400,7 +403,7 @@ export const PricingPage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="glass-panel rounded-2xl overflow-hidden transition-all"
+                  className="glass-panel rounded-2xl overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 >
                   <button
                     type="button"

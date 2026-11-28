@@ -156,7 +156,7 @@ export const SecurityPage: React.FC = () => {
           </div>
           <a
             href="mailto:hello@mygrafixmedia.com"
-            className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md whitespace-nowrap transition-all"
+            className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           >
             Contact Security Team
           </a>

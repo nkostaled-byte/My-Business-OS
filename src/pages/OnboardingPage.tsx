@@ -286,7 +286,7 @@ export const OnboardingPage: React.FC = () => {
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setStep('create')}
-                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-all duration-200 cursor-pointer group"
+                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center mb-4 group-hover:bg-indigo-200 dark:group-hover:bg-indigo-900/60 transition-colors">
                     <Building2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
@@ -297,7 +297,7 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                     Start using My Business OS immediately. You can connect a My Grafix Media website later.
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-2 transition-all">
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]">
                     <span>Create Business</span>
                     <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
                   </div>
@@ -307,7 +307,7 @@ export const OnboardingPage: React.FC = () => {
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setStep('claim')}
-                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-all duration-200 cursor-pointer group"
+                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center mb-4 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900/60 transition-colors">
                     <KeyRound className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
@@ -318,7 +318,7 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                     Already have a website built by My Grafix Media? Enter your Claim Code to link your existing business.
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:gap-2 transition-all">
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]">
                     <span>Claim Business</span>
                     <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
                   </div>
@@ -424,7 +424,7 @@ export const OnboardingPage: React.FC = () => {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Premium Barbershop &amp; Spa"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     />
                   </div>
                 </div>
@@ -438,7 +438,7 @@ export const OnboardingPage: React.FC = () => {
                     <select
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all appearance-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                     >
                       <option value="">Select your business type</option>
                       {BUSINESS_TYPES.map((t) => (
@@ -458,7 +458,7 @@ export const OnboardingPage: React.FC = () => {
                       <select
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all appearance-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                       >
                         {COUNTRIES.map((c) => (
                           <option key={c.code} value={c.code}>{c.name}</option>
@@ -476,7 +476,7 @@ export const OnboardingPage: React.FC = () => {
                       <select
                         value={currency}
                         onChange={(e) => setCurrency(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all appearance-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                       >
                         {CURRENCIES.map((c) => (
                           <option key={c.code} value={c.code}>{c.label}</option>
@@ -495,7 +495,7 @@ export const OnboardingPage: React.FC = () => {
                     <select
                       value={timezone}
                       onChange={(e) => setTimezone(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all appearance-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                     >
                       {TIMEZONES.map((tz) => (
                         <option key={tz} value={tz}>{tz.replace('_', ' ')}</option>
@@ -516,7 +516,7 @@ export const OnboardingPage: React.FC = () => {
                         value={businessEmail}
                         onChange={(e) => setBusinessEmail(e.target.value)}
                         placeholder={userEmail || "business@example.com"}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       />
                     </div>
                   </div>
@@ -532,7 +532,7 @@ export const OnboardingPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+27 82 123 4567"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       />
                     </div>
                   </div>
@@ -547,7 +547,7 @@ export const OnboardingPage: React.FC = () => {
                     value={logoUrl}
                     onChange={(e) => setLogoUrl(e.target.value)}
                     placeholder="https://example.com/logo.png"
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   />
                 </div>
 
@@ -561,7 +561,7 @@ export const OnboardingPage: React.FC = () => {
                         key={c.value}
                         type="button"
                         onClick={() => setPrimaryColor(c.value)}
-                        className={`w-8 h-8 rounded-lg border-2 transition-all cursor-pointer ${
+                        className={`w-8 h-8 rounded-lg border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                           primaryColor === c.value
                             ? 'border-slate-900 dark:border-slate-100 scale-110 shadow-md'
                             : 'border-transparent hover:scale-105'
@@ -583,7 +583,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -669,7 +669,7 @@ export const OnboardingPage: React.FC = () => {
                       value={claimCode}
                       onChange={(e) => setClaimCode(e.target.value)}
                       placeholder="e.g. ABC123XYZ"
-                      className="w-full pl-10 pr-3.5 py-3 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/30 transition-all uppercase tracking-widest font-mono"
+                      className="w-full pl-10 pr-3.5 py-3 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] uppercase tracking-widest font-mono"
                       maxLength={20}
                     />
                   </div>
@@ -684,7 +684,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>

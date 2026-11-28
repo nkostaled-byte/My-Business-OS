@@ -83,7 +83,7 @@ export const FeaturesPage: React.FC = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
-            className="glass-panel p-8 rounded-3xl hover:border-indigo-400/50 transition-all group"
+            className="glass-panel p-8 rounded-3xl hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
           >
             <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <feat.icon className="w-6 h-6" />

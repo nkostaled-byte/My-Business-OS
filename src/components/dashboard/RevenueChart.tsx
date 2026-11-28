@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AreaChart,
   Area,
@@ -22,7 +22,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
   data,
   currencyPrefix = 'R',
 }) => {
-  const [period, setPeriod] = useState('This Month');
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
@@ -40,15 +40,9 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
             Track business earnings over time
           </p>
         </div>
-        <select
-          value={period}
-          onChange={(e) => setPeriod(e.target.value)}
-          className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium glass-subtle text-slate-700 dark:text-slate-200 focus:outline-hidden cursor-pointer"
-        >
-          <option>This Month</option>
-          <option>Last Quarter</option>
-          <option>This Year</option>
-        </select>
+        <span className="rounded-lg px-3 py-1.5 text-[11px] sm:text-xs font-medium glass-subtle text-slate-600 dark:text-slate-300">
+          Recent period
+        </span>
       </div>
 
       {data.length === 0 ? (
@@ -64,7 +58,14 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.35, delay: 0.1 }}
           className="w-full h-48 sm:h-64 mt-2"
+          role="img"
+          aria-label="Revenue overview chart"
         >
+          <p className="sr-only">
+            {data
+              .map((point) => `${point.date}: ${currencyPrefix}${point.revenue.toLocaleString()}`)
+              .join('; ')}
+          </p>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 5, left: -25, bottom: 0 }}>
               <defs>
@@ -78,13 +79,13 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
                 dataKey="date"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 12, fill: '#94A3B8' }}
+                tick={{ fontSize: 12, fill: 'var(--color-chart-tick)' }}
                 dy={10}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 12, fill: '#94A3B8' }}
+                tick={{ fontSize: 12, fill: 'var(--color-chart-tick)' }}
                 tickFormatter={(val) => `${currencyPrefix}${val / 1000}k`}
               />
               <Tooltip
@@ -115,7 +116,7 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
                 fillOpacity={1}
                 fill="url(#revenueGradient)"
                 activeDot={{ r: 6, fill: '#4F46E5', stroke: '#FFF', strokeWidth: 2 }}
-                isAnimationActive={true}
+                isAnimationActive={!reduceMotion}
                 animationDuration={1200}
                 animationEasing="ease-in-out"
               />

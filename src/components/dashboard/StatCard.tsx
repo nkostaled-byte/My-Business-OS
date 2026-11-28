@@ -47,7 +47,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           boxShadow: '0 2px 4px rgba(15,23,42,0.05), 0 14px 32px -8px rgba(15,23,42,0.25)',
         }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl bg-slate-900 dark:bg-[#12161c] p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
+        className="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
       >
         {/* Background decorative sparkline pattern */}
         <div className="absolute right-4 bottom-2 opacity-20 pointer-events-none">
@@ -62,10 +62,10 @@ export const StatCard: React.FC<StatCardProps> = ({
         </div>
 
         <div className="flex items-center justify-between z-10">
-          <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-indigo-100 uppercase tracking-wider">
             {title}
           </span>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-slate-200">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-indigo-100">
             <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
@@ -75,14 +75,14 @@ export const StatCard: React.FC<StatCardProps> = ({
             {formattedValue}
           </div>
           {changePercent !== null && changePercent !== undefined ? (
-            <div className="flex items-center gap-1 mt-1 text-[10px] sm:text-xs text-slate-300 font-medium">
+            <div className="flex items-center gap-1 mt-1 text-[10px] sm:text-xs text-indigo-100 font-medium">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>
                 ↑ {Math.abs(changePercent)}% {changeLabel}
               </span>
             </div>
           ) : (
-            <span className="text-xs text-slate-400 mt-1 block">No change data</span>
+            <span className="text-xs text-indigo-100/80 mt-1 block">No change data</span>
           )}
         </div>
       </motion.div>
