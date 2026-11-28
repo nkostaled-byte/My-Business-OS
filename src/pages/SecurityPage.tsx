@@ -18,7 +18,7 @@ export const SecurityPage: React.FC = () => {
     {
       icon: Lock,
       title: 'SSL Encryption',
-      desc: 'All traffic between your customers and your website is protected with 256-bit TLS encryption.'
+      desc: 'Traffic between your customers and your website is protected with TLS encryption.'
     },
     {
       icon: ShieldCheck,
@@ -38,26 +38,26 @@ export const SecurityPage: React.FC = () => {
     {
       icon: Database,
       title: 'Automatic Backups',
-      desc: 'Continuous real-time data backups ensure your business records are safe and recoverable.'
+      desc: 'Automated backups keep business records recoverable.'
     },
     {
       icon: Server,
       title: 'Modern Infrastructure',
-      desc: 'Built on distributed, fault-tolerant cloud containers with 99.98% guaranteed uptime.'
+      desc: 'Built on distributed cloud infrastructure designed for resilience.'
     }
   ];
 
   const complianceCards = [
-    { title: 'GDPR Ready', desc: 'Compliant with European data privacy and user consent regulations.' },
-    { title: 'POPIA Ready', desc: 'Fully aligned with South Africa’s Protection of Personal Information Act.' },
+    { title: 'GDPR-aware', desc: 'Data handling designed with European privacy and consent requirements in mind.' },
+    { title: 'POPIA-aligned', desc: 'Data handling designed around South Africa’s Protection of Personal Information Act.' },
     { title: 'Global Edge Network', desc: 'High-performance content delivery optimized for low latency across Africa and Europe.' },
     { title: 'Encrypted Storage', desc: 'Database records and media uploads are encrypted at rest.' }
   ];
 
   const bestPractices = [
     { title: 'Password Security', desc: 'Enforced strong password requirements with complexity checks.' },
-    { title: 'Two-Factor Authentication', desc: 'Enhanced account verification protocols (Coming Soon).' },
-    { title: 'Secure Infrastructure', desc: 'Automated vulnerability scanning and penetration testing.' },
+    { title: 'Session Security', desc: 'Token-based sessions with secure expiry and revocation.' },
+    { title: 'Secure Infrastructure', desc: 'Dependency audits and security patches.' },
     { title: 'Regular Updates', desc: 'Continuous security patches and dependency audits.' }
   ];
 
@@ -69,11 +69,11 @@ export const SecurityPage: React.FC = () => {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto">
-            Enterprise-grade <span className="text-indigo-600 dark:text-indigo-400">Security</span>
+            Security &amp; <span className="text-indigo-600 dark:text-indigo-400">Data Protection</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Keeping your business and customer data secure with state-of-the-art encryption, threat monitoring, and infrastructure redundancy.
+            Keeping your business and customer data secure with encryption, access controls and reliable cloud infrastructure.
           </p>
         </div>
       </section>

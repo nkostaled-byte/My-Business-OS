@@ -69,7 +69,7 @@ export const MarketingPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  <span>Easy setup in 2 minutes</span>
+                  <span>Guided setup</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -89,7 +89,7 @@ export const MarketingPage: React.FC = () => {
                     <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
                     <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
                     <span className="ml-2 text-[10px] text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-0.5 rounded-md font-mono">
-                      dashboard.mygrafixmedia.com
+                      dashboard.mygrafixmedia.com · Preview
                     </span>
                   </div>
 

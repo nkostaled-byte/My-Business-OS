@@ -11,9 +11,7 @@ import {
   Building, 
   UsersRound, 
   Handshake, 
-  MessageSquare,
-  Globe2,
-  Share2
+  MessageSquare
 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -30,8 +28,25 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // No contact-form backend is wired yet, so hand the message to the user's
+    // email client instead of claiming it was sent.
+    const subject = encodeURIComponent(
+      `[${formData.subject}] ${formData.businessName || formData.name}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${formData.name}`,
+        `Business: ${formData.businessName}`,
+        `Email: ${formData.email}`,
+        `Phone: ${formData.phone}`,
+        '',
+        formData.message,
+      ].join('\n')
+    );
+    window.location.href = `mailto:sales@mygrafixmedia.co.za?subject=${subject}&body=${body}`;
     setFormSubmitted(true);
-    addToast('Message sent successfully! Our team will get back to you within 2 hours.', 'success');
+    addToast('Your email app should open with the message ready to send.', 'info');
   };
 
   const contactCards = [
@@ -64,19 +79,19 @@ export const ContactPage: React.FC = () => {
   const faqs = [
     {
       q: 'How long does a website take to launch?',
-      a: 'Your website is generated instantly when you sign up! You can customize your content, branding, and services in minutes, and publish immediately to your custom domain.'
+      a: 'Your website is built from your dashboard content. You can customise your branding, services and products, then publish when you are ready.'
     },
     {
       q: 'Can I migrate my current website?',
-      a: 'Yes. Our team can assist with migrating your existing domain, customer records, and product inventory over to My Business OS seamlessly.'
+      a: 'Our team can help move your domain, customer records and product catalogue. Contact us with your current setup and we will confirm what is involved.'
     },
     {
       q: 'Do you offer secure hosting?',
-      a: 'All websites hosted on My Business OS include enterprise-grade SSL certificates, automatic daily backups, and global edge delivery.'
+      a: 'Hosted sites use SSL certificates and global edge delivery. Contact us if you need details about the current hosting configuration.'
     },
     {
       q: 'Do you build custom software features?',
-      a: 'Our enterprise tier supports bespoke software additions, advanced API integrations, and dedicated account managers.'
+      a: 'Contact us to discuss custom setup, data migration or integrations for your business. We will confirm what is possible for your workflow.'
     }
   ];
 
@@ -236,8 +251,18 @@ export const ContactPage: React.FC = () => {
                 <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold">Message Received!</h3>
-                <p className="text-xs text-slate-500 max-w-md mx-auto">Thank you for getting in touch. A member of our team has received your enquiry and will reply shortly.</p>
+                <h3 className="text-lg font-bold">Your email app should open</h3>
+                <p className="text-xs text-slate-500 max-w-md mx-auto">
+                  Send the prepared email and our team will reply within one business day. If your
+                  email app did not open, email{' '}
+                  <a
+                    href="mailto:sales@mygrafixmedia.co.za"
+                    className="font-semibold text-indigo-600 hover:underline"
+                  >
+                    sales@mygrafixmedia.co.za
+                  </a>{' '}
+                  directly.
+                </p>
                 <button
                   onClick={() => setFormSubmitted(false)}
                   className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-md cursor-pointer"
@@ -282,16 +307,6 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Map Placeholder Card */}
-            <div className="bg-slate-100 dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 text-center space-y-3">
-              <div className="w-full h-40 rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-400 font-semibold text-xs relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-indigo-500/10" />
-                <span className="relative z-10 flex items-center gap-2">
-                  <Globe2 className="w-4 h-4 text-indigo-600" /> Cape Town, South Africa Map Grid
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">Global edge infrastructure deployed across South Africa & Europe.</p>
-            </div>
           </div>
         </div>
       </section>
