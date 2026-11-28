@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useToast } from '../context/ToastContext';
+import api from '../lib/api-client';
 import { 
   Mail, 
   MapPin, 
@@ -17,6 +18,7 @@ import {
 export const ContactPage: React.FC = () => {
   const { addToast } = useToast();
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     businessName: '',
@@ -26,27 +28,31 @@ export const ContactPage: React.FC = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
 
-    // No contact-form backend is wired yet, so hand the message to the user's
-    // email client instead of claiming it was sent.
-    const subject = encodeURIComponent(
-      `[${formData.subject}] ${formData.businessName || formData.name}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${formData.name}`,
-        `Business: ${formData.businessName}`,
-        `Email: ${formData.email}`,
-        `Phone: ${formData.phone}`,
-        '',
-        formData.message,
-      ].join('\n')
-    );
-    window.location.href = `mailto:sales@mygrafixmedia.co.za?subject=${subject}&body=${body}`;
-    setFormSubmitted(true);
-    addToast('Your email app should open with the message ready to send.', 'info');
+    try {
+      const result = await api.post('/api/contact', {
+        name: formData.name,
+        businessName: formData.businessName,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+      });
+
+      if (result.success) {
+        setFormSubmitted(true);
+        addToast('Message sent. We will reply within one business day.', 'success');
+      } else {
+        addToast(result.error || 'Could not send your message. Please try again.', 'error');
+      }
+    } catch {
+      addToast('Could not send your message. Please try again.', 'error');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const contactCards = [
@@ -54,25 +60,25 @@ export const ContactPage: React.FC = () => {
       icon: UsersRound,
       title: 'Sales & Growth',
       desc: 'Talk with our advisors about custom software, pricing, and scaling your business.',
-      contact: 'sales@mygrafixmedia.co.za'
+      contact: 'designmygrafix@gmail.com'
     },
     {
       icon: HelpCircle,
       title: 'Customer Support',
       desc: 'Need technical assistance with your website, orders, or POS? Reach out to our support team.',
-      contact: 'support@mygrafixmedia.co.za'
+      contact: 'designmygrafix@gmail.com'
     },
     {
       icon: Handshake,
       title: 'Partnerships',
       desc: 'Explore agency partnerships, integration collaborations, and affiliate opportunities.',
-      contact: 'partners@mygrafixmedia.co.za'
+      contact: 'designmygrafix@gmail.com'
     },
     {
       icon: MessageSquare,
       title: 'General Enquiries',
       desc: 'For media, press, and general questions regarding our platform.',
-      contact: 'info@mygrafixmedia.co.za'
+      contact: 'designmygrafix@gmail.com'
     }
   ];
 
@@ -138,7 +144,12 @@ export const ContactPage: React.FC = () => {
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{c.desc}</p>
                   </div>
                   <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                    <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">{c.contact}</span>
+                    <a
+                      href={`mailto:${c.contact}`}
+                      className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      {c.contact}
+                    </a>
                   </div>
                 </div>
               );
@@ -241,9 +252,10 @@ export const ContactPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={submitting}
+                  className="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
-                  <Send className="w-4 h-4" /> Send Message
+                  <Send className="w-4 h-4" /> {submitting ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             ) : (
@@ -251,17 +263,17 @@ export const ContactPage: React.FC = () => {
                 <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold">Your email app should open</h3>
+                <h3 className="text-lg font-bold">Message sent</h3>
                 <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  Send the prepared email and our team will reply within one business day. If your
-                  email app did not open, email{' '}
+                  Thanks for getting in touch. We will reply to {formData.email} within one business
+                  day. If you need to reach us directly, email{' '}
                   <a
-                    href="mailto:sales@mygrafixmedia.co.za"
+                    href="mailto:designmygrafix@gmail.com"
                     className="font-semibold text-indigo-600 hover:underline"
                   >
-                    sales@mygrafixmedia.co.za
-                  </a>{' '}
-                  directly.
+                    designmygrafix@gmail.com
+                  </a>
+                  .
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}
