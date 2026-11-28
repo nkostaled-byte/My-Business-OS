@@ -68,19 +68,19 @@ export const PublicHeader: React.FC = () => {
             role="switch"
             aria-checked={theme === 'dark'}
             aria-label="Toggle dark mode"
-            className="relative w-20 h-11 shrink-0 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors cursor-pointer flex items-center p-1.5"
+            className="relative h-11 w-16 shrink-0 cursor-pointer rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
-            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
-              <Sun className="w-4 h-4" />
-            </span>
-            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">
-              <Moon className="w-4 h-4" />
-            </span>
             <span
-              className={`absolute top-1/2 left-1.5 w-8 h-8 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform duration-200 ${
-                theme === 'dark' ? 'translate-x-9' : 'translate-x-0'
-              }`}
+              aria-hidden="true"
+              className="absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full bg-slate-200 transition-colors duration-200 dark:bg-slate-700"
             />
+            <span
+              className={`absolute left-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-transform duration-200 ${
+                theme === 'dark' ? 'translate-x-8' : 'translate-x-0'
+              }`}
+            >
+              {theme === 'dark' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+            </span>
           </button>
 
           <NavLink

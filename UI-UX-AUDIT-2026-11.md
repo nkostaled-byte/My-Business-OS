@@ -290,7 +290,7 @@ There are **504** `text-slate-400` uses, many for 10–11px labels. This is the 
 - Replaced the dark revenue KPI with an indigo gradient in both themes. **Light mode is otherwise consistent; there are no theme-specific dark panels.**
 - Added a sticky mobile cart bar to POS so the total and a “View cart” jump target stay reachable while scrolling the catalog; the checkout dialog now has `role="dialog"`, `aria-modal`, a labelled title, a focus trap and Escape-to-close.
 - Compacted the mobile cookie banner: the description is desktop-only, leaving a 138px notice with 44px controls.
-- Exposed the pricing monthly/yearly control as a switch and corrected the switch knob travel so both theme toggles are visually centred.
+- Exposed the pricing monthly/yearly control as a switch, converted its side labels to buttons, and rebuilt all three switches on a 64×32 track with a 24px knob, 4px inset and 32px travel; the header knob shows the active theme icon. Geometry was measured in-browser to be symmetric in both states.
 
 ### Still open
 

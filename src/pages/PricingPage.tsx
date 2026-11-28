@@ -148,14 +148,15 @@ export const PricingPage: React.FC = () => {
             transition={{ delay: 0.3 }}
             className="pt-4 flex items-center justify-center gap-3"
           >
-            <span
+            <button
+              type="button"
+              onClick={() => setIsYearly(false)}
               className={`text-xs sm:text-sm font-semibold cursor-pointer ${
                 !isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 dark:text-slate-400'
               }`}
-              onClick={() => setIsYearly(false)}
             >
               Pay monthly
-            </span>
+            </button>
 
             <button
               type="button"
@@ -163,20 +164,26 @@ export const PricingPage: React.FC = () => {
               aria-checked={isYearly}
               aria-label="Bill yearly and save 20%"
               onClick={() => setIsYearly(!isYearly)}
-              className={`relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden ${
-                isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
-              }`}
+              className="relative inline-flex h-11 w-16 shrink-0 cursor-pointer items-center rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
               <span
-                className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                  isYearly ? 'translate-x-7' : 'translate-x-0'
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full transition-colors duration-200 ease-in-out ${
+                  isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute left-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out ${
+                  isYearly ? 'translate-x-8' : 'translate-x-0'
                 }`}
               />
             </button>
 
-            <div
-              className="flex items-center gap-2 cursor-pointer"
+            <button
+              type="button"
               onClick={() => setIsYearly(true)}
+              className="flex items-center gap-2 cursor-pointer"
             >
               <span
                 className={`text-xs sm:text-sm font-semibold ${
@@ -188,7 +195,7 @@ export const PricingPage: React.FC = () => {
               <span className="text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
                 Save 20%
               </span>
-            </div>
+            </button>
           </motion.div>
         </div>
 
