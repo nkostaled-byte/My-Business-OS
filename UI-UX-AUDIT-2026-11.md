@@ -290,7 +290,8 @@ There are **504** `text-slate-400` uses, many for 10–11px labels. This is the 
 - Replaced the dark revenue KPI with an indigo gradient in both themes. **Light mode is otherwise consistent; there are no theme-specific dark panels.**
 - Added a sticky mobile cart bar to POS so the total and a “View cart” jump target stay reachable while scrolling the catalog; the checkout dialog now has `role="dialog"`, `aria-modal`, a labelled title, a focus trap and Escape-to-close.
 - Compacted the mobile cookie banner: the description is desktop-only, leaving a 138px notice with 44px controls.
-- Exposed the pricing monthly/yearly control as a switch, converted its side labels to buttons, and rebuilt all three switches on a 64×32 track with a 24px knob, 4px inset and 32px travel; the header knob shows the active theme icon. Geometry was measured in-browser to be symmetric in both states.
+- Exposed the pricing monthly/yearly control as a switch, converted its side labels to buttons, and rebuilt all four switches (public header, dashboard header, pricing, upgrade modal) on a 64×32 track with a 24px knob, 4px inset and 32px travel; the header knob shows the active theme icon. Geometry was measured in-browser to be symmetric in both states.
+- Removed the dead date-range selector from the dashboard overview — it changed its own value but never filtered any metric, matching the earlier removal of the chart period selector.
 
 ### Still open
 
@@ -305,6 +306,7 @@ There are **504** `text-slate-400` uses, many for 10–11px labels. This is the 
 - **No authenticated dashboard session** was available, so dashboard pages were reviewed from source and component behavior, not live screenshots. Public home/pricing/contact/login were captured at 390×844 and 1440×900 from the production build.
 - **Light-mode check:** confirmed by capturing home and pricing at 1440×900 and 390×844 with `grafix_theme=light`. Rendered body background was `rgb(247,248,250)` with `rgb(15,23,42)` text; the only previously dark surface was the intentional revenue KPI, now an indigo gradient. No dark panels remain in light mode.
 - **Automated checks:** `npm run lint` (`tsc --noEmit`) and `npm run build` pass. The mobile menu was exercised over CDP; computed muted text is `rgb(91,107,124)` (≈5.1:1 on `#f7f8fa`), mobile `scrollWidth === innerWidth === 390`, and the menu exposes all five links.
+- **Full public sweep:** all ten public routes (home, pricing, features, resources, company, contact, privacy, terms, security, login) were loaded at 390×844; every one reports `scrollWidth === innerWidth`, and every rendered switch measures 64×44 with a 64×32 track and a symmetric 4px knob inset.
 - **No real-device or Safari testing**; safe-area and iOS input fixes are present in CSS but not verified on hardware.
 - **No screen-reader or keyboard-only pass**; findings are based on markup and interaction code.
 - **No analytics or session data**; prioritization is heuristic.

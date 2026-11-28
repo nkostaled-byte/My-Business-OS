@@ -53,42 +53,52 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
 
           {/* Toggle */}
           <div className="flex items-center justify-center gap-3 pt-2">
-            <span
-              className={`text-xs font-semibold cursor-pointer ${
-                !isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500'
-              }`}
-              onClick={() => setIsYearly(false)}
-            >
-              Monthly
-            </span>
             <button
               type="button"
-              onClick={() => setIsYearly(!isYearly)}
-              className={`relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+              onClick={() => setIsYearly(false)}
+              className={`text-xs font-semibold cursor-pointer ${
+                !isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
+              Monthly
+            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isYearly}
+              aria-label="Bill yearly and save 20%"
+              onClick={() => setIsYearly(!isYearly)}
+              className="relative inline-flex h-11 w-16 shrink-0 cursor-pointer items-center rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+            >
               <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                  isYearly ? 'translate-x-6' : 'translate-x-0'
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full transition-colors duration-200 ease-in-out ${
+                  isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute left-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out ${
+                  isYearly ? 'translate-x-8' : 'translate-x-0'
                 }`}
               />
             </button>
-            <div
-              className="flex items-center gap-1.5 cursor-pointer"
+            <button
+              type="button"
               onClick={() => setIsYearly(true)}
+              className="flex items-center gap-1.5 cursor-pointer"
             >
               <span
                 className={`text-xs font-semibold ${
-                  isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500'
+                  isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 Yearly
               </span>
-              <span className="text-emerald-600 dark:text-emerald-400 text-[9px] font-extrabold uppercase tracking-wide">
+              <span className="text-emerald-700 dark:text-emerald-300 text-[9px] font-extrabold uppercase tracking-wide">
                 Save 20%
               </span>
-            </div>
+            </button>
           </div>
         </div>
 
