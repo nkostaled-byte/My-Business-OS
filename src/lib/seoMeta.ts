@@ -34,7 +34,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: 'Bookings, POS, Orders & Inventory Software | My Business OS',
     description:
-      'My Business OS helps you manage bookings, orders, point of sale, inventory, and analytics — all in one platform designed for growth.',
+      'My Business OS brings bookings, point of sale, orders, inventory, invoicing, customers and analytics into one platform for growing South African businesses.',
     priority: 1.0,
     changefreq: 'weekly',
     staticContent: {
@@ -49,13 +49,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
         'Inventory and stock control',
         'Invoicing and customer records',
         'Revenue analytics and reports',
+        'Free plan, paid plans from R49/month',
       ],
     },
   },
   '/features': {
     title: 'Features — Bookings, POS & Inventory | My Business OS',
     description:
-      'Bookings, point of sale, orders, invoicing, inventory, staff, forms, and analytics in one unified business platform.',
+      'Explore My Business OS features: online bookings, point of sale, order management, inventory, invoicing, customer CRM, staff access, forms and analytics.',
     priority: 0.9,
     changefreq: 'monthly',
     staticContent: {
@@ -72,6 +73,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
         'Invoicing with PDFs',
         'Customers and CRM',
         'Staff and team access',
+        'Order tracking and customer status updates',
         'Analytics and reports',
       ],
     },
@@ -79,14 +81,15 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/pricing': {
     title: 'Pricing — Free to Professional Plans | My Business OS',
     description:
-      'Simple, transparent pricing for My Business OS. Start free and choose Starter, Growth, Business or Professional as you grow - upgrade, downgrade or cancel anytime.',
+      'Simple, transparent pricing for My Business OS. Start free, then choose Starter, Growth, Business or Professional as you grow. Upgrade or cancel anytime.',
     priority: 0.9,
     changefreq: 'monthly',
     staticContent: {
       heading: 'Simple, transparent pricing built for your growth',
       paragraphs: [
         'Start free and upgrade as your business grows. Free, Starter, Growth, Business and Professional plans are available with monthly or annual billing; upgrade, downgrade or cancel at any time.',
-        'Visit the pricing page for the current plan features and prices.',
+        // Keep these prices in sync with src/data/pricingData.ts.
+        'Current plans: Free, Starter R49/month, Growth R249/month, Business R399/month and Professional R749/month. Annual billing saves 20%.',
       ],
       bullets: [
         'Free plan for getting started',
@@ -105,9 +108,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     index: false,
   },
   '/company': {
-    title: 'About My Business OS | My Grafix Media',
+    title: 'About My Business OS | Built by My Grafix Media',
     description:
-      'Learn about My Business OS — our mission to eliminate software fragmentation with enterprise-grade operational tools for growing businesses.',
+      'Learn about My Business OS — our mission to eliminate software fragmentation with enterprise-grade operational tools for growing businesses in South Africa.',
     priority: 0.5,
     changefreq: 'monthly',
     staticContent: {
@@ -125,9 +128,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
   },
   '/contact': {
-    title: 'Contact Us | My Business OS',
+    title: 'Contact My Business OS | Cape Town Sales & Support',
     description:
-      'Contact the My Business OS team with any questions, partnership ideas, or support requests — we are here to help your business grow.',
+      'Contact the Cape Town-based My Business OS team with questions, partnership ideas or support requests. We reply within one business day, Monday to Friday.',
     priority: 0.6,
     changefreq: 'yearly',
     staticContent: {
@@ -143,9 +146,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
   },
   '/privacy': {
-    title: 'Privacy Policy | My Business OS',
+    title: 'Privacy Policy & POPIA Compliance | My Business OS',
     description:
-      'How My Business OS and My Grafix Media collect, use, and protect your personal information.',
+      'How My Business OS and My Grafix Media collect, use, store and protect personal information under POPIA and GDPR, and how to exercise your rights.',
     priority: 0.2,
     changefreq: 'yearly',
     staticContent: {
@@ -156,9 +159,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
   },
   '/terms': {
-    title: 'Terms of Service | My Business OS',
+    title: 'Terms of Service & Subscription Terms | My Business OS',
     description:
-      'The terms and conditions governing your use of My Business OS, including subscriptions, billing, and acceptable use.',
+      'The terms governing your use of My Business OS, including subscriptions, billing, acceptable use, data ownership, cancellation and liability.',
     priority: 0.2,
     changefreq: 'yearly',
     staticContent: {
@@ -169,9 +172,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
   },
   '/security': {
-    title: 'Security | My Business OS',
+    title: 'Security, POPIA & Data Protection | My Business OS',
     description:
-      'Security measures, compliance standards, and best practices that protect your business data on My Business OS.',
+      'Security measures, POPIA-aligned data handling, access controls and responsible disclosure practices that protect your business data on My Business OS.',
     priority: 0.4,
     changefreq: 'yearly',
     staticContent: {
