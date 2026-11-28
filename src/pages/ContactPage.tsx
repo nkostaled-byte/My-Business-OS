@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import { 
   Mail, 
-  Phone, 
   MapPin, 
   Clock, 
   Send, 
@@ -69,11 +68,11 @@ export const ContactPage: React.FC = () => {
     },
     {
       q: 'Can I migrate my current website?',
-      a: 'Yes. Our team can assist with migrating your existing domain, customer records, and product inventory over to My Grafix OS seamlessly.'
+      a: 'Yes. Our team can assist with migrating your existing domain, customer records, and product inventory over to My Business OS seamlessly.'
     },
     {
       q: 'Do you offer secure hosting?',
-      a: 'All websites hosted on My Grafix OS include enterprise-grade SSL certificates, automatic daily backups, and global edge delivery.'
+      a: 'All websites hosted on My Business OS include enterprise-grade SSL certificates, automatic daily backups, and global edge delivery.'
     },
     {
       q: 'Do you build custom software features?',
@@ -94,7 +93,7 @@ export const ContactPage: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto"
           >
-            Contact <span className="text-indigo-600 dark:text-indigo-400">My Grafix Media</span>
+            Contact <span className="text-indigo-600 dark:text-indigo-400">My Business OS</span>
           </motion.h1>
 
           <motion.p 
@@ -147,8 +146,9 @@ export const ContactPage: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="John Doe"
@@ -158,8 +158,9 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Business Name</label>
+                    <label htmlFor="contact-business" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Business Name</label>
                     <input
+                      id="contact-business"
                       type="text"
                       placeholder="My Business"
                       value={formData.businessName}
@@ -171,8 +172,9 @@ export const ContactPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="john@business.com"
@@ -182,10 +184,11 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
                     <input
+                      id="contact-phone"
                       type="text"
-                      placeholder="+27 82 555 0192"
+                      placeholder="+27 82 123 4567"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
@@ -194,8 +197,9 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Subject</label>
+                  <label htmlFor="contact-subject" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Subject</label>
                   <select
+                    id="contact-subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
@@ -208,8 +212,9 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Message</label>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Message</label>
                   <textarea
+                    id="contact-message"
                     rows={5}
                     required
                     placeholder="Tell us how we can help you..."
@@ -266,10 +271,12 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-slate-900 dark:text-slate-100">Direct Line</p>
-                    <p className="text-slate-500 mt-0.5">+27 82 555 0192</p>
+                    <p className="font-bold text-slate-900 dark:text-slate-100">Email & Support</p>
+                    <p className="text-slate-500 mt-0.5">
+                      Use the contact form and we will reply within one business day.
+                    </p>
                   </div>
                 </div>
               </div>

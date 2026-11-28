@@ -32,7 +32,7 @@ export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }
   const [savingId, setSavingId] = useState<string | null>(null);
   const [noWebsiteOnly, setNoWebsiteOnly] = useState(false);
 
-  const visible = result ? (noWebsiteOnly ? result.filter((b) => !b.website) : result) : result;
+  const visible = result ? (noWebsiteOnly ? result.filter((b) => !b.website) : result) : [];
 
   const search = async (e: React.FormEvent) => {
     e.preventDefault();

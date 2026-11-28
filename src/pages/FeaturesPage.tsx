@@ -68,7 +68,7 @@ export const FeaturesPage: React.FC = () => {
       {/* Hero */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Everything you need to power your business
+          Everything you need to run bookings, POS, orders and inventory
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
           A single unified platform replacing 5+ separate software subscriptions with automated efficiency.
@@ -100,7 +100,7 @@ export const FeaturesPage: React.FC = () => {
 
       {/* CTA */}
       <div className="rounded-3xl bg-indigo-600 text-white p-10 text-center space-y-6 shadow-xl">
-        <h2 className="text-3xl font-extrabold">Ready to explore Business OS?</h2>
+        <h2 className="text-3xl font-extrabold">Ready to explore My Business OS?</h2>
         <p className="text-indigo-100 max-w-xl mx-auto">
           Pick a plan that fits your business and start running today. No hidden fees.
         </p>

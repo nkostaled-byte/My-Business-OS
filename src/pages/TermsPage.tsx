@@ -46,12 +46,12 @@ export const TermsPage: React.FC = () => {
         <div className="lg:col-span-3 space-y-12 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
           <div className="p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs text-indigo-900 dark:text-indigo-200 space-y-2">
             <p className="font-bold">Important Notice</p>
-            <p>These Terms of Service govern your use of My Grafix OS. By accessing or using our platform, you agree to be bound by these terms. Please read them carefully. These terms comply with the Protection of Personal Information Act (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international laws.</p>
+            <p>These Terms of Service govern your use of My Business OS. By accessing or using our platform, you agree to be bound by these terms. Please read them carefully. These terms comply with the Protection of Personal Information Act (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international laws.</p>
           </div>
 
           <section id="acceptance" className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">1. Acceptance of Terms</h2>
-            <p>By accessing or using My Grafix OS, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to all terms, you may not access our platform or publish websites through our service.</p>
+            <p>By accessing or using My Business OS, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to all terms, you may not access our platform or publish websites through our service.</p>
             <p>These terms constitute a legally binding agreement between you ("User", "Customer", or "you") and My Grafix Media ("Company", "we", "us", or "our"). If you are entering into these terms on behalf of a business entity, you represent that you have authority to bind that entity.</p>
           </section>
 
@@ -93,7 +93,7 @@ export const TermsPage: React.FC = () => {
 
           <section id="acceptable" className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">5. Acceptable Use</h2>
-            <p>You agree not to use My Grafix OS to:</p>
+            <p>You agree not to use My Business OS to:</p>
             <ul className="list-disc pl-5 space-y-2 text-xs">
               <li>Transmit malicious code, viruses, or any harmful components</li>
               <li>Engage in spam, phishing, or fraudulent activities</li>

@@ -45,7 +45,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         <div className="text-center space-y-3 pb-2">
           <div className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
             <Zap className="w-3.5 h-3.5" />
-            <span>Unlock Advanced My Grafix OS Capabilities</span>
+            <span>Unlock Advanced My Business OS Capabilities</span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             Choose a plan that matches your business scale. Switch between monthly and annual billing to save 20%.

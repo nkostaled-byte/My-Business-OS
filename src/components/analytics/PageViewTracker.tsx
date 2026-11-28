@@ -6,10 +6,9 @@ export const PageViewTracker: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (posthog.__loaded) {
-      posthog.capture('$pageview');
-    }
-  }, [location.pathname]);
+    // The deferred client queues this until posthog-js finishes loading.
+    posthog.capture('$pageview');
+  }, [location.pathname, location.search]);
 
   return null;
 };

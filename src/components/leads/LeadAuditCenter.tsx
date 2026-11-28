@@ -108,7 +108,7 @@ export const LeadAuditCenter: React.FC<Props> = ({ isOpen, onClose, onLeadSaved,
             </div>
           </form>
         ) : (
-          <AuditResultView result={result} onCreateLead={() => setShowLeadForm(true)} onNew={reset} onClose={close} businessName={businessName || result.audit.businessName} />
+          <AuditResultView result={result} onCreateLead={() => setShowLeadForm(true)} onNew={reset} onClose={close} businessName={businessName || result.audit.businessName || ''} />
         )}
       </Modal>
 

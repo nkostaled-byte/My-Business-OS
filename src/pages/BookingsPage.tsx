@@ -303,6 +303,7 @@ export const BookingsPage: React.FC = () => {
             <div className="flex items-center gap-2 sm:gap-3">
               <button
                 onClick={prevMonth}
+                aria-label="Previous month"
                 className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -312,6 +313,7 @@ export const BookingsPage: React.FC = () => {
               </h3>
               <button
                 onClick={nextMonth}
+                aria-label="Next month"
                 className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />

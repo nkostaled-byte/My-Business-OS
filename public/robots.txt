@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Private application routes. These also send X-Robots-Tag via _headers.
+Disallow: /app
+Disallow: /login
+Disallow: /onboarding
+
 Sitemap: https://dashboard.mygrafixmedia.com/sitemap.xml

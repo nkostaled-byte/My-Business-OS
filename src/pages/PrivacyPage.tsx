@@ -47,12 +47,12 @@ export const PrivacyPage: React.FC = () => {
         <div className="lg:col-span-3 space-y-12 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
           <div className="p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs text-indigo-900 dark:text-indigo-200 space-y-2">
             <p className="font-bold">Overview</p>
-            <p>At My Grafix Media ("we", "our", or "us"), we respect your privacy and are committed to protecting your personal information in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international data protection laws. This Privacy Policy outlines how we collect, use, store, and safeguard your data when you use My Grafix OS and our web services.</p>
+            <p>At My Grafix Media ("we", "our", or "us"), we respect your privacy and are committed to protecting your personal information in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international data protection laws. This Privacy Policy outlines how we collect, use, store, and safeguard your data when you use My Business OS and our web services.</p>
           </div>
 
           <section id="overview" className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">1. Overview</h2>
-            <p>This Privacy Policy applies to all users of My Grafix OS, including business owners, staff members, and end customers whose data is processed through our platform. We are committed to processing personal information lawfully, reasonably, and in a manner that does not infringe on your privacy.</p>
+            <p>This Privacy Policy applies to all users of My Business OS, including business owners, staff members, and end customers whose data is processed through our platform. We are committed to processing personal information lawfully, reasonably, and in a manner that does not infringe on your privacy.</p>
             <p>We process personal information in accordance with the 8 Conditions for Lawful Processing under POPIA and the principles of data minimization, purpose limitation, and accountability under GDPR.</p>
           </section>
 

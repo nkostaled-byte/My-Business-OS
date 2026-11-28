@@ -316,7 +316,7 @@ export const WebsiteManagerPage: React.FC = () => {
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Business Information</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Displayed on your website footer, contact page, and header. Saved directly to My Grafix OS — no need to leave this page.
+              Displayed on your website footer, contact page, and header. Saved directly to My Business OS — no need to leave this page.
             </p>
           </div>
           <button
@@ -438,7 +438,7 @@ export const WebsiteManagerPage: React.FC = () => {
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Website Engagement</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Real activity derived from your My Grafix data — bookings and enquiries your website drives.
+              Real activity derived from your My Business OS data — bookings and enquiries your website drives.
             </p>
           </div>
           <NavLink to="/app/analytics" className="text-xs font-bold text-indigo-600 hover:underline">

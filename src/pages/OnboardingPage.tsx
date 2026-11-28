@@ -295,7 +295,7 @@ export const OnboardingPage: React.FC = () => {
                     Create New Business
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Start using My Grafix OS immediately. You can connect a My Grafix Media website later.
+                    Start using My Business OS immediately. You can connect a My Grafix Media website later.
                   </p>
                   <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-2 transition-all">
                     <span>Create Business</span>
@@ -386,7 +386,7 @@ export const OnboardingPage: React.FC = () => {
                 Create Your Business
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
-                Set up your business profile to get started with My Grafix OS.
+                Set up your business profile to get started with My Business OS.
               </p>
 
               {error && (

@@ -39,9 +39,9 @@ export const MarketingPage: React.FC = () => {
             <div className="lg:col-span-6 space-y-6 text-left">
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.1]">
-                Smart solutions for{' '}
+                Run bookings, POS, orders and inventory{' '}
                 <span className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 bg-clip-text text-transparent">
-                  modern teams
+                  in one business OS
                 </span>
               </h1>
 
@@ -250,6 +250,11 @@ export const MarketingPage: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
               Designed specifically for service &amp; product businesses
             </h2>
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed sm:text-base">
+              One workspace for bookings, orders, point of sale, inventory, invoicing and customer
+              records — so your team stops re-entering the same information across disconnected
+              tools.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

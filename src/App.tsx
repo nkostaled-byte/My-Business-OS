@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import posthog from './lib/posthog';
 import { ThemeProvider } from './context/ThemeContext';
@@ -13,45 +13,104 @@ import { PageViewTracker } from './components/analytics/PageViewTracker';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 
-import { MarketingPage } from './pages/MarketingPage';
-import { PricingPage } from './pages/PricingPage';
-import { FeaturesPage } from './pages/FeaturesPage';
-import { ResourcesPage } from './pages/ResourcesPage';
-import { CompanyPage } from './pages/CompanyPage';
-
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPage } from './pages/PrivacyPage';
-import { TermsPage } from './pages/TermsPage';
-import { SecurityPage } from './pages/SecurityPage';
-import { LoginPage } from './pages/LoginPage';
-import { OnboardingPage } from './pages/OnboardingPage';
-import { WebsiteManagerPage } from './pages/WebsiteManagerPage';
-
-import { OverviewPage } from './pages/OverviewPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { OrdersPage } from './pages/OrdersPage';
-import { POSPage } from './pages/POSPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { BookingsPage } from './pages/BookingsPage';
-import { CustomersPage } from './pages/CustomersPage';
-import { LeadsPage } from './pages/LeadsPage';
-import { InventoryPage } from './pages/InventoryPage';
-import { StaffPage } from './pages/StaffPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { ImageStudioPage } from './pages/ImageStudioPage';
-import { ReviewsPage } from './pages/ReviewsPage';
-import { FormsPage } from './pages/FormsPage';
-import { InvoicesPage } from './pages/InvoicesPage';
-import { BillingPage } from './pages/BillingPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { PaystackCallbackPage } from './pages/PaystackCallbackPage';
+// Route-level code splitting keeps the marketing entry small and loads the
+// dashboard (POS, charts, tables) only when those routes are opened.
+const MarketingPage = lazy(() =>
+  import('./pages/MarketingPage').then((m) => ({ default: m.MarketingPage }))
+);
+const PricingPage = lazy(() =>
+  import('./pages/PricingPage').then((m) => ({ default: m.PricingPage }))
+);
+const FeaturesPage = lazy(() =>
+  import('./pages/FeaturesPage').then((m) => ({ default: m.FeaturesPage }))
+);
+const ResourcesPage = lazy(() =>
+  import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage }))
+);
+const CompanyPage = lazy(() =>
+  import('./pages/CompanyPage').then((m) => ({ default: m.CompanyPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const SecurityPage = lazy(() =>
+  import('./pages/SecurityPage').then((m) => ({ default: m.SecurityPage }))
+);
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const OnboardingPage = lazy(() =>
+  import('./pages/OnboardingPage').then((m) => ({ default: m.OnboardingPage }))
+);
+const WebsiteManagerPage = lazy(() =>
+  import('./pages/WebsiteManagerPage').then((m) => ({ default: m.WebsiteManagerPage }))
+);
+const OverviewPage = lazy(() =>
+  import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage }))
+);
+const AnalyticsPage = lazy(() =>
+  import('./pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
+);
+const OrdersPage = lazy(() =>
+  import('./pages/OrdersPage').then((m) => ({ default: m.OrdersPage }))
+);
+const POSPage = lazy(() => import('./pages/POSPage').then((m) => ({ default: m.POSPage })));
+const ProductsPage = lazy(() =>
+  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const BookingsPage = lazy(() =>
+  import('./pages/BookingsPage').then((m) => ({ default: m.BookingsPage }))
+);
+const CustomersPage = lazy(() =>
+  import('./pages/CustomersPage').then((m) => ({ default: m.CustomersPage }))
+);
+const LeadsPage = lazy(() =>
+  import('./pages/LeadsPage').then((m) => ({ default: m.LeadsPage }))
+);
+const InventoryPage = lazy(() =>
+  import('./pages/InventoryPage').then((m) => ({ default: m.InventoryPage }))
+);
+const StaffPage = lazy(() =>
+  import('./pages/StaffPage').then((m) => ({ default: m.StaffPage }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
+const ImageStudioPage = lazy(() =>
+  import('./pages/ImageStudioPage').then((m) => ({ default: m.ImageStudioPage }))
+);
+const ReviewsPage = lazy(() =>
+  import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage }))
+);
+const FormsPage = lazy(() =>
+  import('./pages/FormsPage').then((m) => ({ default: m.FormsPage }))
+);
+const InvoicesPage = lazy(() =>
+  import('./pages/InvoicesPage').then((m) => ({ default: m.InvoicesPage }))
+);
+const BillingPage = lazy(() =>
+  import('./pages/BillingPage').then((m) => ({ default: m.BillingPage }))
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
+);
+const PaystackCallbackPage = lazy(() =>
+  import('./pages/PaystackCallbackPage').then((m) => ({ default: m.PaystackCallbackPage }))
+);
 
 // ─── User Identification ──────────────────────────────────────────
 
 function UserIdentifier({ authState }: { authState: AuthState }) {
   useEffect(() => {
-    if (!posthog.__loaded) return;
     if (authState.isAuthenticated && authState.user) {
       posthog.identify(authState.user.id, {
         email: authState.user.email || undefined,
@@ -187,8 +246,9 @@ export default function App() {
             <ToastProvider>
               <BrowserRouter>
                 <SeoManager />
-                <PageViewTracker />
                 <UserIdentifier authState={authState} />
+                <PageViewTracker />
+                <Suspense fallback={<LoadingScreen message="Loading..." />}>
                 <Routes>
                   {/* ─── Public Website Layout ─────────────────────────── */}
                   <Route element={<PublicLayout />}>
@@ -259,6 +319,7 @@ export default function App() {
                   {/* ─── Fallback Catch-all ────────────────────────────── */}
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
+                </Suspense>
               </BrowserRouter>
             </ToastProvider>
           </AIProvider>

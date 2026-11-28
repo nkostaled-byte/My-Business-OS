@@ -12,7 +12,7 @@ export const ResourcesPage: React.FC = () => {
     },
     {
       type: 'Case Study',
-      title: 'How Apex Salon grew revenue by 42% using Business OS POS',
+      title: 'How Apex Salon grew revenue by 42% using My Business OS POS',
       desc: 'A deep dive into integrated inventory, POS sales, and online store orders.',
     },
     {
@@ -53,16 +53,28 @@ export const ResourcesPage: React.FC = () => {
                 {art.desc}
               </p>
             </div>
-            <a
-              href="#"
+            <NavLink
+              to="/contact"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:gap-2 transition-all"
             >
-              <span>Read article</span>
+              <span>Ask us about this</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </NavLink>
           </motion.div>
         ))}
       </div>
+
+      <p className="mx-auto max-w-2xl text-center text-sm text-slate-500 dark:text-slate-400">
+        Full guides are in preparation. In the meantime, our team can walk you through any of these
+        topics —{' '}
+        <NavLink
+          to="/contact"
+          className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+        >
+          talk to us
+        </NavLink>
+        .
+      </p>
     </div>
   );
 };

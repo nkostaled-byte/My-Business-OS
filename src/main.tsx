@@ -1,7 +1,7 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
-import {PostHogProvider} from 'posthog-js/react';
-import posthog from './lib/posthog';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'motion/react';
+import { loadPostHog } from './lib/posthog';
 import App from './App.tsx';
 import './index.css';
 
@@ -34,8 +34,12 @@ void removeLegacyPwaState();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <PostHogProvider client={posthog}>
+    {/* Every motion animation honours the OS "reduce motion" setting */}
+    <MotionConfig reducedMotion="user">
       <App />
-    </PostHogProvider>
+    </MotionConfig>
   </StrictMode>,
 );
+
+// Load analytics after the first render so it stays out of the entry chunk.
+void loadPostHog();

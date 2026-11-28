@@ -176,7 +176,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
         <div className="space-y-5">
           <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <div className="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-bold text-base flex items-center justify-center ring-2 ring-indigo-500 shrink-0">
-              {getInitials(lead.companyName || lead.contactName)}
+              {getInitials(lead.companyName || lead.contactName || lead.leadName)}
             </div>
             <div className="flex-1 min-w-0">
               <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">{lead.leadName}</h4>
@@ -314,7 +314,9 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
               {(() => {
                 const s = lead.aiSummary;
                 if (!s) return null;
-                const text = typeof s === 'string' ? s : (typeof s === 'object' && (s.salesMessage || s.whatIsWrong)) ? (s.salesMessage || s.whatIsWrong) : null;
+                const candidate =
+                  typeof s === 'string' ? s : (s.salesMessage || s.whatIsWrong);
+                const text = typeof candidate === 'string' ? candidate : null;
                 if (!text) return null;
                 return (
                   <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-50 dark:from-indigo-950/40 dark:to-indigo-950/30 border border-indigo-200/60 dark:border-indigo-900">

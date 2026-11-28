@@ -26,7 +26,7 @@ export const PublicHeader: React.FC = () => {
           </div>
           <div className="min-w-0">
             <span className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 block leading-none truncate">
-              My Business <span className="text-[#00ADF8]">OS</span>
+              My Business <span className="text-[#0077B5] dark:text-[#00ADF8]">OS</span>
             </span>
             <span className="hidden sm:block text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
               Enterprise Suite
