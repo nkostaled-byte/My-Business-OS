@@ -112,7 +112,7 @@ export const AI_PAGES: AiPage[] = [
         heading: 'Feature availability',
         paragraphs: [
           'The Free plan includes orders, customers, bookings, the overview dashboard, basic analytics and a daily AI Image Studio quota. Paid plans unlock additional tools and higher usage limits.',
-          'See the pricing page for the current plan comparison and feature availability.',
+          'E-commerce, website and gallery features are provided through standalone hosting plans. See the pricing and hosting pages for the current plan comparison.',
         ],
       },
     ],
@@ -216,7 +216,6 @@ export const AI_PAGES: AiPage[] = [
           'Edge threat protection, including a web application firewall that blocks malicious bots, DDoS attacks and unauthorised access attempts.',
           'Encrypted authentication with secure password hashing and token-based session management.',
           'Role-based permissions so staff only see authorised dashboard modules.',
-          'Automated backups that keep business records recoverable.',
           'Distributed cloud infrastructure designed for resilience.',
         ],
       },

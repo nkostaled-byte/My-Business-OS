@@ -203,7 +203,6 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       ],
       bullets: [
         'Encrypted data storage',
-        'Automated backups',
         'Role-based staff access',
         'Responsible disclosure: hello@mygrafixmedia.com',
       ],

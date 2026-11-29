@@ -5,7 +5,6 @@ import {
   Lock, 
   Server, 
   Key, 
-  Database, 
   CheckCircle2, 
   AlertTriangle, 
   Mail,

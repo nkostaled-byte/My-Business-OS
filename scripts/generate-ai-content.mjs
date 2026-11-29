@@ -192,7 +192,7 @@ function renderLlmsTxt() {
   out += '\n';
 
   out += `${heading(2, 'Frequently asked questions')}\n\n`;
-  out += `- **How does billing work?** Choose monthly or annual billing; annual saves 20%. Payments are processed through Paystack, with no setup fees. [Pricing](${canonicalUrlFor('/pricing')})\n`;
+  out += `- **How does billing work?** Dashboard plans offer monthly or annual billing; annual saves 20%. Hosting is billed monthly. Payments are processed through Paystack, with no setup fees. [Pricing](${canonicalUrlFor('/pricing')})\n`;
   out += `- **Can I cancel anytime?** Yes. Upgrade, downgrade or cancel from the Billing page; access continues until the end of the current billing period.\n`;
   out += `- **Do I need a dashboard subscription for hosting?** No. Website hosting is a standalone monthly product. [Hosting](${canonicalUrlFor('/hosting')})\n`;
   out += `- **Can I have multiple businesses?** Each account covers one business workspace. Create a separate account for each business.\n\n`;
@@ -233,7 +233,7 @@ function renderLlmsFullTxt() {
     out += `${heading(3, feature.title)}\n\n${feature.description}\n\n`;
   }
   out += paragraph(
-    'Feature availability depends on the plan. The Free plan includes orders, customers, bookings, the overview dashboard, basic analytics and a daily AI Image Studio quota. Paid plans unlock additional tools and higher usage limits. See the pricing page for the current comparison.'
+    'Feature availability depends on the plan. The Free plan includes orders, customers, bookings, the overview dashboard, basic analytics and a daily AI Image Studio quota. Paid plans unlock additional tools and higher usage limits. E-commerce, website and gallery features are provided through standalone hosting plans. See the pricing and hosting pages for the current comparison.'
   );
 
   out += `${heading(2, 'Pricing and plans')}\n\n`;
@@ -320,8 +320,19 @@ function renderMirrorIndex() {
 // ── Validate sources before writing anything ──────────────────────────────
 
 assert(SITE_URL.startsWith('https://'), 'SITE_URL must be an absolute HTTPS URL');
+assert(!SITE_URL.endsWith('/'), 'SITE_URL must not have a trailing slash');
 assert(PRICING_PLANS.length > 0, 'No pricing plans found');
 assert(HOSTING_PLANS.length > 0, 'No hosting plans found');
+
+for (const plan of PRICING_PLANS) {
+  for (const row of PRICING_COMPARISON_ROWS) {
+    assert.equal(
+      typeof row[plan.id],
+      'boolean',
+      `Comparison row "${row.feature}" is missing a value for plan "${plan.id}"`
+    );
+  }
+}
 
 const mirrorPaths = AI_PAGES.map((page) => page.mirror);
 assert.equal(new Set(mirrorPaths).size, mirrorPaths.length, 'Duplicate mirror paths');
@@ -341,6 +352,8 @@ outputs.set('llms.txt', renderLlmsTxt());
 outputs.set('llms-full.txt', renderLlmsFullTxt());
 outputs.set('markdown-mirrors.txt', renderMirrorIndex());
 for (const page of AI_PAGES) outputs.set(page.mirror.slice(1), renderMirror(page));
+
+assert.equal(outputs.size, AI_PAGES.length + 3, 'Unexpected number of generated files');
 
 // ── Validate links and write ──────────────────────────────────────────────
 

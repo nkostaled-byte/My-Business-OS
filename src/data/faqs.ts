@@ -24,7 +24,7 @@ export const PRICING_FAQS: PublicFaq[] = [
   },
   {
     q: 'Do you offer annual billing?',
-    a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all dashboard plans. Hosting plans are billed monthly. Use the billing toggle at the top of the dashboard pricing page to view annual savings.',
+    a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all dashboard plans. Hosting plans are billed monthly. Use the billing toggle on the pricing or billing page to view annual savings.',
   },
 ];
 

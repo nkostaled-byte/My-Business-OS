@@ -4,7 +4,9 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import { PRICING_PLANS, HOSTING_PLANS, type PricingPlan } from '../data/pricingData';
 import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
+import { PRICING_FAQS as faqData } from '../data/faqs';
 import { api, type SubscriptionStatus, type SubscriptionProduct } from '../lib/api-client';
+import { getPlanTier } from '../config/plans';
 import {
   Check,
   Minus,
@@ -103,29 +105,6 @@ export const BillingPage: React.FC = () => {
   const hostingCurrentPlan = status?.hosting_plan || null;
   const hostingCurrentName = status?.hosting_plan_name || 'Hosting';
 
-  const faqData = [
-    {
-      q: 'How does billing work?',
-      a: 'Billing is straightforward and transparent. Choose between flexible monthly or discounted annual subscription plans. Payments are processed securely through Paystack, and every plan includes full access to core OS capabilities with zero hidden setup fees.',
-    },
-    {
-      q: 'Can I cancel anytime?',
-      a: 'Yes, absolutely. You can upgrade, downgrade, or cancel your subscription at any time from this page. Cancelling stops future renewals, and you keep access until the end of your current billing period.',
-    },
-    {
-      q: 'Can I upgrade later?',
-      a: 'Yes! As your business grows, you can switch plans anytime from this page. Upgrading starts your new subscription right away, and you keep access for the rest of your current billing period.',
-    },
-    {
-      q: 'Can I have multiple businesses?',
-      a: 'Each account is scoped to a single business workspace. If you run more than one business, you can create a separate account for each.',
-    },
-    {
-      q: 'Do you offer annual billing?',
-      a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all dashboard plans. Hosting plans are billed monthly. Use the toggle above to view annual savings.',
-    },
-  ];
-
   return (
     <div className="space-y-12 py-4">
       {/* Current Workspace Plan Banner */}
@@ -170,10 +149,16 @@ export const BillingPage: React.FC = () => {
               type="button"
               onClick={() => {
                 const firstPaid = PRICING_PLANS.find((p) => p.monthlyPrice > 0);
+                // Legacy growth/enterprise plans are no longer sold; reactivate
+                // on the closest current plan at or below their tier.
                 const target =
                   currentPlan === 'free'
                     ? firstPaid
-                    : PRICING_PLANS.find((p) => p.id === currentPlan) ?? firstPaid;
+                    : PRICING_PLANS.find((p) => p.id === currentPlan) ??
+                      [...PRICING_PLANS]
+                        .reverse()
+                        .find((p) => getPlanTier(p.id) <= getPlanTier(currentPlan)) ??
+                      firstPaid;
                 if (target) handleCheckout(target);
               }}
               className="px-5 py-2.5 rounded-2xl text-xs font-bold text-white bg-indigo-500 hover:bg-indigo-400 transition-colors shadow-lg cursor-pointer"
@@ -244,7 +229,7 @@ export const BillingPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Pricing Cards Grid (5 plans) */}
+      {/* Pricing Cards Grid (dashboard plans) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         {PRICING_PLANS.map((plan) => {
           const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;

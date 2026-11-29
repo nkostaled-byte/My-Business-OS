@@ -316,7 +316,7 @@ export const PricingPage: React.FC = () => {
               Compare plans
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Complete capability breakdown across all My Business OS tiers.
+              Complete capability breakdown across all dashboard plan tiers.
             </p>
           </div>
 

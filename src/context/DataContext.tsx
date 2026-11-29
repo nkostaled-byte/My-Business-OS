@@ -260,7 +260,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const canAccess = useCallback(
     (requiredPlan?: string | null, requiredHosting?: string | null): boolean => {
-      if (!requiredPlan && !requiredHosting) return false;
+      if (!requiredPlan && !requiredHosting) return true;
       const planOk = !requiredPlan || getPlanTier(requiredPlan) <= planTier;
       const hostingOk = !requiredHosting || getHostingTier(requiredHosting) <= hostingTier;
       return planOk || hostingOk;

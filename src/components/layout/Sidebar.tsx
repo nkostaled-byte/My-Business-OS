@@ -6,7 +6,6 @@ import { useFocusTrap } from '../../lib/useFocusTrap';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
 import {
   canAccessPage,
-  getPageMinPlan,
   getPageRequirement,
   getRequirementLabel,
   PLAN_NAMES,

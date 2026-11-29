@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import api from '../lib/api-client';
 import { PRICING_PLANS } from '../data/pricingData';
-import { getSeatLimit, PLAN_NAMES } from '../config/plans';
+import { getSeatLimit } from '../config/plans';
 import { Modal } from '../components/common/Modal';
 import {
   Building2, 

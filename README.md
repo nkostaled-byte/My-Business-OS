@@ -32,7 +32,7 @@ A full-featured business management dashboard built with React, TypeScript, and 
 
 ## Prerequisites
 
-- **Node.js** v18 or later
+- **Node.js** v22.18 or later (the AI content generator uses native TypeScript imports)
 - **npm** v9 or later
 - A **Supabase** project (free tier works)
 - A **Cloudflare** account (for Worker deployment)
