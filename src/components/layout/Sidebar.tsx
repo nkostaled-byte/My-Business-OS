@@ -8,6 +8,7 @@ import {
   canAccessPage,
   getPageRequirement,
   getRequirementLabel,
+  getEntitlementTier,
   PLAN_NAMES,
   type PageRequirement,
 } from '../../config/plans';
@@ -67,7 +68,7 @@ export const navItems = [
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, role }) => {
-  const { businessName, businessLogo, plan, hostingPlan, hostingPlanName } = useData();
+  const { businessName, businessLogo, plan, planTier, hostingPlan, hostingPlanName } = useData();
   const [upgradeRequired, setUpgradeRequired] = useState<PageRequirement | null>(null);
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
@@ -119,6 +120,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
   };
 
   const upgradeRequiredName = upgradeRequired ? getRequirementLabel(upgradeRequired) : '';
+  const currentPlanLabel =
+    hostingPlanName && getEntitlementTier(plan, hostingPlan) > planTier
+      ? hostingPlanName
+      : PLAN_NAMES[plan] || 'Free';
 
   return (
     <>
@@ -242,7 +247,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
               Current plan
             </span>
             <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-              {PLAN_NAMES[plan] || 'Free'}
+              {currentPlanLabel}
             </span>
           </div>
           <NavLink

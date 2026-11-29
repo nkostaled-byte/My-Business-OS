@@ -41,6 +41,15 @@ export const HOSTING_NAMES: Record<string, string> = {
   'hosting-ecommerce-pro': 'E-commerce Pro Hosting',
 };
 
+/**
+ * Hosting plans that bundle every dashboard feature. E-commerce Pro is treated
+ * as a Professional entitlement for feature access, seats and AI quotas without
+ * changing the stored dashboard plan or billing.
+ */
+export const HOSTING_EQUIVALENT_PLAN: Record<string, string> = {
+  'hosting-ecommerce-pro': 'professional',
+};
+
 // Includes the owner. Team access itself starts at Business.
 export const SEAT_LIMITS: Record<string, number> = {
   free: 1,
@@ -118,6 +127,25 @@ export function getHostingTier(plan: string | null | undefined): number {
   return (plan ? HOSTING_TIERS[plan] : 0) ?? 0;
 }
 
+/**
+ * Plan used for feature access, seats and quotas. E-commerce Pro hosting is
+ * equivalent to Professional for entitlements.
+ */
+export function getEntitlementPlan(
+  plan: string | null | undefined,
+  hostingPlan: string | null | undefined
+): string {
+  const equivalent = hostingPlan ? HOSTING_EQUIVALENT_PLAN[hostingPlan] : null;
+  return getPlanTier(equivalent) > getPlanTier(plan) ? equivalent! : plan || 'free';
+}
+
+export function getEntitlementTier(
+  plan: string | null | undefined,
+  hostingPlan: string | null | undefined
+): number {
+  return getPlanTier(getEntitlementPlan(plan, hostingPlan));
+}
+
 export function getPageRequirement(path: string): PageRequirement {
   return {
     plan: PAGE_MIN_PLAN[path] ?? null,
@@ -133,7 +161,7 @@ export function canAccessPage(
 ): boolean {
   const required = getPageRequirement(path);
   if (!required.plan && !required.hosting) return true;
-  const planOk = required.plan ? getPlanTier(plan) >= getPlanTier(required.plan) : false;
+  const planOk = required.plan ? getEntitlementTier(plan, hostingPlan) >= getPlanTier(required.plan) : false;
   const hostingOk = required.hosting
     ? getHostingTier(hostingPlan) >= getHostingTier(required.hosting)
     : false;
@@ -156,7 +184,9 @@ export function hasFeature(
   const requiredPlan = FEATURE_MIN_PLAN[feature];
   const requiredHosting = FEATURE_MIN_HOSTING[feature];
   if (!requiredPlan && !requiredHosting) return true;
-  const planOk = requiredPlan ? getPlanTier(plan) >= getPlanTier(requiredPlan) : false;
+  const planOk = requiredPlan
+    ? getEntitlementTier(plan, hostingPlan) >= getPlanTier(requiredPlan)
+    : false;
   const hostingOk = requiredHosting
     ? getHostingTier(hostingPlan) >= getHostingTier(requiredHosting)
     : false;

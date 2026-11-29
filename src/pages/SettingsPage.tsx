@@ -6,7 +6,6 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import api from '../lib/api-client';
 import { PRICING_PLANS } from '../data/pricingData';
-import { getSeatLimit } from '../config/plans';
 import { Modal } from '../components/common/Modal';
 import {
   Building2, 
@@ -46,7 +45,7 @@ export const SettingsPage: React.FC = () => {
     setProfileEmail,
     profileAvatar,
     setProfileAvatar,
-    plan,
+    seatLimit,
   } = useData();
 
   const [activeTab, setActiveTab] = useState<'general' | 'business' | 'website' | 'team' | 'notifications' | 'billing' | 'account' | 'invoice'>('general');
@@ -107,7 +106,6 @@ export const SettingsPage: React.FC = () => {
   const [inviteResult, setInviteResult] = useState<{ member: any; tempPassword: string } | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
 
-  const seatLimit = getSeatLimit(plan);
   const seatsUsed = teamMembers.filter((member) => member.active !== false).length + 1;
   const seatsFull = seatsUsed >= seatLimit;
 

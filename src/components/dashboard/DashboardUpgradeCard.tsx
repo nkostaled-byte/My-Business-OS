@@ -4,15 +4,16 @@ import { PRICING_PLANS } from '../../data/pricingData';
 import { Zap, ArrowRight } from 'lucide-react';
 import { UpgradeModal } from '../modals/UpgradeModal';
 import { useData } from '../../context/DataContext';
-import { PLAN_NAMES, getPlanTier } from '../../config/plans';
+import { PLAN_NAMES, getPlanTier, getEntitlementTier } from '../../config/plans';
 
 export const DashboardUpgradeCard: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { plan, planTier } = useData();
+  const { plan, hostingPlan } = useData();
+  const entitlementTier = getEntitlementTier(plan, hostingPlan);
 
   const currentPlan = PRICING_PLANS.find((p) => p.id === plan) || PRICING_PLANS[0];
   const currentName = PLAN_NAMES[plan] || currentPlan.name;
-  const nextPlan = PRICING_PLANS.find((p) => getPlanTier(p.id) > planTier);
+  const nextPlan = PRICING_PLANS.find((p) => getPlanTier(p.id) > entitlementTier);
 
   if (!nextPlan) return null;
 
