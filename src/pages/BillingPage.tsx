@@ -428,6 +428,12 @@ export const BillingPage: React.FC = () => {
 
                   <div className="w-full h-px bg-slate-100 dark:bg-slate-800 my-4" />
 
+                  {plan.includedFromPrevious && (
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 block mb-2">
+                      {plan.includedFromPrevious}
+                    </span>
+                  )}
+
                   <ul className="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium mb-6">
                     {plan.features.map((feat, i) => (
                       <li key={i} className="flex items-center gap-2">
