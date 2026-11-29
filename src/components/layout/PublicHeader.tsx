@@ -13,6 +13,7 @@ export const PublicHeader: React.FC = () => {
   const navItems = [
     { name: 'Features', path: '/features' },
     { name: 'Pricing', path: '/pricing' },
+    { name: 'Hosting', path: '/hosting' },
     { name: 'Resources', path: '/resources' },
     { name: 'Company', path: '/company' },
   ];
@@ -36,7 +37,7 @@ export const PublicHeader: React.FC = () => {
         </NavLink>
 
         {/* Center Nav Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -103,7 +104,7 @@ export const PublicHeader: React.FC = () => {
             aria-expanded={mobileOpen}
             aria-controls="public-mobile-nav"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -114,7 +115,7 @@ export const PublicHeader: React.FC = () => {
         <nav
           id="public-mobile-nav"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-slate-200/60 dark:border-slate-800 glass-strong px-4 py-3"
+          className="lg:hidden border-t border-slate-200/60 dark:border-slate-800 glass-strong px-4 py-3"
         >
           <div className="space-y-1">
             {navItems.map((item) => (

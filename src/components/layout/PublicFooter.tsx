@@ -34,6 +34,11 @@ export const PublicFooter: React.FC = () => {
               </NavLink>
             </li>
             <li>
+              <NavLink to="/hosting" className="hover:text-white transition-colors">
+                Website Hosting
+              </NavLink>
+            </li>
+            <li>
               <NavLink to="/resources" className="hover:text-white transition-colors">
                 Resources
               </NavLink>

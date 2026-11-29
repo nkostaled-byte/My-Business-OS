@@ -95,6 +95,18 @@ npm run build
 
 Deploy the `dist/` folder to Cloudflare Pages or your preferred hosting.
 
+### AI-readable content
+
+`npm run build` writes `llms.txt`, `llms-full.txt`, `markdown-mirrors.txt` and the Markdown mirrors to `dist/`, so they are deployed at the site root. Content is defined in `src/data/aiContent.ts`, `src/data/features.ts`, `src/data/faqs.ts` and `src/data/pricingPlans.ts`; the canonical domain comes from `src/lib/seoMeta.ts`.
+
+To regenerate without a full build (after `vite build` has produced `dist/`):
+
+```bash
+npm run generate:ai
+```
+
+The generator validates that every route it links to is public and indexable. It imports the TypeScript content modules directly, so the build requires Node.js 22.18 or newer (Cloudflare Pages' current build image satisfies this).
+
 ## Authentication Flow
 
 ```

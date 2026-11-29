@@ -46,7 +46,9 @@ export const BillingPage: React.FC = () => {
   const handleCheckout = async (plan: PricingPlan, product: SubscriptionProduct = 'os') => {
     setCheckoutLoading(plan.id);
     try {
-      const res = await api.createCheckout(plan.id, isYearly ? 'yearly' : 'monthly', product);
+      // Hosting is billed monthly only; the annual toggle applies to dashboard plans.
+      const billing = product === 'hosting' ? 'monthly' : isYearly ? 'yearly' : 'monthly';
+      const res = await api.createCheckout(plan.id, billing, product);
       if (res.success && res.data?.authorization_url) {
         window.location.href = res.data.authorization_url;
       } else {
@@ -79,7 +81,7 @@ export const BillingPage: React.FC = () => {
           message:
             product === 'hosting'
               ? 'Your hosting subscription has been cancelled.'
-              : 'Your workspace is now on the Starter plan.',
+              : 'Your workspace is now on the Free plan.',
           type: 'success',
         });
         loadStatus();
@@ -120,7 +122,7 @@ export const BillingPage: React.FC = () => {
     },
     {
       q: 'Do you offer annual billing?',
-      a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all tiers. Use the billing toggle at the top of this page to view annual savings.',
+      a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all dashboard plans. Hosting plans are billed monthly. Use the toggle above to view annual savings.',
     },
   ];
 
@@ -192,7 +194,7 @@ export const BillingPage: React.FC = () => {
         </h1>
 
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Everything you need to manage bookings, products, customers, invoices, inventory, staff and your website — all in one operating system.
+          Everything you need to manage bookings, products, customers, invoices, inventory, staff, forms and leads — all in one operating system.
         </p>
 
         {/* Billing Toggle */}
@@ -243,7 +245,7 @@ export const BillingPage: React.FC = () => {
       </div>
 
       {/* Pricing Cards Grid (5 plans) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         {PRICING_PLANS.map((plan) => {
           const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
           const billingText = isYearly ? plan.yearlyBillingText : plan.monthlyBillingText;
@@ -355,11 +357,11 @@ export const BillingPage: React.FC = () => {
       <div className="space-y-8">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-            Host your website with us
+            Website hosting plans
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Separate from your Business OS subscription. Choose a hosting tier for your live website — each with its own billing and renewal.
+            Standalone hosting with its own monthly billing. No Business OS dashboard subscription is required — choose Basic or Pro for a standard website, E-commerce for an online-only store, or E-commerce Pro for online and in-store selling.
           </p>
         </div>
 
@@ -394,10 +396,10 @@ export const BillingPage: React.FC = () => {
         </div>
 
         {/* Hosting plan cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-3xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto items-stretch">
           {HOSTING_PLANS.map((plan) => {
-            const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
-            const billingText = isYearly ? plan.yearlyBillingText : plan.monthlyBillingText;
+            const price = plan.monthlyPrice;
+            const billingText = plan.monthlyBillingText;
             const isCurrent = plan.id === hostingCurrentPlan;
 
             return (
@@ -425,6 +427,11 @@ export const BillingPage: React.FC = () => {
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                     {plan.tagline}
                   </p>
+                  {plan.audience && (
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                      {plan.audience}
+                    </p>
+                  )}
 
                   <div className="my-4">
                     <div className="flex items-baseline gap-1">
@@ -498,7 +505,7 @@ export const BillingPage: React.FC = () => {
             Plan capability comparison
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Capability comparison across Free, Starter, Growth, Business, and Professional tiers.
+            Capability comparison across Free, Starter, Business, and Professional tiers.
           </p>
         </div>
 
@@ -508,13 +515,12 @@ export const BillingPage: React.FC = () => {
               <thead>
                   <tr className="border-b border-slate-200/50 dark:border-white/5 bg-slate-50/60 dark:bg-white/5 text-xs font-bold text-slate-900 dark:text-white">
                     <th className="py-5 px-6 sm:px-8 w-[30%]">Capability</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Free</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Starter</th>
-                    <th className="py-5 px-4 text-center w-[14%] text-indigo-600 bg-indigo-50/40 dark:bg-indigo-500/10">
-                      Growth
+                    <th className="py-5 px-4 text-center w-[17.5%]">Free</th>
+                    <th className="py-5 px-4 text-center w-[17.5%]">Starter</th>
+                    <th className="py-5 px-4 text-center w-[17.5%] text-indigo-600 bg-indigo-50/40 dark:bg-indigo-500/10">
+                      Business
                     </th>
-                    <th className="py-5 px-4 text-center w-[14%]">Business</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Professional</th>
+                    <th className="py-5 px-4 text-center w-[17.5%]">Professional</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/50 dark:divide-white/5 text-xs sm:text-sm">
@@ -541,13 +547,6 @@ export const BillingPage: React.FC = () => {
                         )}
                       </td>
                       <td className="py-4 px-4 text-center bg-indigo-50/20 dark:bg-indigo-500/10">
-                        {row.growth ? (
-                          <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
-                        ) : (
-                          <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
-                        )}
-                      </td>
-                      <td className="py-4 px-4 text-center">
                         {row.business ? (
                           <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
                         ) : (

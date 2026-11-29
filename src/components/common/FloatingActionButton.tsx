@@ -16,6 +16,7 @@ export const FloatingActionButton: React.FC = () => {
       color: 'bg-emerald-500 text-white',
       onClick: () => navigate('/app/pos'),
       minPlan: 'starter',
+      minHosting: 'hosting-ecommerce-pro',
     },
     {
       label: 'Add Product',
@@ -23,6 +24,7 @@ export const FloatingActionButton: React.FC = () => {
       color: 'bg-blue-500 text-white',
       onClick: () => navigate('/app/products'),
       minPlan: 'starter',
+      minHosting: 'hosting-ecommerce',
     },
     {
       label: 'New Booking',
@@ -37,8 +39,9 @@ export const FloatingActionButton: React.FC = () => {
       color: 'bg-amber-500 text-white',
       onClick: () => navigate('/app/invoices'),
       minPlan: 'business',
+      minHosting: 'hosting-ecommerce',
     },
-  ].filter((act) => canAccess(act.minPlan));
+  ].filter((act) => canAccess(act.minPlan, (act as { minHosting?: string }).minHosting));
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>

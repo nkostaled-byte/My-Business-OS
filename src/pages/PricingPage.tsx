@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import { PRICING_PLANS, type PricingPlan } from '../data/pricingData';
 import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
+import { PRICING_FAQS as faqData } from '../data/faqs';
 import { api, getStoredToken } from '../lib/api-client';
 import {
   Check,
@@ -89,29 +90,6 @@ export const PricingPage: React.FC = () => {
     },
   ];
 
-  const faqData = [
-    {
-      q: 'How does billing work?',
-      a: 'Billing is straightforward and transparent. Choose between flexible monthly or discounted annual subscription plans. Payments are processed securely through Paystack, and every plan includes full access to core OS capabilities with zero hidden setup fees.',
-    },
-    {
-      q: 'Can I cancel anytime?',
-      a: 'Yes, absolutely. You can upgrade, downgrade, or cancel your subscription at any time from the Billing page in your dashboard. Cancelling stops future renewals, and you keep access until the end of your current billing period.',
-    },
-    {
-      q: 'Can I upgrade later?',
-      a: 'Yes! As your business grows, you can switch plans anytime from the Billing page. Upgrading starts your new subscription right away, and you keep access for the rest of your current billing period.',
-    },
-    {
-      q: 'Can I have multiple businesses?',
-      a: 'Each account is scoped to a single business workspace. If you run more than one business, you can create a separate account for each.',
-    },
-    {
-      q: 'Do you offer annual billing?',
-      a: 'Yes! Choosing annual billing unlocks an automatic 20% discount across all tiers. Use the billing toggle at the top of this page to view annual savings.',
-    },
-  ];
-
   return (
     <div className="py-12 sm:py-16 selection:bg-indigo-100 selection:text-indigo-900 relative">
       {/* Background Glow */}
@@ -138,7 +116,23 @@ export const PricingPage: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed"
           >
-            Choose the perfect plan for your business. Upgrade, downgrade, or cancel anytime.
+            Choose the dashboard plan that fits your business. Upgrade, downgrade, or cancel anytime.
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            className="text-sm text-slate-500 dark:text-slate-400"
+          >
+            Website hosting is a separate product.{' '}
+            <Link
+              to="/hosting"
+              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              See hosting plans
+            </Link>
+            .
           </motion.p>
 
           {/* Monthly / Yearly Toggle */}
@@ -200,7 +194,7 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div id="pricing-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 items-stretch">
+        <div id="pricing-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
             const billingText = isYearly ? plan.yearlyBillingText : plan.monthlyBillingText;
@@ -332,13 +326,12 @@ export const PricingPage: React.FC = () => {
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-xs font-bold text-slate-900 dark:text-white">
                     <th className="py-5 px-6 sm:px-8 w-[30%]">Features</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Free</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Starter</th>
-                    <th className="py-5 px-4 text-center w-[14%] text-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30">
-                      Growth
+                    <th className="py-5 px-4 text-center w-[17.5%]">Free</th>
+                    <th className="py-5 px-4 text-center w-[17.5%]">Starter</th>
+                    <th className="py-5 px-4 text-center w-[17.5%] text-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30">
+                      Business
                     </th>
-                    <th className="py-5 px-4 text-center w-[14%]">Business</th>
-                    <th className="py-5 px-4 text-center w-[14%]">Professional</th>
+                    <th className="py-5 px-4 text-center w-[17.5%]">Professional</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
@@ -365,13 +358,6 @@ export const PricingPage: React.FC = () => {
                         )}
                       </td>
                       <td className="py-4 px-4 text-center bg-indigo-50/20 dark:bg-indigo-950/10">
-                        {row.growth ? (
-                          <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
-                        ) : (
-                          <Minus className="w-4 h-4 text-slate-300 dark:text-slate-700 mx-auto" />
-                        )}
-                      </td>
-                      <td className="py-4 px-4 text-center">
                         {row.business ? (
                           <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400 mx-auto" />
                         ) : (

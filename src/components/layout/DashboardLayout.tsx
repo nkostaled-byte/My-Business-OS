@@ -9,12 +9,12 @@ import { UpgradeRequired } from '../common/UpgradeRequired';
 import { AppBackdrop } from '../common/AppBackdrop';
 import { AIChat } from '../common/AIChat';
 import { useData } from '../../context/DataContext';
-import { getPageMinPlan, getPlanTier } from '../../config/plans';
+import { canAccessPage, getPageRequirement } from '../../config/plans';
 
 export const DashboardLayout: React.FC<{ role?: 'owner' | 'admin' | 'staff' | null }> = ({ role }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const { planTier } = useData();
+  const { plan, hostingPlan } = useData();
 
   // Lock background scroll and allow Escape to dismiss the mobile drawer.
   useEffect(() => {
@@ -40,10 +40,16 @@ export const DashboardLayout: React.FC<{ role?: 'owner' | 'admin' | 'staff' | nu
   // to subscribe, Settings to manage the account, and the Overview dashboard).
   const ALWAYS_OPEN = ['/app', '/app/billing', '/app/settings'];
 
-  // Feature locked by subscription plan — show upgrade prompt instead
-  const requiredPlan = getPageMinPlan(location.pathname);
-  const locked = !ALWAYS_OPEN.includes(location.pathname) && getPlanTier(requiredPlan) > planTier;
-  const content = locked ? <UpgradeRequired requiredPlan={requiredPlan} /> : <Outlet />;
+  // Feature locked by subscription or hosting plan — show upgrade prompt instead
+  const required = getPageRequirement(location.pathname);
+  const locked =
+    !ALWAYS_OPEN.includes(location.pathname) &&
+    !canAccessPage(location.pathname, plan, hostingPlan);
+  const content = locked ? (
+    <UpgradeRequired requiredPlan={required.plan} requiredHosting={required.hosting} />
+  ) : (
+    <Outlet />
+  );
 
   return (
     <ToastProvider>

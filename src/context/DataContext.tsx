@@ -18,7 +18,7 @@ import api from '../lib/api-client';
 import { DashboardResource } from '../config/api';
 import { getCurrentAuthState, subscribeToAuth } from '../lib/auth-client';
 import { SubscriptionStatus } from '../lib/api-client';
-import { PLAN_TIERS, PLAN_NAMES, getPlanTier } from '../config/plans';
+import { PLAN_NAMES, HOSTING_NAMES, getPlanTier, getHostingTier } from '../config/plans';
 import posthog from '../lib/posthog';
 import {
   DashboardStats,
@@ -142,7 +142,10 @@ interface DataContextType {
   plan: string;
   planName: string;
   planTier: number;
-  canAccess: (requiredPlan: string) => boolean;
+  hostingPlan: string | null;
+  hostingPlanName: string | null;
+  hostingTier: number;
+  canAccess: (requiredPlan?: string | null, requiredHosting?: string | null) => boolean;
 }
 
 // ─── Resource Fetch Helpers ───────────────────────────────────────
@@ -247,9 +250,22 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const planTier = getPlanTier(plan);
   const planName = PLAN_NAMES[plan] || plan;
 
+  // Hosting is a separate subscription and never grants a dashboard plan.
+  const hostingPlan =
+    subscription && subscription.hosting_subscription_active ? subscription.hosting_plan : null;
+  const hostingTier = getHostingTier(hostingPlan);
+  const hostingPlanName = hostingPlan
+    ? HOSTING_NAMES[hostingPlan] || subscription?.hosting_plan_name || hostingPlan
+    : null;
+
   const canAccess = useCallback(
-    (requiredPlan: string): boolean => getPlanTier(requiredPlan) <= planTier,
-    [planTier]
+    (requiredPlan?: string | null, requiredHosting?: string | null): boolean => {
+      if (!requiredPlan && !requiredHosting) return false;
+      const planOk = !requiredPlan || getPlanTier(requiredPlan) <= planTier;
+      const hostingOk = !requiredHosting || getHostingTier(requiredHosting) <= hostingTier;
+      return planOk || hostingOk;
+    },
+    [planTier, hostingTier]
   );
 
   // Derived inventory from products
@@ -758,6 +774,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     plan,
     planName,
     planTier,
+    hostingPlan,
+    hostingPlanName,
+    hostingTier,
     canAccess,
   };
 

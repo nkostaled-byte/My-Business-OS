@@ -2,16 +2,23 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { useData } from '../../context/DataContext';
-import { PLAN_NAMES } from '../../config/plans';
+import { HOSTING_NAMES, PLAN_NAMES } from '../../config/plans';
 
 interface UpgradeRequiredProps {
-  requiredPlan: string;
+  requiredPlan?: string | null;
+  requiredHosting?: string | null;
 }
 
-export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({ requiredPlan }) => {
-  const { plan } = useData();
-  const currentName = PLAN_NAMES[plan] || 'Free';
-  const requiredName = PLAN_NAMES[requiredPlan] || requiredPlan;
+export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({
+  requiredPlan,
+  requiredHosting,
+}) => {
+  const { plan, hostingPlanName } = useData();
+  const requiredName =
+    [requiredPlan ? PLAN_NAMES[requiredPlan] || requiredPlan : null,
+     requiredHosting ? HOSTING_NAMES[requiredHosting] || requiredHosting : null]
+      .filter(Boolean)
+      .join(' or ') || 'a higher plan';
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
@@ -20,11 +27,24 @@ export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({ requiredPlan }
           <Lock className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
         </div>
         <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
-          This feature requires the {requiredName} plan
+          This feature requires {requiredName}
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          You're currently on the <span className="font-semibold text-slate-700 dark:text-slate-200">{currentName}</span> plan.
-          Upgrade to unlock {requiredName === 'Business' ? 'Team management, invoices, gallery, reviews and website tools' : 'advanced features'} and more.
+          You're currently on the{' '}
+          <span className="font-semibold text-slate-700 dark:text-slate-200">
+            {PLAN_NAMES[plan] || 'Free'}
+          </span>{' '}
+          plan
+          {hostingPlanName ? (
+            <>
+              {' '}
+              with{' '}
+              <span className="font-semibold text-slate-700 dark:text-slate-200">
+                {hostingPlanName}
+              </span>
+            </>
+          ) : null}
+          . Add {requiredName} to unlock it.
         </p>
         <Link
           to="/app/billing"

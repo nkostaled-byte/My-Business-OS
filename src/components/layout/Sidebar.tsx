@@ -4,7 +4,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useData } from '../../context/DataContext';
 import { useFocusTrap } from '../../lib/useFocusTrap';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
-import { getPageMinPlan, getPlanTier, PLAN_NAMES } from '../../config/plans';
+import {
+  canAccessPage,
+  getPageMinPlan,
+  getPageRequirement,
+  getRequirementLabel,
+  PLAN_NAMES,
+  type PageRequirement,
+} from '../../config/plans';
 import {
   LayoutDashboard,
   ChartNoAxesCombined,
@@ -61,8 +68,8 @@ export const navItems = [
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, role }) => {
-  const { businessName, businessLogo, plan, planTier } = useData();
-  const [upgradePlan, setUpgradePlan] = useState<string | null>(null);
+  const { businessName, businessLogo, plan, hostingPlan, hostingPlanName } = useData();
+  const [upgradeRequired, setUpgradeRequired] = useState<PageRequirement | null>(null);
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
   );
@@ -77,16 +84,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
   }, []);
 
   useFocusTrap(asideRef, !isDesktop && mobileOpen);
-  useFocusTrap(upgradeRef, Boolean(upgradePlan));
+  useFocusTrap(upgradeRef, Boolean(upgradeRequired));
 
   useEffect(() => {
-    if (!upgradePlan) return;
+    if (!upgradeRequired) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setUpgradePlan(null);
+      if (event.key === 'Escape') setUpgradeRequired(null);
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [upgradePlan]);
+  }, [upgradeRequired]);
 
   // Items that are hidden entirely (role-based) vs. visible-but-locked (plan-based).
   const visibleNav: typeof navItems = [];
@@ -100,7 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
       return;
     }
     // Features above the current plan stay visible but are locked behind an upgrade prompt
-    if (getPlanTier(getPageMinPlan(item.path)) > planTier) {
+    if (!canAccessPage(item.path, plan, hostingPlan)) {
       lockedNav.push(item);
       return;
     }
@@ -108,11 +115,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
   });
 
   const openUpgrade = (item: (typeof navItems)[number]) => {
-    setUpgradePlan(getPageMinPlan(item.path));
+    setUpgradeRequired(getPageRequirement(item.path));
     onCloseMobile();
   };
 
-  const upgradeRequiredName = upgradePlan ? PLAN_NAMES[upgradePlan] || upgradePlan : '';
+  const upgradeRequiredName = upgradeRequired ? getRequirementLabel(upgradeRequired) : '';
 
   return (
     <>
@@ -210,13 +217,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
               </p>
               {lockedNav.map((item) => {
                 const Icon = item.icon;
-                const required = PLAN_NAMES[getPageMinPlan(item.path)] || getPageMinPlan(item.path);
+                const required = getRequirementLabel(getPageRequirement(item.path));
                 return (
                   <button
                     key={item.path}
                     type="button"
                     onClick={() => openUpgrade(item)}
-                    title={`Requires the ${required} plan`}
+                    title={`Requires ${required}`}
                     className="relative flex items-center gap-3 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-600 w-full text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer"
                   >
                     <Icon className="w-[18px] h-[18px] shrink-0" />
@@ -251,14 +258,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
 
       {/* Upgrade prompt modal */}
       <AnimatePresence>
-        {upgradePlan && (
+        {upgradeRequired && (
           <>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm"
-              onClick={() => setUpgradePlan(null)}
+              onClick={() => setUpgradeRequired(null)}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: -8 }}
@@ -278,26 +285,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                   <Lock className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <h3 id="upgrade-title" className="text-lg font-extrabold text-slate-900 dark:text-white">
-                  This feature requires the {upgradeRequiredName} plan
+                  This feature requires {upgradeRequiredName}
                 </h3>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                   You're currently on the{' '}
                   <span className="font-semibold text-slate-700 dark:text-slate-200">
                     {PLAN_NAMES[plan] || 'Free'}
                   </span>{' '}
-                  plan. Upgrade to unlock {upgradeRequiredName === 'Business' ? 'team management, invoices, gallery, reviews and website tools' : 'advanced features'} and more.
+                  plan
+                  {hostingPlanName ? (
+                    <>
+                      {' '}
+                      with <span className="font-semibold text-slate-700 dark:text-slate-200">{hostingPlanName}</span>
+                    </>
+                  ) : null}
+                  . Add {upgradeRequiredName} to unlock this feature.
                 </p>
                 <div className="mt-6 flex items-center justify-center gap-3">
                   <Link
                     to="/app/billing"
-                    onClick={() => setUpgradePlan(null)}
+                    onClick={() => setUpgradeRequired(null)}
                     className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
                   >
                     View Plans &amp; Upgrade
                   </Link>
                   <button
                     type="button"
-                    onClick={() => setUpgradePlan(null)}
+                    onClick={() => setUpgradeRequired(null)}
                     className="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     Not now

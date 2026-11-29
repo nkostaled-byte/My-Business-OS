@@ -21,6 +21,9 @@ const MarketingPage = lazy(() =>
 const PricingPage = lazy(() =>
   import('./pages/PricingPage').then((m) => ({ default: m.PricingPage }))
 );
+const HostingPricingPage = lazy(() =>
+  import('./pages/HostingPricingPage').then((m) => ({ default: m.HostingPricingPage }))
+);
 const FeaturesPage = lazy(() =>
   import('./pages/FeaturesPage').then((m) => ({ default: m.FeaturesPage }))
 );
@@ -254,6 +257,7 @@ export default function App() {
                   <Route element={<PublicLayout />}>
                     <Route path="/" element={<MarketingPage />} />
                     <Route path="/pricing" element={<PricingPage />} />
+                    <Route path="/hosting" element={<HostingPricingPage />} />
                     <Route path="/features" element={<FeaturesPage />} />
                     <Route path="/resources" element={<ResourcesPage />} />
                     <Route path="/company" element={<CompanyPage />} />

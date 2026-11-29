@@ -13,55 +13,22 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { PRODUCT_FEATURES, type FeatureIcon } from '../data/features';
+
+const FEATURE_ICONS: Record<FeatureIcon, typeof ShoppingBag> = {
+  'shopping-bag': ShoppingBag,
+  'credit-card': CreditCard,
+  calendar: CalendarDays,
+  package: Package,
+  boxes: Boxes,
+  receipt: ReceiptText,
+  users: UsersRound,
+  'user-cog': UserRoundCog,
+  chart: ChartNoAxesCombined,
+};
 
 export const FeaturesPage: React.FC = () => {
-  const features = [
-    {
-      icon: ShoppingBag,
-      title: 'E-Commerce & Online Store',
-      desc: 'Sell your products online through a website built and linked to your dashboard, with orders flowing straight into your business workspace.',
-    },
-    {
-      icon: CreditCard,
-      title: 'Point of Sale (POS)',
-      desc: 'Run in-person sales at the register with products and services, apply discounts, print thermal receipts, and keep a complete order and payment history.',
-    },
-    {
-      icon: CalendarDays,
-      title: 'Online Bookings & Appointments',
-      desc: 'Let clients book services through your website, then manage appointments in calendar and list views, assign staff, and track every status.',
-    },
-    {
-      icon: Package,
-      title: 'Order Management & Fulfillment',
-      desc: 'Track orders from your online store and register, update status workflows, and manage fulfillment and payment history from one dashboard.',
-    },
-    {
-      icon: Boxes,
-      title: 'Inventory Tracking',
-      desc: 'Monitor stock levels, set reorder thresholds and unit costs, and get low-stock alerts, with quantities kept in sync as orders come in.',
-    },
-    {
-      icon: ReceiptText,
-      title: 'Invoicing with PDFs',
-      desc: 'Create invoices with line items, tax, and due dates, then download branded PDFs and email them straight to clients.',
-    },
-    {
-      icon: UsersRound,
-      title: 'Customers & CRM',
-      desc: 'Keep a central customer list with contact details, last visit, and notes so you can stay on top of repeat business.',
-    },
-    {
-      icon: UserRoundCog,
-      title: 'Staff & Team Access',
-      desc: 'Manage team members with roles and specialties, and invite staff with role-based dashboard access and clear permission limits.',
-    },
-    {
-      icon: ChartNoAxesCombined,
-      title: 'Analytics & Reports',
-      desc: 'Track revenue, orders, bookings, and customers at a glance, with trend charts, top products, and exportable reports.',
-    },
-  ];
+  const features = PRODUCT_FEATURES;
 
   return (
     <div className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
@@ -77,25 +44,28 @@ export const FeaturesPage: React.FC = () => {
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {features.map((feat, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="glass-panel p-8 rounded-3xl hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-              <feat.icon className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-              {feat.title}
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              {feat.desc}
-            </p>
-          </motion.div>
-        ))}
+        {features.map((feat, idx) => {
+          const Icon = FEATURE_ICONS[feat.icon];
+          return (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              className="glass-panel p-8 rounded-3xl hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Icon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                {feat.title}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {feat.description}
+              </p>
+            </motion.div>
+          );
+        })}
       </div>
 
       {/* CTA */}

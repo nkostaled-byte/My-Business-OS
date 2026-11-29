@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import api from '../lib/api-client';
+import { CONTACT_FAQS as faqs } from '../data/faqs';
 import { 
   Mail, 
   MapPin, 
@@ -79,25 +80,6 @@ export const ContactPage: React.FC = () => {
       title: 'General Enquiries',
       desc: 'For media, press, and general questions regarding our platform.',
       contact: 'hello@mygrafixmedia.com'
-    }
-  ];
-
-  const faqs = [
-    {
-      q: 'How long does a website take to launch?',
-      a: 'Your website is built from your dashboard content. You can customise your branding, services and products, then publish when you are ready.'
-    },
-    {
-      q: 'Can I migrate my current website?',
-      a: 'Our team can help move your domain, customer records and product catalogue. Contact us with your current setup and we will confirm what is involved.'
-    },
-    {
-      q: 'Do you offer secure hosting?',
-      a: 'Hosted sites use SSL certificates and global edge delivery. Contact us if you need details about the current hosting configuration.'
-    },
-    {
-      q: 'Do you build custom software features?',
-      a: 'Contact us to discuss custom setup, data migration or integrations for your business. We will confirm what is possible for your workflow.'
     }
   ];
 

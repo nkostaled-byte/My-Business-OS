@@ -36,11 +36,6 @@ export const SecurityPage: React.FC = () => {
       desc: 'Granular access controls ensure staff members only view authorized dashboard modules.'
     },
     {
-      icon: Database,
-      title: 'Automatic Backups',
-      desc: 'Automated backups keep business records recoverable.'
-    },
-    {
       icon: Server,
       title: 'Modern Infrastructure',
       desc: 'Built on distributed cloud infrastructure designed for resilience.'

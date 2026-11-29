@@ -17,7 +17,7 @@ type OrderLineItem = {
 };
 
 export const OrdersPage: React.FC = () => {
-  const { orders, products, services, addOrder, updateResource, refreshResource, plan } = useData();
+  const { orders, products, services, addOrder, updateResource, refreshResource, plan, hostingPlan } = useData();
   const { addToast } = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -197,7 +197,7 @@ export const OrdersPage: React.FC = () => {
   };
 
   const shippingStatuses: OrderStatus[] = ['processing', 'ready', 'out_for_delivery', 'delivered'];
-  const canUseShipping = hasFeature('order_shipping', plan);
+  const canUseShipping = hasFeature('order_shipping', plan, hostingPlan);
   const selectedStatuses = selectedOrder
     ? (statusFlow[selectedOrder.status] ?? []).filter(
         (next) => canUseShipping || !shippingStatuses.includes(next)

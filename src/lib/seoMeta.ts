@@ -41,7 +41,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       heading: 'Run bookings, POS, orders and inventory in one business OS',
       paragraphs: [
         'My Business OS is a business management platform for service and product businesses. It replaces disconnected booking, point-of-sale, order, inventory, invoicing and customer tools with one workspace.',
-        'Use it to take bookings, sell in person, manage online orders, track stock, invoice clients and see revenue analytics. Plans start free, with Starter, Growth, Business and Professional tiers for growing teams.',
+        'Use it to take bookings, sell in person, manage online orders, track stock, invoice clients and see revenue analytics. Plans start free, with Starter, Business and Professional tiers for growing teams.',
       ],
       bullets: [
         'Online bookings and appointments',
@@ -81,22 +81,41 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/pricing': {
     title: 'Pricing — Free to Professional Plans | My Business OS',
     description:
-      'Simple, transparent pricing for My Business OS. Start free, then choose Starter, Growth, Business or Professional as you grow. Upgrade or cancel anytime.',
+      'Simple, transparent pricing for My Business OS. Start free, then choose Starter, Business or Professional as you grow. Upgrade or cancel anytime.',
     priority: 0.9,
     changefreq: 'monthly',
     staticContent: {
       heading: 'Simple, transparent pricing built for your growth',
       paragraphs: [
-        'Start free and upgrade as your business grows. Free, Starter, Growth, Business and Professional plans are available with monthly or annual billing; upgrade, downgrade or cancel at any time.',
-        // Keep these prices in sync with src/data/pricingData.ts.
-        'Current plans: Free, Starter R49/month, Growth R249/month, Business R399/month and Professional R749/month. Annual billing saves 20%.',
+        'Start free and upgrade as your business grows. Free, Starter, Business and Professional plans are available with monthly or annual billing; upgrade, downgrade or cancel at any time.',
+        // Keep these prices in sync with src/data/pricingPlans.ts.
+        'Current plans: Free, Starter R49/month, Business R249/month and Professional R549/month. Annual billing saves 20%.',
       ],
       bullets: [
         'Free plan for getting started',
         'Starter for small businesses and solo creators',
-        'Growth for growing shops and studios',
         'Business for established teams and multi-service brands',
         'Professional for high-volume businesses and fulfilment teams',
+      ],
+    },
+  },
+  '/hosting': {
+    title: 'Website Hosting — Basic to E-commerce Pro | My Business OS',
+    description:
+      'Standalone website hosting for My Business OS: Basic, Pro, E-commerce and E-commerce Pro plans with SSL, custom domains, galleries and online stores. No dashboard subscription required.',
+    priority: 0.8,
+    changefreq: 'monthly',
+    staticContent: {
+      heading: 'Website hosting, separate from your dashboard',
+      paragraphs: [
+        'Hosting is a standalone monthly product. You do not need a Business OS subscription to host a website, manage a gallery, or run an online store.',
+        'Choose Basic or Pro for standard websites, E-commerce for online-only selling, or E-commerce Pro for online and in-store selling.',
+      ],
+      bullets: [
+        'Basic and Pro for standard websites',
+        'E-commerce for online-only selling',
+        'E-commerce Pro for online and physical stores',
+        'Every plan includes SSL, custom domain connection, website publishing and email support',
       ],
     },
   },

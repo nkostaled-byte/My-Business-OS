@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { useData } from '../context/DataContext';
 import api from '../lib/api-client';
 import { PRICING_PLANS } from '../data/pricingData';
-import { getSeatLimit } from '../config/plans';
+import { getSeatLimit, PLAN_NAMES } from '../config/plans';
 import { Modal } from '../components/common/Modal';
 import {
   Building2, 
@@ -637,8 +637,14 @@ export const SettingsPage: React.FC = () => {
                     </div>
                     {billingStatus && (
                       <span className="text-2xl font-black">
-                        R{PRICING_PLANS.find((p) => p.id === billingStatus.plan)?.monthlyPrice ?? ''}{' '}
-                        <span className="text-xs font-normal">/mo</span>
+                        {PRICING_PLANS.find((p) => p.id === billingStatus.plan)?.monthlyPrice != null ? (
+                          <>
+                            R{PRICING_PLANS.find((p) => p.id === billingStatus.plan)?.monthlyPrice}{' '}
+                            <span className="text-xs font-normal">/mo</span>
+                          </>
+                        ) : (
+                          <span className="text-sm font-bold">Legacy plan</span>
+                        )}
                       </span>
                     )}
                   </div>
