@@ -355,7 +355,30 @@ export const api = {
     body?: any,
     options?: RequestOptions
   ): Promise<ApiResponse<T>> {
-    return this.put(path, body, options);
+    const url = buildUrl(path, options?.params);
+    const { controller, cleanup } = createTimeoutSignal(options?.signal, options?.timeoutMs);
+    try {
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      };
+      const response = await fetch(url, {
+        method: 'PATCH',
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+        signal: controller.signal,
+      });
+      cleanup();
+      return handleResponse<T>(response);
+    } catch (err: any) {
+      cleanup();
+      const isTimeout = err?.name === 'AbortError';
+      console.error(`[API Client] PATCH ${url} error:`, err?.message, isTimeout ? '(TIMEOUT)' : '');
+      return {
+        success: false,
+        error: isTimeout ? 'Request timed out' : (err?.message || 'Network error'),
+      };
+    }
   },
 
   /**

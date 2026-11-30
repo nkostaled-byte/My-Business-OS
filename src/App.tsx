@@ -244,7 +244,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <DataProvider>
-        <NotificationProvider>
+        <NotificationProvider clientId={authState.clientId}>
           <AIProvider>
             <ToastProvider>
               <BrowserRouter>
