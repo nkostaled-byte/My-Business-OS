@@ -15,13 +15,13 @@ export type CustomerTier = 'VIP' | 'Regular' | 'New';
 
 export interface DashboardStats {
   totalRevenue: number;
-  totalRevenueChangePercent: number;
+  totalRevenueChangePercent: number | null;
   totalOrders: number;
-  totalOrdersChangePercent: number;
+  totalOrdersChangePercent: number | null;
   totalBookings: number;
-  totalBookingsChangePercent: number;
+  totalBookingsChangePercent: number | null;
   newCustomers: number;
-  newCustomersChangePercent: number;
+  newCustomersChangePercent: number | null;
 }
 
 export interface RevenueDataPoint {

@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { PRICING_PLANS, type PricingPlan } from '../data/pricingData';
 import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
 import { PRICING_FAQS as faqData } from '../data/faqs';
+import { BillingCycleToggle } from '../components/common/BillingCycleToggle';
 import { api, getStoredToken } from '../lib/api-client';
 import {
   Check,
@@ -140,56 +141,9 @@ export const PricingPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
-            className="pt-4 flex items-center justify-center gap-3"
+            className="pt-4 flex items-center justify-center"
           >
-            <button
-              type="button"
-              onClick={() => setIsYearly(false)}
-              className={`text-xs sm:text-sm font-semibold cursor-pointer ${
-                !isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              Pay monthly
-            </button>
-
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isYearly}
-              aria-label="Bill yearly and save 20%"
-              onClick={() => setIsYearly(!isYearly)}
-              className="relative inline-flex h-11 w-16 shrink-0 cursor-pointer items-center rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
-            >
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full transition-colors duration-200 ease-in-out ${
-                  isYearly ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
-                }`}
-              />
-              <span
-                aria-hidden="true"
-                className={`absolute left-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out ${
-                  isYearly ? 'translate-x-8' : 'translate-x-0'
-                }`}
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsYearly(true)}
-              className="flex items-center gap-2 cursor-pointer"
-            >
-              <span
-                className={`text-xs sm:text-sm font-semibold ${
-                  isYearly ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 dark:text-slate-400'
-                }`}
-              >
-                Pay yearly
-              </span>
-              <span className="text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
-                Save 20%
-              </span>
-            </button>
+            <BillingCycleToggle yearly={isYearly} onChange={setIsYearly} />
           </motion.div>
         </div>
 

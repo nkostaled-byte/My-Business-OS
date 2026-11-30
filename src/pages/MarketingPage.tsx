@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   ShoppingBag,
   CalendarDays,
@@ -12,14 +13,16 @@ import {
   ChevronRight,
   CircleDollarSign,
   Plus,
-  TrendingUp,
   UserRoundPlus,
   Image as ImageIcon,
   Wand2,
   Download,
 } from 'lucide-react';
+import { BillingCycleToggle } from '../components/common/BillingCycleToggle';
+import { PRICING_PLANS } from '../data/pricingData';
 
 export const MarketingPage: React.FC = () => {
+  const [isYearly, setIsYearly] = useState(false);
   const now = new Date();
   const hour = now.getHours();
   const heroGreeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -103,7 +106,7 @@ export const MarketingPage: React.FC = () => {
                           {heroDate}
                         </p>
                         <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-                          {heroGreeting}, Sarah
+                          {heroGreeting}
                         </p>
                         <p className="text-[9px] text-slate-400 truncate">
                           Here's what's happening with your business today.
@@ -129,54 +132,46 @@ export const MarketingPage: React.FC = () => {
                           </svg>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[8px] font-semibold text-indigo-100 uppercase tracking-wider">Total Revenue</span>
+                          <span className="text-[8px] font-semibold text-indigo-100 uppercase tracking-wider">Revenue</span>
                           <span className="w-5 h-5 rounded-md bg-white/10 flex items-center justify-center">
                             <CircleDollarSign className="w-3 h-3 text-indigo-100" />
                           </span>
                         </div>
-                        <p className="text-base font-bold mt-1.5">R42,680</p>
-                        <p className="text-[8px] text-slate-300 flex items-center gap-0.5 mt-0.5">
-                          <TrendingUp className="w-2.5 h-2.5" /> ↑ 18% from last month
-                        </p>
+                        <p className="text-sm font-bold mt-1.5">One view</p>
+                        <p className="text-[8px] text-indigo-100 mt-0.5">Orders and POS</p>
                       </div>
 
                       <div className="glass-panel rounded-lg p-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Total Orders</span>
+                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Orders</span>
                           <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                             <ShoppingBag className="w-3 h-3" />
                           </span>
                         </div>
-                        <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-1.5">128</p>
-                        <p className="text-[8px] text-emerald-500 font-medium flex items-center gap-0.5 mt-0.5">
-                          <TrendingUp className="w-2.5 h-2.5" /> ↑ 12% from last month
-                        </p>
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1.5">Synced</p>
+                        <p className="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Online and in-store</p>
                       </div>
 
                       <div className="glass-panel rounded-lg p-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Total Bookings</span>
+                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Bookings</span>
                           <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                             <CalendarDays className="w-3 h-3" />
                           </span>
                         </div>
-                        <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-1.5">64</p>
-                        <p className="text-[8px] text-emerald-500 font-medium flex items-center gap-0.5 mt-0.5">
-                          <TrendingUp className="w-2.5 h-2.5" /> ↑ 8% from last month
-                        </p>
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1.5">Managed</p>
+                        <p className="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Calendar and staff</p>
                       </div>
 
                       <div className="glass-panel rounded-lg p-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">New Customers</span>
+                          <span className="text-[8px] font-semibold text-slate-400 uppercase tracking-wider">Customers</span>
                           <span className="w-5 h-5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                             <UserRoundPlus className="w-3 h-3" />
                           </span>
                         </div>
-                        <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-1.5">32</p>
-                        <p className="text-[8px] text-emerald-500 font-medium flex items-center gap-0.5 mt-0.5">
-                          <TrendingUp className="w-2.5 h-2.5" /> ↑ 15% from last month
-                        </p>
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1.5">Unified</p>
+                        <p className="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">History and notes</p>
                       </div>
                     </div>
 
@@ -460,6 +455,87 @@ export const MarketingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section id="pricing" className="py-20 border-t border-slate-200/60 dark:border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+              Simple pricing for every stage
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Start free, then move up as your team and order volume grow. Cancel or change plans anytime.
+            </p>
+            <div className="pt-2 flex justify-center">
+              <BillingCycleToggle yearly={isYearly} onChange={setIsYearly} />
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            {PRICING_PLANS.map((plan) => {
+              const price = isYearly ? plan.yearlyPrice : plan.monthlyPrice;
+              return (
+                <div
+                  key={plan.id}
+                  className={`glass-panel rounded-3xl p-6 flex flex-col transition-colors ${
+                    plan.isPopular ? 'border-2 border-indigo-500' : ''
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">{plan.name}</h3>
+                    {plan.isPopular && (
+                      <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{plan.tagline}</p>
+
+                  <div className="mt-5 flex items-baseline gap-1">
+                    <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+                      {plan.monthlyPrice === 0 ? 'Free' : `R${price}`}
+                    </span>
+                    {plan.monthlyPrice > 0 && (
+                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">/mo</span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 text-[10px] text-slate-400">
+                    {isYearly ? plan.yearlyBillingText : plan.monthlyBillingText}
+                  </p>
+
+                  <ul className="mt-5 mb-6 space-y-2.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    {plan.features.slice(0, 4).map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <NavLink
+                    to={plan.monthlyPrice === 0 ? '/login' : '/pricing'}
+                    className={`mt-auto inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
+                      plan.isPopular
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20 hover:bg-indigo-500'
+                        : 'border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {plan.monthlyPrice === 0 ? 'Start free' : `Choose ${plan.name}`}
+                  </NavLink>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
+            Need website hosting too?{' '}
+            <NavLink to="/hosting" className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
+              See hosting plans
+            </NavLink>
+            .
+          </p>
+        </div>
+      </section>
+
       {/* CTA Band */}
       <section className="py-16 bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-600 text-white text-center">
         <div className="max-w-4xl mx-auto px-4 space-y-6">
@@ -467,7 +543,7 @@ export const MarketingPage: React.FC = () => {
             Ready to streamline your business operations?
           </h2>
           <p className="text-sm sm:text-base text-indigo-100 max-w-xl mx-auto">
-            Join thousands of salons, barber shops, boutique stores, and service brands on My Business OS.
+            Built for salons, barber shops, boutique stores, and service brands on My Business OS.
           </p>
           <NavLink
             to="/app"

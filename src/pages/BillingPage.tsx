@@ -5,6 +5,7 @@ import { useData } from '../context/DataContext';
 import { PRICING_PLANS, HOSTING_PLANS, type PricingPlan } from '../data/pricingData';
 import { PRICING_COMPARISON_ROWS } from '../data/pricingComparison';
 import { PRICING_FAQS as faqData } from '../data/faqs';
+import { BillingCycleToggle } from '../components/common/BillingCycleToggle';
 import { api, type SubscriptionStatus, type SubscriptionProduct } from '../lib/api-client';
 import { getPlanTier } from '../config/plans';
 import {
@@ -184,48 +185,7 @@ export const BillingPage: React.FC = () => {
 
         {/* Billing Toggle */}
         <div className="pt-4 flex items-center justify-center">
-          <div className="relative flex items-center p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 shadow-inner">
-            <button
-              type="button"
-              onClick={() => setIsYearly(false)}
-              className={`relative px-5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                !isYearly
-                  ? 'text-slate-900 dark:text-slate-100'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              {!isYearly && (
-                <motion.div
-                  layoutId="dashBillingToggle"
-                  className="absolute inset-0 glass-panel rounded-xl"
-                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">Monthly</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsYearly(true)}
-              className={`relative px-5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
-                isYearly
-                  ? 'text-slate-900 dark:text-slate-100'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              {isYearly && (
-                <motion.div
-                  layoutId="dashBillingToggle"
-                  className="absolute inset-0 glass-panel rounded-xl"
-                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">Yearly</span>
-              <span className="relative z-10 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold uppercase tracking-wide">
-                Save 20%
-              </span>
-            </button>
-          </div>
+          <BillingCycleToggle yearly={isYearly} onChange={setIsYearly} />
         </div>
       </div>
 

@@ -25,7 +25,7 @@ export const CompanyPage: React.FC = () => {
           <ShieldCheck className="w-10 h-10 text-indigo-600 mb-4" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Security & Reliability</h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            Encrypted data storage and automated backups for peace of mind.
+            Encrypted data storage and managed cloud infrastructure.
           </p>
         </motion.div>
 

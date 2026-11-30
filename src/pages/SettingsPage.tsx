@@ -303,7 +303,7 @@ export const SettingsPage: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
+              className={`relative flex shrink-0 items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                 isActive
                   ? 'text-indigo-600 dark:text-indigo-400 font-bold'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
@@ -624,7 +624,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
 
                 <div className="p-6 rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-sky-600 text-white space-y-4 shadow-lg">
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <span className="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 px-2.5 py-1 rounded-full">
                         {billingStatus?.subscription_active ? 'Current Plan' : 'Current Plan (not renewing)'}
@@ -657,7 +657,7 @@ export const SettingsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row">
                   <button 
                     type="button" 
                     onClick={() => navigate('/app/billing')}
@@ -817,7 +817,7 @@ export const SettingsPage: React.FC = () => {
 
                 <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-rose-600">Danger Zone</h4>
-                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="font-bold text-rose-900 dark:text-rose-200 text-xs">Delete Business Account</p>
                       <p className="text-[11px] text-rose-600 dark:text-rose-400">Permanently remove your account, data, and website.</p>
@@ -825,7 +825,7 @@ export const SettingsPage: React.FC = () => {
                     <button 
                       type="button"
                       onClick={() => addToast('Please contact support to delete your account', 'error')}
-                      className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                      className="shrink-0 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     >
                       Delete Account
                     </button>

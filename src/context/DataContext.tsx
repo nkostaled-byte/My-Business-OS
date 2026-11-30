@@ -461,23 +461,18 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (metricsData) {
         setStats({
           totalRevenue: (metricsData.totalRevenue as number) || 0,
-          totalRevenueChangePercent: 0,
+          totalRevenueChangePercent: null,
           totalOrders: (metricsData.totalOrders as number) || 0,
-          totalOrdersChangePercent: 0,
+          totalOrdersChangePercent: null,
           totalBookings: (metricsData.totalBookings as number) || 0,
-          totalBookingsChangePercent: 0,
+          totalBookingsChangePercent: null,
           newCustomers: (metricsData.totalCustomers as number) || 0,
-          newCustomersChangePercent: 0,
+          newCustomersChangePercent: null,
         });
 
         setRevenueData((metricsData.dailySales as RevenueDataPoint[]) || []);
         setTodayBookings((metricsData.todayBookings as Booking[]) || []);
-        setBusinessHealth((metricsData.businessHealth as BusinessHealth) || {
-          profileCompleteness: 0,
-          setupChecklist: 0,
-          customerSatisfaction: 0,
-          responseRate: 0,
-        });
+        setBusinessHealth((metricsData.businessHealth as BusinessHealth) || null);
       }
 
       // Set all resources

@@ -166,7 +166,7 @@ export const AI_PAGES: AiPage[] = [
       {
         heading: 'What we value',
         bullets: [
-          'Security and reliability: encrypted data storage and automated backups.',
+          'Security and reliability: encrypted data storage and managed cloud infrastructure.',
           'Customer first: support for onboarding, training and setup questions.',
           'Constant innovation: regular feature updates driven by user feedback and business requirements.',
         ],

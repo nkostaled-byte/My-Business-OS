@@ -13,7 +13,7 @@ A full-featured business management dashboard built with React, TypeScript, and 
 │  │   ├── pages/        (Route pages)                    │
 │  │   ├── context/      (React contexts)                 │
 │  │   ├── lib/          (API client, auth client)        │
-│  │   ├── data/         (Sample data, pricing)           │
+│  │   ├── data/         (Pricing and shared public data)   │
 │  │   └── config/       (API configuration)              │
 │  └── ...                                                │
 ├─────────────────────────────────────────────────────────┤

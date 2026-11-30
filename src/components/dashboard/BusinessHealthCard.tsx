@@ -20,9 +20,11 @@ export const BusinessHealthCard: React.FC<BusinessHealthCardProps> = ({ health }
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
           Business Health
         </h3>
-        <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
-          Operational
-        </span>
+        {health && (
+          <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+            Operational
+          </span>
+        )}
       </div>
 
       {!health ? (

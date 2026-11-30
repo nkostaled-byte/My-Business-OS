@@ -16,6 +16,18 @@ type OrderLineItem = {
   sourceId?: string;
 };
 
+const formatOrderDate = (value?: string, withTime = false) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+  });
+};
+
 export const OrdersPage: React.FC = () => {
   const { orders, products, services, addOrder, updateResource, refreshResource, plan, hostingPlan } = useData();
   const { addToast } = useToast();
@@ -108,15 +120,15 @@ export const OrdersPage: React.FC = () => {
 
   const nextStatuses = (s: OrderStatus): { label: string; status: OrderStatus; color: string }[] => {
     const all: { label: string; status: OrderStatus; color: string }[] = [
-      { label: 'Pending', status: 'pending', color: 'bg-blue-50 text-blue-600 hover:bg-blue-100' },
-      { label: 'Payment received', status: 'paid', color: 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100' },
-      { label: 'Processing', status: 'processing', color: 'bg-amber-50 text-amber-600 hover:bg-amber-100' },
-      { label: 'Ready for collection', status: 'ready', color: 'bg-sky-50 text-sky-600 hover:bg-sky-100' },
-      { label: 'Out for delivery', status: 'out_for_delivery', color: 'bg-violet-50 text-violet-600 hover:bg-violet-100' },
-      { label: 'Delivered', status: 'delivered', color: 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' },
-      { label: 'Completed', status: 'completed', color: 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' },
-      { label: 'Cancelled', status: 'cancelled', color: 'bg-rose-50 text-rose-600 hover:bg-rose-100' },
-      { label: 'Refunded', status: 'refunded', color: 'bg-slate-50 text-slate-600 hover:bg-slate-100' },
+      { label: 'Pending', status: 'pending', color: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-500/30 dark:hover:bg-blue-500/20' },
+      { label: 'Payment received', status: 'paid', color: 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/30 dark:hover:bg-indigo-500/20' },
+      { label: 'Processing', status: 'processing', color: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 dark:hover:bg-amber-500/20' },
+      { label: 'Ready for collection', status: 'ready', color: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30 dark:hover:bg-sky-500/20' },
+      { label: 'Out for delivery', status: 'out_for_delivery', color: 'bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100 dark:bg-violet-500/10 dark:text-violet-300 dark:border-violet-500/30 dark:hover:bg-violet-500/20' },
+      { label: 'Delivered', status: 'delivered', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20' },
+      { label: 'Completed', status: 'completed', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/20' },
+      { label: 'Cancelled', status: 'cancelled', color: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30 dark:hover:bg-rose-500/20' },
+      { label: 'Refunded', status: 'refunded', color: 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:border-white/10 dark:hover:bg-white/10' },
     ];
     return all.filter((a) => a.status !== s);
   };
@@ -166,7 +178,7 @@ export const OrdersPage: React.FC = () => {
     },
     {
       header: 'Date',
-      accessorKey: 'createdAt',
+      cell: (row) => <span className="whitespace-nowrap text-slate-500 dark:text-slate-400">{formatOrderDate(row.createdAt)}</span>,
     },
     {
       header: '',
@@ -338,35 +350,49 @@ export const OrdersPage: React.FC = () => {
       {/* Order Detail Modal */}
       {selectedOrder && (
         <Modal isOpen={Boolean(selectedOrder)} onClose={() => setSelectedOrder(null)} title={`Order ${selectedOrder.orderNumber}`} subtitle={`Placed by ${selectedOrder.customerName}`} maxWidth="max-w-lg">
-          <div className="space-y-5">
-            <div className="grid grid-cols-2 gap-4 text-xs">
-              <div>
-                <span className="text-slate-400 block font-medium">Customer</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{selectedOrder.customerName}</span>
-                {selectedOrder.customerEmail && <span className="text-slate-500 block">{selectedOrder.customerEmail}</span>}
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-4 rounded-2xl border border-slate-200/70 bg-slate-50/60 p-4 text-xs dark:border-white/10 dark:bg-white/[0.03]">
+              <div className="min-w-0">
+                <span className="block font-medium text-slate-500 dark:text-slate-400">Customer</span>
+                <span className="mt-0.5 block truncate font-semibold text-slate-900 dark:text-slate-100">
+                  {selectedOrder.customerName}
+                </span>
+                {selectedOrder.customerEmail && (
+                  <span className="block truncate text-slate-500 dark:text-slate-400">{selectedOrder.customerEmail}</span>
+                )}
               </div>
               <div className="text-right">
-                <span className="text-slate-400 block font-medium">Current Status</span>
+                <span className="block font-medium text-slate-500 dark:text-slate-400">Current Status</span>
                 <span className="mt-1 inline-block">{getStatusBadge(selectedOrder.status)}</span>
               </div>
               <div>
-                <span className="text-slate-400 block font-medium">Order Date</span>
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{selectedOrder.createdAt || '—'}</span>
+                <span className="block font-medium text-slate-500 dark:text-slate-400">Order Date</span>
+                <span className="mt-0.5 block font-semibold text-slate-900 dark:text-slate-100">
+                  {formatOrderDate(selectedOrder.createdAt, true)}
+                </span>
               </div>
               <div className="text-right">
-                <span className="text-slate-400 block font-medium">Total</span>
-                <span className="font-extrabold text-lg text-slate-900 dark:text-slate-100">R{selectedOrder.totalAmount.toLocaleString()}</span>
+                <span className="block font-medium text-slate-500 dark:text-slate-400">Total</span>
+                <span className="mt-0.5 block text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                  R{selectedOrder.totalAmount.toLocaleString()}
+                </span>
               </div>
             </div>
 
             {selectedOrder.items && selectedOrder.items.length > 0 && (
-              <div className="border-t border-slate-200/50 dark:border-white/5 pt-4">
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Items</h4>
-                <div className="space-y-2">
+              <div className="rounded-2xl border border-slate-200/70 p-4 dark:border-white/10">
+                <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Items
+                </h4>
+                <div className="space-y-2.5">
                   {selectedOrder.items.map((item, idx) => (
-                    <div key={idx} className="flex justify-between text-xs">
-                      <span className="text-slate-800 dark:text-slate-200">{item.name} <span className="text-slate-400">x{item.quantity}</span></span>
-                      <span className="font-semibold">R{(item.price * item.quantity).toFixed(2)}</span>
+                    <div key={idx} className="flex items-start justify-between gap-4 text-xs">
+                      <span className="min-w-0 text-slate-800 dark:text-slate-200">
+                        {item.name} <span className="text-slate-400">×{item.quantity}</span>
+                      </span>
+                      <span className="shrink-0 font-semibold text-slate-900 dark:text-slate-100">
+                        R{(item.price * item.quantity).toFixed(2)}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -374,26 +400,28 @@ export const OrdersPage: React.FC = () => {
             )}
 
             {selectedOrder.paymentMethod && (
-              <div className="border-t border-slate-200/50 dark:border-white/5 pt-4 flex justify-between text-xs">
-                <span className="text-slate-400 font-medium">Payment Method</span>
-                <span className="font-semibold uppercase">{selectedOrder.paymentMethod}</span>
+              <div className="flex items-center justify-between rounded-2xl border border-slate-200/70 px-4 py-3 text-xs dark:border-white/10">
+                <span className="font-medium text-slate-500 dark:text-slate-400">Payment Method</span>
+                <span className="font-semibold uppercase text-slate-900 dark:text-slate-100">{selectedOrder.paymentMethod}</span>
               </div>
             )}
 
             {/* Status change */}
-            <div className="border-t border-slate-200/50 dark:border-white/5 pt-4">
-              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Change Status</h4>
+            <div className="pt-1">
+              <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Change Status
+              </h4>
               <div className="space-y-3">
                 {!canUseShipping && (
-                  <div className="flex items-start gap-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 p-3">
-                    <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
                     <div>
                       <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                         Shipping status is a Professional feature
                       </p>
                       <a
                         href="/app/billing"
-                        className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                        className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
                       >
                         Upgrade to Professional
                       </a>
@@ -402,7 +430,7 @@ export const OrdersPage: React.FC = () => {
                 )}
 
                 {selectedStatuses.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {selectedStatuses.map((ns) => {
                       const target = nextStatuses(selectedOrder.status).find((a) => a.status === ns);
                       const label = target?.label || ns;
@@ -410,7 +438,7 @@ export const OrdersPage: React.FC = () => {
                         <button
                           key={ns}
                           onClick={() => handleStatusChange(selectedOrder, ns)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${target?.color || 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                          className={`w-full rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${target?.color || 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:border-white/10 dark:hover:bg-white/10'}`}
                         >
                           Mark as {label}
                         </button>
@@ -420,7 +448,7 @@ export const OrdersPage: React.FC = () => {
                 )}
 
                 {canUseShipping && selectedStatuses.length === 0 && (
-                  <span className="text-xs text-slate-400 italic">
+                  <span className="text-xs italic text-slate-400 dark:text-slate-500">
                     No further status changes available.
                   </span>
                 )}

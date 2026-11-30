@@ -78,6 +78,7 @@ export const WebsiteManagerPage: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState(normalizeSiteUrl(websiteSettings?.websiteUrl || ''));
   const [probe, setProbe] = useState<ProbeResult>({ status: 'checking', latency: null });
+  const [lastChecked, setLastChecked] = useState<Date | null>(null);
   const [metrics, setMetrics] = useState<SiteMetrics | null>(null);
   const [metricsError, setMetricsError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -124,6 +125,7 @@ export const WebsiteManagerPage: React.FC = () => {
   const probeSite = async (url: string) => {
     if (!url) {
       setProbe({ status: 'offline', latency: null });
+      setLastChecked(null);
       return;
     }
     setProbe((p) => ({ ...p, status: 'checking' }));
@@ -137,6 +139,7 @@ export const WebsiteManagerPage: React.FC = () => {
       setProbe({ status: 'offline', latency: Math.round(performance.now() - start) });
     } finally {
       clearTimeout(timer);
+      setLastChecked(new Date());
     }
   };
 
@@ -192,6 +195,7 @@ export const WebsiteManagerPage: React.FC = () => {
 
   const siteOnline = probe.status === 'online';
   const siteConfigured = !!websiteUrl;
+  const siteSecure = websiteUrl.startsWith('https://');
 
   return (
     <div className="space-y-8 animate-in fade-in duration-200 pb-12">
@@ -281,11 +285,17 @@ export const WebsiteManagerPage: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Connection</span>
             <div className="flex items-center justify-between">
               <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <ShieldCheck className="w-5 h-5 text-indigo-600" /> Secure
+                {siteSecure ? (
+                  <><ShieldCheck className="w-5 h-5 text-indigo-600" /> Secure</>
+                ) : (
+                  <><Lock className="w-5 h-5 text-slate-400" /> Unverified</>
+                )}
               </p>
               <Lock className="w-5 h-5 text-slate-400" />
             </div>
-            <span className="text-[11px] text-slate-500 block">Served over HTTPS</span>
+            <span className="text-[11px] text-slate-500 block">
+              {siteSecure ? 'Served over HTTPS' : 'Add an https:// address'}
+            </span>
           </div>
 
           <div className="glass-panel rounded-3xl p-6 space-y-2">
@@ -301,7 +311,9 @@ export const WebsiteManagerPage: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Last Checked</span>
             <div className="flex items-center justify-between">
               <p className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                {probe.status === 'checking' ? '—' : 'Just now'}
+                {probe.status === 'checking' || !lastChecked
+                  ? '—'
+                  : lastChecked.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
               </p>
               <Activity className="w-5 h-5 text-indigo-600" />
             </div>
@@ -312,8 +324,8 @@ export const WebsiteManagerPage: React.FC = () => {
 
       {/* Business Information Section — inline editable, saves via client-settings */}
       <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Business Information</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Displayed on your website footer, contact page, and header. Saved directly to My Business OS — no need to leave this page.
@@ -323,7 +335,7 @@ export const WebsiteManagerPage: React.FC = () => {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" /> {saving ? 'Saving...' : 'Save Changes'}
           </button>
@@ -434,14 +446,14 @@ export const WebsiteManagerPage: React.FC = () => {
 
       {/* Website Analytics — real data derived from CRM sources */}
       <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
             <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Website Engagement</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Real activity derived from your My Business OS data — bookings and enquiries your website drives.
             </p>
           </div>
-          <NavLink to="/app/analytics" className="text-xs font-bold text-indigo-600 hover:underline">
+          <NavLink to="/app/analytics" className="shrink-0 text-xs font-bold text-indigo-600 hover:underline">
             Detailed reports
           </NavLink>
         </div>
@@ -509,9 +521,9 @@ export const WebsiteManagerPage: React.FC = () => {
         <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Hosted & Managed by My Grafix Media</h4>
         <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Secure SSL</span>
-          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Automatic Backups</span>
-          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Global Performance</span>
-          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Automatic Updates</span>
+          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Managed hosting</span>
+          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Edge delivery</span>
+          <span className="flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-emerald-500" /> Instant publishing</span>
         </div>
       </div>
 

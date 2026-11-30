@@ -2,17 +2,15 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Booking } from '../../types';
+import { EmptyState } from '../common/EmptyState';
+import { CalendarDays } from 'lucide-react';
 
 interface RecentBookingsWidgetProps {
   bookings: Booking[];
 }
 
 export const RecentBookingsWidget: React.FC<RecentBookingsWidgetProps> = ({ bookings }) => {
-  const recentBookings = bookings.length > 0 ? bookings.slice(0, 5) : [
-    { id: 'bk-1', bookingCode: '#BK-101', clientName: 'John Smith', serviceName: 'Signature Haircut & Beard Trim', date: '2026-07-24', time: '14:30', status: 'upcoming', amount: 350 },
-    { id: 'bk-2', bookingCode: '#BK-102', clientName: 'Thabo Molefe', serviceName: 'Hydrating Scalp Treatment', date: '2026-07-24', time: '11:00', status: 'completed', amount: 520 },
-    { id: 'bk-3', bookingCode: '#BK-103', clientName: 'Sipho Dlamini', serviceName: 'Express Beard Grooming', date: '2026-07-22', time: '15:00', status: 'cancelled', amount: 180 },
-  ] as Booking[];
+  const recentBookings = bookings.slice(0, 5);
 
   return (
     <motion.div
@@ -26,25 +24,36 @@ export const RecentBookingsWidget: React.FC<RecentBookingsWidgetProps> = ({ book
         <NavLink to="/app/bookings" className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View all</NavLink>
       </div>
 
-      <div className="divide-y divide-slate-100 dark:divide-white/5">
-        {recentBookings.map(b => (
-            <div key={b.id} className="py-3.5 flex items-center justify-between text-xs">
-                <div>
-                    <p className="font-bold text-slate-900 dark:text-slate-100">{b.clientName}</p>
-                    <p className="text-slate-500 text-[11px]">{b.serviceName} • {b.time}</p>
-                </div>
-                <span className={`text-[10px] font-extrabold uppercase ${
-                  b.status === 'completed' 
-                    ? 'text-emerald-600 dark:text-emerald-400' 
-                    : b.status === 'upcoming' || b.status === 'in-progress'
-                    ? 'text-indigo-600 dark:text-indigo-400' 
-                    : 'text-rose-600 dark:text-rose-400'
-                }`}>
-                    {b.status}
-                </span>
+      {recentBookings.length === 0 ? (
+        <EmptyState
+          icon={CalendarDays}
+          title="No bookings yet"
+          description="Recent appointments will appear here once clients book."
+          className="my-auto py-8"
+        />
+      ) : (
+        <div className="divide-y divide-slate-100 dark:divide-white/5">
+          {recentBookings.map((booking) => (
+            <div key={booking.id} className="py-3.5 flex items-center justify-between text-xs">
+              <div>
+                <p className="font-bold text-slate-900 dark:text-slate-100">{booking.clientName}</p>
+                <p className="text-slate-500 text-[11px]">{booking.serviceName} - {booking.time}</p>
+              </div>
+              <span
+                className={`text-[10px] font-extrabold uppercase ${
+                  booking.status === 'completed'
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : booking.status === 'upcoming' || booking.status === 'in-progress'
+                      ? 'text-indigo-600 dark:text-indigo-400'
+                      : 'text-rose-600 dark:text-rose-400'
+                }`}
+              >
+                {booking.status}
+              </span>
             </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 };

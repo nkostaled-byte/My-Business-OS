@@ -37,8 +37,8 @@ export const AnalyticsPage: React.FC = () => {
           <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-2">
             {stats ? `R${Math.round(stats.totalRevenue / (stats.totalOrders || 1))}` : '—'}
           </div>
-          <span className="text-[11px] text-emerald-500 font-medium inline-flex items-center gap-1 mt-1">
-            <TrendingUp className="w-3 h-3" /> +5.4% from last period
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1 block">
+            {stats && stats.totalOrders > 0 ? 'Based on recorded orders' : 'No order data yet'}
           </span>
         </MotionCard>
 
@@ -49,8 +49,8 @@ export const AnalyticsPage: React.FC = () => {
           <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-2">
             {customers.length ? `${Math.min(100, Math.round((customers.filter((c) => c.ordersCount > 1).length / customers.length) * 100))}%` : '—'}
           </div>
-          <span className="text-[11px] text-emerald-500 font-medium inline-flex items-center gap-1 mt-1">
-            <UsersRound className="w-3 h-3" /> High client retention
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1 block">
+            {customers.length ? 'Customers with repeat orders' : 'No customer history yet'}
           </span>
         </MotionCard>
 
@@ -61,8 +61,8 @@ export const AnalyticsPage: React.FC = () => {
           <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-2">
             {orders.length ? `${Math.round((orders.filter((o) => o.status === 'completed').length / orders.length) * 100)}%` : '—'}
           </div>
-          <span className="text-[11px] text-emerald-500 font-medium inline-flex items-center gap-1 mt-1">
-            <ShoppingBag className="w-3 h-3" /> Completed orders
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1 block">
+            {orders.length ? 'Completed orders' : 'No order data yet'}
           </span>
         </MotionCard>
       </div>
