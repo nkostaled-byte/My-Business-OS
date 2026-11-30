@@ -6,6 +6,7 @@ import { Header } from './Header';
 import { ToastProvider } from '../../context/ToastContext';
 import { FloatingActionButton } from '../common/FloatingActionButton';
 import { UpgradeRequired } from '../common/UpgradeRequired';
+import { ErrorBoundary } from '../common/ErrorBoundary';
 import { AppBackdrop } from '../common/AppBackdrop';
 import { AIChat } from '../common/AIChat';
 import { useData } from '../../context/DataContext';
@@ -77,7 +78,7 @@ export const DashboardLayout: React.FC<{ role?: 'owner' | 'admin' | 'staff' | nu
               animate={{ opacity: 1 }}
               transition={{ duration: 0.12 }}
             >
-              {content}
+              <ErrorBoundary key={location.pathname}>{content}</ErrorBoundary>
             </motion.div>
           </main>
 

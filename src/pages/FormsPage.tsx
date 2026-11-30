@@ -5,7 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { FormSubmission } from '../types';
 
 export const FormsPage: React.FC = () => {
-  const { forms, isLoading, updateResource, refreshResource } = useData();
+  const { forms, isLoading, updateResource, deleteResource } = useData();
   const { addToast } = useToast();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'unread' | 'read' | 'archived'>('all');
@@ -13,30 +13,42 @@ export const FormsPage: React.FC = () => {
 
   const handleMarkAsRead = async (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    await updateResource('submissions', id, { status: 'read' });
-    addToast('Submission marked as read', 'success');
+    const success = await updateResource('submissions', id, { status: 'read' });
+    addToast(
+      success ? 'Submission marked as read' : 'Could not update submission',
+      success ? 'success' : 'error'
+    );
   };
 
   const handleArchive = async (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    await updateResource('submissions', id, { status: 'archived' });
-    addToast('Submission archived', 'info');
+    const success = await updateResource('submissions', id, { status: 'archived' });
+    addToast(
+      success ? 'Submission archived' : 'Could not archive submission',
+      success ? 'info' : 'error'
+    );
   };
 
   const handleDelete = async (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    await refreshResource('submissions');
-    if (selectedSubmission?.id === id) setSelectedSubmission(null);
-    addToast('Submission deleted', 'success');
+    const success = await deleteResource('submissions', id);
+    if (success) {
+      if (selectedSubmission?.id === id) setSelectedSubmission(null);
+      addToast('Submission deleted', 'success');
+    } else {
+      addToast('Could not delete submission', 'error');
+    }
   };
 
   const filteredSubmissions = forms.filter(sub => {
-    const matchesSearch = 
-      sub.senderName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      sub.senderEmail.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      sub.formName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (sub.subject && sub.subject.toLowerCase().includes(searchQuery.toLowerCase()));
-    
+    const query = searchQuery.trim().toLowerCase();
+    const matchesSearch = [
+      sub.senderName,
+      sub.senderEmail,
+      sub.formName,
+      sub.subject,
+    ].some(value => (value || '').toLowerCase().includes(query));
+
     if (statusFilter === 'all') return matchesSearch;
     if (statusFilter === 'unread') return matchesSearch && sub.status === 'unread';
     if (statusFilter === 'read') return matchesSearch && sub.status === 'read';
@@ -126,15 +138,15 @@ export const FormsPage: React.FC = () => {
                       {sub.status === 'unread' && (
                         <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
                       )}
-                      {sub.senderName}
+                      {sub.senderName || 'Unknown'}
                     </td>
-                    <td className="p-4 text-slate-600 dark:text-slate-400 font-medium">{sub.senderEmail}</td>
+                    <td className="p-4 text-slate-600 dark:text-slate-400 font-medium">{sub.senderEmail || '—'}</td>
                     <td className="p-4 text-slate-600 dark:text-slate-400">{sub.senderPhone || '—'}</td>
                     <td className="p-4">
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">{sub.formName}</p>
+                      <p className="font-semibold text-slate-800 dark:text-slate-200">{sub.formName || 'Form'}</p>
                       {sub.subject && <p className="text-[11px] text-slate-500 truncate max-w-xs">{sub.subject}</p>}
                     </td>
-                    <td className="p-4 text-slate-500">{sub.submittedAt}</td>
+                    <td className="p-4 text-slate-500">{sub.submittedAt || '—'}</td>
                     <td className="p-4">
                       <span className={`text-[10px] font-extrabold uppercase ${
                         sub.status === 'unread'
@@ -207,9 +219,9 @@ export const FormsPage: React.FC = () => {
             <div className="p-6 border-b border-slate-200/50 dark:border-white/5 flex items-center justify-between sticky top-0 glass-panel z-10">
               <div>
                 <span className="text-[10px] font-extrabold uppercase text-indigo-700 dark:text-indigo-400">
-                  {selectedSubmission.formName}
+                  {selectedSubmission.formName || 'Form'}
                 </span>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">{selectedSubmission.senderName}</h2>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">{selectedSubmission.senderName || 'Unknown'}</h2>
               </div>
               <button 
                 onClick={() => setSelectedSubmission(null)}
@@ -223,9 +235,13 @@ export const FormsPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs">
                 <div>
                   <span className="text-slate-400 block font-medium">Email Address</span>
-                  <a href={`mailto:${selectedSubmission.senderEmail}`} className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-                    {selectedSubmission.senderEmail}
-                  </a>
+                  {selectedSubmission.senderEmail ? (
+                    <a href={`mailto:${selectedSubmission.senderEmail}`} className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                      {selectedSubmission.senderEmail}
+                    </a>
+                  ) : (
+                    <span className="font-bold text-slate-500">Not provided</span>
+                  )}
                 </div>
                 <div>
                   <span className="text-slate-400 block font-medium">Phone Number</span>
@@ -233,7 +249,7 @@ export const FormsPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-400 block font-medium">Submission Date</span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200">{selectedSubmission.submittedAt}</span>
+                  <span className="font-bold text-slate-800 dark:text-slate-200">{selectedSubmission.submittedAt || '—'}</span>
                 </div>
                 <div>
                   <span className="text-slate-400 block font-medium">Status</span>
@@ -264,7 +280,7 @@ export const FormsPage: React.FC = () => {
                     {Object.entries(selectedSubmission.dataSummary).map(([k, v]) => (
                       <div key={k} className="flex justify-between py-1 border-b border-slate-200/50 dark:border-slate-800 last:border-0">
                         <span className="text-slate-500 font-medium">{k}:</span>
-                        <span className="font-bold text-slate-900 dark:text-slate-100">{v}</span>
+                        <span className="font-bold text-slate-900 dark:text-slate-100">{v || '—'}</span>
                       </div>
                     ))}
                   </div>
@@ -273,12 +289,14 @@ export const FormsPage: React.FC = () => {
             </div>
 
             <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex gap-3">
-              <a 
-                href={`mailto:${selectedSubmission.senderEmail}?subject=Re: ${selectedSubmission.subject || selectedSubmission.formName}`}
-                className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
-              >
-                <Mail className="w-4 h-4" /> Reply via Email
-              </a>
+              {selectedSubmission.senderEmail && (
+                <a 
+                  href={`mailto:${selectedSubmission.senderEmail}?subject=Re: ${selectedSubmission.subject || selectedSubmission.formName || 'Your enquiry'}`}
+                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                >
+                  <Mail className="w-4 h-4" /> Reply via Email
+                </a>
+              )}
               <button 
                 onClick={() => {
                   handleArchive(selectedSubmission.id);
