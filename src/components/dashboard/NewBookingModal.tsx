@@ -66,7 +66,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({ isOpen, onClos
       time,
       startTime,
       status: 'upcoming',
-      amount: parseFloat(amount) || 0,
+      amount: Math.max(0, parseFloat(amount) || 0),
     });
 
     setSaving(false);
@@ -188,6 +188,8 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({ isOpen, onClos
           </label>
           <input
             type="number"
+            inputMode="decimal"
+            min={0}
             step="0.01"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}

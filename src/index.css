@@ -12,6 +12,7 @@
 
 .dark {
   --color-chart-tick: #94a3b8;
+  color-scheme: dark;
 }
 
 @theme {
@@ -131,7 +132,7 @@
 
 @layer base {
   html {
-    color-scheme: light dark;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -182,6 +183,12 @@
   }
   ::-webkit-scrollbar-track {
     background: transparent;
+  }
+
+  /* Keep native option lists on the active theme, not the OS theme. */
+  html:not(.dark) select option {
+    background-color: #ffffff;
+    color: #0f172a;
   }
 
   /* Dark mode select dropdowns */
@@ -277,6 +284,7 @@
 }
 .scrollbar-thin {
   scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.35) transparent;
 }
 .scrollbar-thin::-webkit-scrollbar {
   width: 6px;
@@ -284,6 +292,22 @@
 }
 .scrollbar-thin::-webkit-scrollbar-thumb {
   background: rgb(148 163 184 / 0.3);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Native number steppers render as dark blocks in light mode on some
+   browsers. Keep the fields clean; values are typed or pasted. */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 /* Lighter GPU load for the animated backdrop on small devices */
