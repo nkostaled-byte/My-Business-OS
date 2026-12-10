@@ -139,6 +139,12 @@ function render404Html(): string {
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q4TW93X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page not found | My Business OS</title>
