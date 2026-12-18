@@ -11,7 +11,7 @@ import { leadsApi } from '../../lib/leads-api';
 import { downloadPdf } from '../../lib/pdf-download';
 import { ScoreBadge, OpportunityBadge, recommendedLabel } from './LeadBase';
 import { LeadForm } from './LeadForm';
-import { BrainCircuit, AlertTriangle, Shield, ShieldCheck, ExternalLink, Mail, Phone, Building2, Target, ClipboardCheck, Download, Copy, Check, Loader2 } from 'lucide-react';
+import { BrainCircuit, AlertTriangle, Shield, ShieldCheck, ExternalLink, Mail, Phone, Building2, Target, ClipboardCheck, Download, Copy, Check, Loader2 } from '../icons';
 import type { AuditFullResponse, Lead } from '../../types';
 
 interface Props {
@@ -26,7 +26,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
+  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
 
 export const LeadAuditCenter: React.FC<Props> = ({ isOpen, onClose, onLeadSaved, initialUrl, initialBusinessName, initialPhone }) => {
   const { error } = useToast();
@@ -93,12 +93,12 @@ export const LeadAuditCenter: React.FC<Props> = ({ isOpen, onClose, onLeadSaved,
               <input className={inputCls} value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="e.g. Sandton Coffee Co." disabled={running} />
             </div>
             <div className="flex items-center gap-2 text-[11px] text-slate-400">
-              <ShieldCheck className="w-4 h-4 text-indigo-500" />
+              <ShieldCheck className="w-4 h-4 text-brand-500" />
               The audit checks SEO, lead capture, trust signals, tech stack and more — and scores the opportunity (0–100).
             </div>
             <div className="pt-2 flex justify-end gap-2">
               <button type="button" onClick={close} className="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">Cancel</button>
-              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" disabled={running || !url.trim()} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 cursor-pointer">
+              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" disabled={running || !url.trim()} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-60 cursor-pointer">
                 {running ? (
                   <><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Auditing…</>
                 ) : (
@@ -199,9 +199,9 @@ const AuditResultView = ({ result, onCreateLead, onNew, onClose, businessName }:
       </div>
 
       {ai && (
-        <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-50 dark:from-indigo-950/40 dark:to-indigo-950/30 border border-indigo-200/60 dark:border-indigo-900">
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-brand-50 to-brand-50 dark:from-brand-950/40 dark:to-brand-950/30 border border-brand-200/60 dark:border-brand-900">
           <div className="flex items-center gap-2 mb-1.5">
-            <BrainCircuit className="w-4 h-4 text-indigo-500" />
+            <BrainCircuit className="w-4 h-4 text-brand-500" />
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">AI sales angle</span>
           </div>
           <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">{ai.salesMessage}</p>
@@ -212,7 +212,7 @@ const AuditResultView = ({ result, onCreateLead, onNew, onClose, businessName }:
         <div>
           <h5 className="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-2 flex items-center gap-1.5"><ClipboardCheck className="w-3.5 h-3.5" /> Recommended services</h5>
           <div className="flex flex-wrap gap-1.5">
-            {score.recommendedServices.map((s, i) => <span key={typeof s === 'string' ? s : (s.id || i)} className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">{recommendedLabel(s)}</span>)}
+            {score.recommendedServices.map((s, i) => <span key={typeof s === 'string' ? s : (s.id || i)} className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300">{recommendedLabel(s)}</span>)}
           </div>
         </div>
       )}
@@ -269,7 +269,7 @@ const AuditResultView = ({ result, onCreateLead, onNew, onClose, businessName }:
           <button
             onClick={downloadReport}
             disabled={downloading}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-60 cursor-pointer"
           >
             {downloading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
             {downloading ? 'Preparing…' : 'Download report'}

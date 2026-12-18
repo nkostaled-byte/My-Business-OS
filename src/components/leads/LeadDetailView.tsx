@@ -11,10 +11,7 @@ import { leadsApi, formatDateTime } from '../../lib/leads-api';
 import { EmptyState } from '../common/EmptyState';
 import { ScoreBadge, StatusPill, PriorityPill, OpportunityBadge, STATUS_LABEL, getInitials, getPlacesMeta, recommendedLabel } from './LeadBase';
 import {
-  Globe2, Mail, Phone, Target, MessageSquare, CheckSquare, Bell, FileText,
-  ClipboardCheck, BrainCircuit, AlertTriangle, TrendingUp, Check, Tag, Star, MapPin,
-  Pencil, Trash2, X,
-} from 'lucide-react';
+  Globe2, Mail, Phone, Target, MessageSquare, CheckSquare, Bell, FileText, ClipboardCheck, BrainCircuit, AlertTriangle, TrendingUp, Check, Tag, Star, MapPin, Pencil, Trash2, X } from '../icons';
 import type { Lead, LeadPriority, LeadStatus, ScoreDeduction } from '../../types';
 
 const STATUSES: LeadStatus[] = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'];
@@ -168,14 +165,14 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
     <Modal isOpen={Boolean(leadId)} onClose={onClose} title="Lead Details" subtitle={lead?.companyName || lead?.leadName} maxWidth="max-w-2xl sm:max-w-3xl">
       {loading && !lead ? (
         <div className="py-16 flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : !lead ? (
         <div className="py-10 text-center text-sm text-slate-500">Lead not found.</div>
       ) : (
         <div className="space-y-5">
           <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-bold text-base flex items-center justify-center ring-2 ring-indigo-500 shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 font-bold text-base flex items-center justify-center ring-2 ring-brand-500 shrink-0">
               {getInitials(lead.companyName || lead.contactName || lead.leadName)}
             </div>
             <div className="flex-1 min-w-0">
@@ -233,7 +230,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
               ['tasks', 'Tasks', CheckSquare],
               ['followups', 'Follow-ups', Bell],
             ] as [Tab, string, React.ComponentType<{ className?: string }>][]).map(([key, label, Icon]) => (
-              <button key={key} onClick={() => setTab(key)} className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg border-b-2 -mb-px cursor-pointer ${tab === key ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
+              <button key={key} onClick={() => setTab(key)} className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg border-b-2 -mb-px cursor-pointer ${tab === key ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}`}>
                 <Icon className="w-3.5 h-3.5" />
                 {label}
               </button>
@@ -263,12 +260,12 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                 const p = getPlacesMeta(lead);
                 if (!p.placeId) return null;
                 return (
-                  <div className="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-indigo-500 dark:text-indigo-400 block mb-1.5">Google Places</span>
+                  <div className="mt-3 p-3 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-900/60">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-brand-500 dark:text-brand-400 block mb-1.5">Google Places</span>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700 dark:text-slate-200">
-                      {p.category && <span className="inline-flex items-center gap-1"><Tag className="w-3 h-3 text-indigo-500" />{p.category}</span>}
+                      {p.category && <span className="inline-flex items-center gap-1"><Tag className="w-3 h-3 text-brand-500" />{p.category}</span>}
                       {p.rating != null && <span className="inline-flex items-center gap-1"><Star className="w-3 h-3 text-amber-500 fill-amber-500" />{p.rating.toFixed(1)}{(p.ratingCount ?? 0) > 0 && <span className="text-slate-400">({p.ratingCount} reviews)</span>}</span>}
-                      {p.lat != null && p.lng != null && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3 text-indigo-500" />{p.lat.toFixed(4)}, {p.lng.toFixed(4)}</span>}
+                      {p.lat != null && p.lng != null && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3 text-brand-500" />{p.lat.toFixed(4)}, {p.lng.toFixed(4)}</span>}
                     </div>
                   </div>
                 );
@@ -291,7 +288,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-indigo-500" />
+                    <TrendingUp className="w-4 h-4 text-brand-500" />
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 capitalize">Opportunity: {lead.opportunityLevel || 'Not assessed'}</span>
                   </div>
                   {Array.isArray(lead.recommendedServices) && lead.recommendedServices.length ? (
@@ -299,7 +296,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                       {lead.recommendedServices.map((s, i) => {
                         const key = typeof s === 'string' ? s : (s && typeof s === 'object' && 'id' in s ? s.id : i);
                         const label = typeof s === 'string' ? s : (s && typeof s === 'object' && 'name' in s ? s.name : '');
-                        return label ? <span key={key} className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400">{label}</span> : null;
+                        return label ? <span key={key} className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-950/60 dark:text-brand-400">{label}</span> : null;
                       })}
                     </div>
                   ) : (
@@ -319,9 +316,9 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                 const text = typeof candidate === 'string' ? candidate : null;
                 if (!text) return null;
                 return (
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-50 dark:from-indigo-950/40 dark:to-indigo-950/30 border border-indigo-200/60 dark:border-indigo-900">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-brand-50 to-brand-50 dark:from-brand-950/40 dark:to-brand-950/30 border border-brand-200/60 dark:border-brand-900">
                     <div className="flex items-center gap-2 mb-2">
-                      <BrainCircuit className="w-4 h-4 text-indigo-500" />
+                      <BrainCircuit className="w-4 h-4 text-brand-500" />
                       <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Sales angle</span>
                     </div>
                     <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">{text}</p>
@@ -356,7 +353,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
             <div>
               <form onSubmit={addNote} className="flex gap-2 mb-3">
                 <input value={noteBody} onChange={(e) => setNoteBody(e.target.value)} placeholder="Add a note..." className={inputCls} />
-                <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Add</button>
+                <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Add</button>
               </form>
               <div className="space-y-2">
                 {(lead.notesList ?? []).map((n, i) => (
@@ -365,7 +362,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                       <div className="space-y-2">
                         <input value={editingNoteBody} onChange={(e) => setEditingNoteBody(e.target.value)} className={inputCls} />
                         <div className="flex gap-2">
-                          <button onClick={() => updateNote(n.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Save</button>
+                          <button onClick={() => updateNote(n.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Save</button>
                           <button onClick={() => { setEditingNoteId(null); setEditingNoteBody(''); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
                         </div>
                       </div>
@@ -374,7 +371,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         <div className="flex items-start justify-between gap-2">
                           <p className="flex-1 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap">{n.body}</p>
                           <div className="flex gap-1 shrink-0">
-                            <button onClick={() => { setEditingNoteId(n.id); setEditingNoteBody(n.body); }} className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 cursor-pointer" title="Edit">
+                            <button onClick={() => { setEditingNoteId(n.id); setEditingNoteBody(n.body); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
                               <Pencil className="w-3 h-3" />
                             </button>
                             <button onClick={() => deleteNote(n.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
@@ -396,7 +393,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
             <div>
               <form onSubmit={addTask} className="flex gap-2 mb-3">
                 <input value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} placeholder="Add a task..." className={inputCls} />
-                <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Add</button>
+                <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Add</button>
               </form>
               <div className="space-y-2">
                 {(lead.tasks ?? []).map((t) => (
@@ -405,7 +402,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                       <div className="space-y-2">
                         <input value={editingTaskTitle} onChange={(e) => setEditingTaskTitle(e.target.value)} className={inputCls} />
                         <div className="flex gap-2">
-                          <button onClick={() => updateTask(t.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Save</button>
+                          <button onClick={() => updateTask(t.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Save</button>
                           <button onClick={() => { setEditingTaskId(null); setEditingTaskTitle(''); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
                         </div>
                       </div>
@@ -416,7 +413,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         </button>
                         <span className={`flex-1 text-xs ${t.status === 'completed' ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}`}>{t.title}</span>
                         {t.dueDate && <span className="text-[10px] text-slate-400">{formatDateTime(t.dueDate)}</span>}
-                        <button onClick={() => { setEditingTaskId(t.id); setEditingTaskTitle(t.title); }} className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 cursor-pointer" title="Edit">
+                        <button onClick={() => { setEditingTaskId(t.id); setEditingTaskTitle(t.title); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
                           <Pencil className="w-3 h-3" />
                         </button>
                         <button onClick={() => deleteTask(t.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
@@ -437,7 +434,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                 <input type="datetime-local" value={followDue} onChange={(e) => setFollowDue(e.target.value)} className={inputCls} />
                 <div className="flex gap-2">
                   <input value={followNote} onChange={(e) => setFollowNote(e.target.value)} placeholder="Note" className={inputCls} />
-                  <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Add</button>
+                  <button type="submit" className="px-3 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Add</button>
                 </div>
               </form>
               <div className="space-y-2">
@@ -448,7 +445,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         <input type="datetime-local" value={editingFollowupDue} onChange={(e) => setEditingFollowupDue(e.target.value)} className={inputCls} />
                         <input value={editingFollowupNote} onChange={(e) => setEditingFollowupNote(e.target.value)} placeholder="Note" className={inputCls} />
                         <div className="flex gap-2">
-                          <button onClick={() => updateFollowup(f.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Save</button>
+                          <button onClick={() => updateFollowup(f.id)} className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">Save</button>
                           <button onClick={() => { setEditingFollowupId(null); setEditingFollowupNote(''); setEditingFollowupDue(''); }} className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
                         </div>
                       </div>
@@ -458,7 +455,7 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         <span className="flex-1 text-xs text-slate-700 dark:text-slate-200">{f.note || 'Follow-up'}</span>
                         <span className="text-[10px] text-slate-400">{formatDateTime(f.dueAt)}</span>
                         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded capitalize ${f.status === 'completed' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/50'}`}>{f.status}</span>
-                        <button onClick={() => { setEditingFollowupId(f.id); setEditingFollowupNote(f.note || ''); setEditingFollowupDue(f.dueAt ? new Date(f.dueAt).toISOString().slice(0, 16) : ''); }} className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 cursor-pointer" title="Edit">
+                        <button onClick={() => { setEditingFollowupId(f.id); setEditingFollowupNote(f.note || ''); setEditingFollowupDue(f.dueAt ? new Date(f.dueAt).toISOString().slice(0, 16) : ''); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
                           <Pencil className="w-3 h-3" />
                         </button>
                         <button onClick={() => deleteFollowup(f.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
@@ -482,5 +479,5 @@ function formatCurrency(n: number | null | undefined) {
   return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: 0 }).format(Number(n || 0));
 }
 
-const selCls = 'w-full px-3 py-2 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30';
+const selCls = 'w-full px-3 py-2 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30';
 const inputCls = selCls + ' placeholder:text-slate-400';

@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { Booking, BookingStatus } from '../types';
-import { CalendarDays as CalendarIcon, List, CheckCircle, XCircle, Eye, X, Phone, Plus, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays as CalendarIcon, List, CheckCircle, XCircle, Eye, X, Phone, Plus, Search, ChevronLeft, ChevronRight } from '../components/icons';
 import { NewBookingModal } from '../components/dashboard/NewBookingModal';
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -77,11 +77,11 @@ export const BookingsPage: React.FC = () => {
       case 'completed':
         return <span className="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Completed</span>;
       case 'upcoming':
-        return <span className="text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">Upcoming</span>;
+        return <span className="text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">Upcoming</span>;
       case 'confirmed':
-        return <span className="text-[10px] font-extrabold uppercase text-blue-600 dark:text-blue-400">Confirmed</span>;
+        return <span className="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Confirmed</span>;
       case 'in-progress':
-        return <span className="text-[10px] font-extrabold uppercase text-indigo-600 dark:text-indigo-400">In Progress</span>;
+        return <span className="text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">In Progress</span>;
       case 'cancelled':
         return <span className="text-[10px] font-extrabold uppercase text-rose-600 dark:text-rose-400">Cancelled</span>;
       default:
@@ -129,7 +129,7 @@ export const BookingsPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsBookingModalOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Booking</span>
@@ -140,7 +140,7 @@ export const BookingsPage: React.FC = () => {
               onClick={() => setViewMode('calendar')} 
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 viewMode === 'calendar' 
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' 
+                  ? 'bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-400 shadow-sm' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -150,7 +150,7 @@ export const BookingsPage: React.FC = () => {
               onClick={() => setViewMode('list')} 
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                 viewMode === 'list' 
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' 
+                  ? 'bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-400 shadow-sm' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -170,7 +170,7 @@ export const BookingsPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by client, service, or staff..." 
-              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs glass-subtle text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" 
+              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs glass-subtle text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500" 
             />
           </div>
         </div>
@@ -182,7 +182,7 @@ export const BookingsPage: React.FC = () => {
               onClick={() => setStatusFilter(f)}
               className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-colors whitespace-nowrap ${
                 statusFilter === f 
-                  ? 'bg-indigo-600 text-white shadow-sm' 
+                  ? 'bg-brand-600 text-white shadow-sm' 
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -245,7 +245,7 @@ export const BookingsPage: React.FC = () => {
                         <button 
                           onClick={() => setSelectedBooking(b)}
                           title="View Details"
-                          className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                          className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -253,7 +253,7 @@ export const BookingsPage: React.FC = () => {
                           <button 
                             onClick={(e) => handleMarkUpcoming(b.id, e)}
                             title="Mark as Upcoming"
-                            className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 transition-colors"
+                            className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 hover:bg-brand-100 transition-colors"
                           >
                             <CalendarIcon className="w-4 h-4" />
                           </button>
@@ -286,7 +286,7 @@ export const BookingsPage: React.FC = () => {
 
           {filteredBookings.length === 0 && (
             <div className="p-16 text-center space-y-3">
-              <div className="w-16 h-16 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <div className="w-16 h-16 mx-auto rounded-full bg-brand-50 dark:bg-brand-950/50 flex items-center justify-center text-brand-600 dark:text-brand-400">
                 <CalendarIcon className="w-8 h-8" />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">No bookings found</h3>
@@ -342,7 +342,7 @@ export const BookingsPage: React.FC = () => {
                   key={idx} 
                   className={`min-h-[60px] sm:min-h-[100px] p-1 sm:p-2 rounded-xl sm:rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                     isToday 
-                      ? 'border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20' 
+                      ? 'border-brand-500 bg-brand-50/20 dark:bg-brand-950/20' 
                       : 'border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30'
                   } ${isExpanded ? 'col-span-7 sm:col-span-1' : ''}`}
                 >
@@ -350,11 +350,11 @@ export const BookingsPage: React.FC = () => {
                     className="flex items-center justify-between mb-0.5 sm:mb-1.5 cursor-pointer"
                     onClick={() => setExpandedDay(isExpanded ? null : dateStr)}
                   >
-                    <span className={`text-[10px] sm:text-xs font-extrabold ${isToday ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-100 dark:bg-indigo-900 px-1 sm:px-1.5 py-0.5 rounded-md' : 'text-slate-700 dark:text-slate-300'}`}>
+                    <span className={`text-[10px] sm:text-xs font-extrabold ${isToday ? 'text-brand-600 dark:text-brand-400 bg-brand-100 dark:bg-brand-900 px-1 sm:px-1.5 py-0.5 rounded-md' : 'text-slate-700 dark:text-slate-300'}`}>
                       {dayNum}
                     </span>
                     {dayBookings.length > 0 && (
-                      <span className="text-[8px] sm:text-[10px] font-bold bg-indigo-600 text-white px-1 sm:px-1.5 py-0.2 rounded-full">
+                      <span className="text-[8px] sm:text-[10px] font-bold bg-brand-600 text-white px-1 sm:px-1.5 py-0.2 rounded-sm">
                         {dayBookings.length}
                       </span>
                     )}
@@ -370,7 +370,7 @@ export const BookingsPage: React.FC = () => {
                             ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300' 
                             : b.status === 'cancelled'
                             ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300'
-                            : 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300'
+                            : 'bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300'
                         }`}
                         title={`${b.clientName} - ${b.serviceName} (${b.time})`}
                       >
@@ -391,7 +391,7 @@ export const BookingsPage: React.FC = () => {
           <div className="w-full max-w-md glass-strong rounded-2xl sm:rounded-3xl overflow-hidden max-h-[calc(100dvh-1.5rem)] flex flex-col">
             <div className="p-4 sm:p-6 border-b border-slate-200/50 dark:border-white/5 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40 shrink-0">
               <div>
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{selectedBooking.bookingCode}</span>
+                <span className="text-xs font-bold text-brand-600 dark:text-brand-400">{selectedBooking.bookingCode}</span>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{selectedBooking.clientName}</h3>
               </div>
               <button 
@@ -428,7 +428,7 @@ export const BookingsPage: React.FC = () => {
               </div>
 
               {selectedBooking.clientPhone && (
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-medium">
+                <div className="flex items-center gap-2 p-3 rounded-xl bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 font-medium">
                   <Phone className="w-4 h-4" />
                   <span>Phone: {selectedBooking.clientPhone}</span>
                 </div>

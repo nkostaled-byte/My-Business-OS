@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import { TrendingUp, TrendingDown } from '../icons';
 import { RevenueDataPoint } from '../../types';
 
 interface RevenueComparisonProps {
@@ -48,7 +48,7 @@ export const RevenueComparison: React.FC<RevenueComparisonProps> = ({ data, curr
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-bold ${
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-bold ${
             up ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400'
           }`}>
             {up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}

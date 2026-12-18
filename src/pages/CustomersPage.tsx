@@ -5,7 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { Customer } from '../types';
 import { DataTable, Column } from '../components/common/DataTable';
 import { Modal } from '../components/common/Modal';
-import { UsersRound, Mail, Phone, CalendarDays, Edit3, Trash2, Users } from 'lucide-react';
+import { UsersRound, Mail, Phone, CalendarDays, Edit3, Trash2, Users } from '../components/icons';
 
 const getInitials = (name: string) =>
   name
@@ -100,11 +100,11 @@ export const CustomersPage: React.FC = () => {
           onClick={() => setSelectedCustomer(row)}
           className="flex items-center gap-3 cursor-pointer group"
         >
-          <div className="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-bold text-xs flex items-center justify-center ring-2 ring-slate-100 dark:ring-slate-800">
+          <div className="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 font-bold text-xs flex items-center justify-center ring-2 ring-slate-100 dark:ring-slate-800">
             {getInitials(row.name)}
           </div>
           <div>
-            <span className="font-bold block text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 transition-colors">
+            <span className="font-bold block text-slate-900 dark:text-slate-100 group-hover:text-brand-600 transition-colors">
               {row.name}
             </span>
           </div>
@@ -130,7 +130,7 @@ export const CustomersPage: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => openEditModal(row)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer"
             title="Edit customer"
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export const CustomersPage: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               type="submit"
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
             >
               {editingCustomer ? 'Save Changes' : 'Save Customer'}
             </motion.button>
@@ -256,20 +256,20 @@ export const CustomersPage: React.FC = () => {
         >
           <div className="space-y-4 text-xs">
             <div className="flex items-center gap-4 p-4 rounded-2xl glass-subtle">
-              <div className="w-14 h-14 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-bold text-base flex items-center justify-center ring-2 ring-indigo-500">
+              <div className="w-14 h-14 rounded-full bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 font-bold text-base flex items-center justify-center ring-2 ring-brand-500">
                 {getInitials(selectedCustomer.name)}
               </div>
               <div className="flex-1">
                 <h4 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   {selectedCustomer.name}
                 </h4>
-                <span className="text-indigo-600 font-semibold">{selectedCustomer.email || 'No email'}</span>
+                <span className="text-brand-600 font-semibold">{selectedCustomer.email || 'No email'}</span>
               </div>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => openEditModal(selectedCustomer)}
-                className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer"
                 title="Edit customer"
               >
                 <Edit3 className="w-4 h-4" />

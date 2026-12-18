@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, KeyRound, UserPlus, Mail, Lock, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
+import { ArrowLeft, KeyRound, UserPlus, Mail, Lock, Loader2, AlertCircle, CheckCircle } from '../components/icons';
 import { MY_BUSINESS_OS_ICON } from '../constants';
 import {
   signInWithGoogle,
@@ -123,7 +123,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/40 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center p-4 font-sans">
       <div className="w-full max-w-md">
         {/* Back Link */}
         <NavLink
@@ -138,7 +138,7 @@ export const LoginPage: React.FC = () => {
         <div className="glass-strong rounded-3xl p-8">
           {/* Header */}
           <div className="text-center mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 flex items-center justify-center mx-auto mb-3 shadow-lg shadow-indigo-500/10 border border-slate-100 dark:border-slate-800">
+            <div className="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 flex items-center justify-center mx-auto mb-3 shadow-lg shadow-brand-500/10 border border-slate-100 dark:border-slate-800">
               <img
                 src={MY_BUSINESS_OS_ICON}
                 alt="My Business OS logo"
@@ -225,7 +225,7 @@ export const LoginPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@yourbusiness.com"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     />
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export const LoginPage: React.FC = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     />
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isLoading ? (
                     <>
@@ -282,7 +282,7 @@ export const LoginPage: React.FC = () => {
                     value={claimCode}
                     onChange={(e) => setClaimCode(e.target.value)}
                     placeholder="e.g. GRAFIX-8842-CLAIM"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] uppercase tracking-wider"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] uppercase tracking-wider"
                   />
                 </div>
               </div>
@@ -301,7 +301,7 @@ export const LoginPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="owner@yourbusiness.com"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   />
                 </div>
               </div>
@@ -320,7 +320,7 @@ export const LoginPage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Create a password for your account"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   />
                 </div>
               </div>
@@ -328,7 +328,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
               >
                 {isLoading ? (
                   <>
@@ -349,7 +349,7 @@ export const LoginPage: React.FC = () => {
                 setIsClaimMode(!isClaimMode);
                 clearMessages();
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>

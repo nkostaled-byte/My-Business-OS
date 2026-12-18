@@ -6,7 +6,7 @@ import { useToast } from '../context/ToastContext';
 import { InventoryItem } from '../types';
 import { DataTable, Column } from '../components/common/DataTable';
 import { Modal } from '../components/common/Modal';
-import { Boxes, AlertTriangle, Edit3, Plus } from 'lucide-react';
+import { Boxes, AlertTriangle, Edit3, Plus } from '../components/icons';
 
 export const InventoryPage: React.FC = () => {
   const { inventory, updateResource, isLoading } = useData();
@@ -119,7 +119,7 @@ export const InventoryPage: React.FC = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => openEditModal(row)}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer"
           title="Edit stock"
         >
           <Edit3 className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export const InventoryPage: React.FC = () => {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save Stock'}
             </motion.button>

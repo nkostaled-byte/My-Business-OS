@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FormBuilderState } from './FormBuilderPanel';
-import { Send, CheckCircle2 } from 'lucide-react';
+import { Send, CheckCircle2 } from '../icons';
 
 interface FormLivePreviewProps {
   config: FormBuilderState;
@@ -24,13 +24,13 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
       className={`rounded-3xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-xl p-6 sm:p-8 flex flex-col justify-between h-[750px] overflow-y-auto ${
         isDark ? 'bg-slate-950 text-slate-100 border-slate-800' : 'bg-white text-slate-900 border-slate-200'
       }`}
-      style={{ backgroundColor: isDark ? '#090d16' : config.backgroundColor }}
+      style={{ backgroundColor: isDark ? '#080808' : config.backgroundColor }}
     >
       <div className="space-y-6">
         {/* Preview Header */}
         <div className="flex items-center justify-between border-b pb-4 border-slate-200/20 dark:border-slate-800/80">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-500 block">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-500 block">
               Live Preview
             </span>
             <h4 className="text-sm font-extrabold tracking-tight mt-0.5">
@@ -99,8 +99,8 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
                         className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 resize-none ${
                           isDark
-                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
-                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
+                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-brand-500'
+                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-brand-500'
                         }`}
                       />
                     ) : isSelect ? (
@@ -110,8 +110,8 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
                         className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 ${
                           isDark
-                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
-                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
+                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-brand-500'
+                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-brand-500'
                         }`}
                       >
                         <option value="">Select option...</option>
@@ -128,8 +128,8 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
                         onChange={(e) => setFormData({ ...formData, [field.id]: e.target.value })}
                         className={`w-full px-3.5 py-2.5 ${config.borderRadius} ${config.fontSize} border transition-[color,background-color,border-color,box-shadow,transform,opacity] focus:outline-none focus:ring-2 ${
                           isDark
-                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-indigo-500'
-                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-indigo-500'
+                            ? 'bg-slate-900 border-slate-800 text-slate-100 focus:ring-brand-500'
+                            : 'bg-slate-50 border-slate-200 text-slate-900 focus:ring-brand-500'
                         }`}
                       />
                     )}
@@ -139,7 +139,7 @@ export const FormLivePreview: React.FC<FormLivePreviewProps> = ({ config, busine
 
             {config.marketingConsent && (
               <div className="flex items-start gap-2 pt-1">
-                <input type="checkbox" required id="consent" className="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <input type="checkbox" required id="consent" className="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                 <label htmlFor="consent" className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                   I agree to receive communications regarding my enquiry in accordance with privacy policies.
                 </label>

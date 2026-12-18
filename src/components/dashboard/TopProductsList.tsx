@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Product } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { Package, TrendingUp } from 'lucide-react';
+import { Package, TrendingUp } from '../icons';
 
 interface TopProductsListProps {
   products: Product[];
@@ -27,7 +27,7 @@ export const TopProductsList: React.FC<TopProductsListProps> = ({
         </h3>
         <NavLink
           to="/app/products"
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
         >
           View all
         </NavLink>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Download, FileSpreadsheet, FileText, Check, Loader2 } from 'lucide-react';
+import { Download, FileSpreadsheet, FileText, Check, Loader2 } from '../icons';
 import api from '../../lib/api-client';
 import { useToast } from '../../context/ToastContext';
 

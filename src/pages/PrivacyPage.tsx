@@ -1,20 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Shield, Lock, FileText, CheckCircle2 } from 'lucide-react';
+import { Shield, Lock, FileText, CheckCircle2 } from '../components/icons';
 
 export const PrivacyPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-canvas text-slate-900 dark:text-slate-100 transition-colors">
       {/* Hero */}
       <section className="relative overflow-hidden pt-24 pb-16 lg:pt-32 lg:pb-20 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Privacy Policy</h1>
+          <h1 className="font-display text-4xl sm:text-6xl font-normal tracking-[-0.02em] leading-[0.95]">Privacy Policy</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">Last Updated: August 13, 2026</p>
-          <div className="flex flex-wrap justify-center gap-3 pt-4">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">POPIA Compliant</span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800">GDPR Compliant</span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400 border border-purple-200 dark:border-purple-800">International</span>
-          </div>
         </div>
       </section>
 
@@ -24,28 +19,28 @@ export const PrivacyPage: React.FC = () => {
         <div className="hidden lg:block lg:col-span-1 space-y-3 sticky top-24 self-start">
           <h4 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-4">Table of Contents</h4>
           <ul className="space-y-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-            <li><a href="#overview" className="hover:text-indigo-600">1. Overview</a></li>
-            <li><a href="#officer" className="hover:text-indigo-600">2. Information Officer</a></li>
-            <li><a href="#collection" className="hover:text-indigo-600">3. Information We Collect</a></li>
-            <li><a href="#usage" className="hover:text-indigo-600">4. How We Use Your Data</a></li>
-            <li><a href="#legal-basis" className="hover:text-indigo-600">5. Legal Basis for Processing</a></li>
-            <li><a href="#consent" className="hover:text-indigo-600">6. Consent</a></li>
-            <li><a href="#cookies" className="hover:text-indigo-600">7. Cookies & Tracking</a></li>
-            <li><a href="#thirdparty" className="hover:text-indigo-600">8. Third-Party Services</a></li>
-            <li><a href="#cross-border" className="hover:text-indigo-600">9. Cross-Border Transfers</a></li>
-            <li><a href="#retention" className="hover:text-indigo-600">10. Data Retention</a></li>
-            <li><a href="#security" className="hover:text-indigo-600">11. Security Measures</a></li>
-            <li><a href="#rights" className="hover:text-indigo-600">12. Your Rights</a></li>
-            <li><a href="#children" className="hover:text-indigo-600">13. Children's Privacy</a></li>
-            <li><a href="#breach" className="hover:text-indigo-600">14. Data Breach Procedures</a></li>
-            <li><a href="#complaints" className="hover:text-indigo-600">15. Complaints</a></li>
-            <li><a href="#contact" className="hover:text-indigo-600">16. Contact Information</a></li>
+            <li><a href="#overview" className="hover:text-brand-600">1. Overview</a></li>
+            <li><a href="#officer" className="hover:text-brand-600">2. Information Officer</a></li>
+            <li><a href="#collection" className="hover:text-brand-600">3. Information We Collect</a></li>
+            <li><a href="#usage" className="hover:text-brand-600">4. How We Use Your Data</a></li>
+            <li><a href="#legal-basis" className="hover:text-brand-600">5. Legal Basis for Processing</a></li>
+            <li><a href="#consent" className="hover:text-brand-600">6. Consent</a></li>
+            <li><a href="#cookies" className="hover:text-brand-600">7. Cookies & Tracking</a></li>
+            <li><a href="#thirdparty" className="hover:text-brand-600">8. Third-Party Services</a></li>
+            <li><a href="#cross-border" className="hover:text-brand-600">9. Cross-Border Transfers</a></li>
+            <li><a href="#retention" className="hover:text-brand-600">10. Data Retention</a></li>
+            <li><a href="#security" className="hover:text-brand-600">11. Security Measures</a></li>
+            <li><a href="#rights" className="hover:text-brand-600">12. Your Rights</a></li>
+            <li><a href="#children" className="hover:text-brand-600">13. Children's Privacy</a></li>
+            <li><a href="#breach" className="hover:text-brand-600">14. Data Breach Procedures</a></li>
+            <li><a href="#complaints" className="hover:text-brand-600">15. Complaints</a></li>
+            <li><a href="#contact" className="hover:text-brand-600">16. Contact Information</a></li>
           </ul>
         </div>
 
         {/* Main Legal Body */}
         <div className="lg:col-span-3 space-y-12 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          <div className="p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs text-indigo-900 dark:text-indigo-200 space-y-2">
+          <div className="p-6 rounded-3xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/50 text-xs text-brand-900 dark:text-brand-200 space-y-2">
             <p className="font-bold">Overview</p>
             <p>At My Grafix Media ("we", "our", or "us"), we respect your privacy and are committed to protecting your personal information in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international data protection laws. This Privacy Policy outlines how we collect, use, store, and safeguard your data when you use My Business OS and our web services.</p>
           </div>
@@ -241,7 +236,7 @@ export const PrivacyPage: React.FC = () => {
             </ul>
 
             <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200 mt-4">12.3 Exercising Your Rights</h3>
-            <p>To exercise any of these rights, contact our Information Officer at <span className="font-mono text-indigo-600">privacy@mygrafixmedia.co.za</span>. We will respond within 30 days (POPIA) or one month (GDPR). We may request identification to verify your identity before processing your request.</p>
+            <p>To exercise any of these rights, contact our Information Officer at <span className="font-mono text-brand-600">privacy@mygrafixmedia.co.za</span>. We will respond within 30 days (POPIA) or one month (GDPR). We may request identification to verify your identity before processing your request.</p>
           </section>
 
           <section id="children" className="space-y-4">
@@ -276,7 +271,7 @@ export const PrivacyPage: React.FC = () => {
             <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200 mt-4">European Union — Supervisory Authority</h3>
             <p>EU residents may lodge a complaint with their local data protection authority. A list of supervisory authorities is available at: https://edpb.europa.eu/about-edpb/board/members_en</p>
 
-            <p>We encourage you to contact us first at <span className="font-mono text-indigo-600">privacy@mygrafixmedia.co.za</span> so we can attempt to resolve your concern directly.</p>
+            <p>We encourage you to contact us first at <span className="font-mono text-brand-600">privacy@mygrafixmedia.co.za</span> so we can attempt to resolve your concern directly.</p>
           </section>
 
           <section id="contact" className="space-y-4">

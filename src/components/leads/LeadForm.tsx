@@ -27,7 +27,7 @@ interface Props {
 const PRIORITIES: LeadPriority[] = ['low', 'medium', 'high', 'urgent'];
 
 const inputCls =
-  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
+  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
 const labelCls = 'block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1';
 
 export const LeadForm: React.FC<Props> = ({ isOpen, onClose, onSaved, audit, website, prefillName, prefillPhone, prefillSource }) => {
@@ -141,8 +141,8 @@ export const LeadForm: React.FC<Props> = ({ isOpen, onClose, onSaved, audit, web
         </div>
 
         {audit && (
-          <div className="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 p-3 text-xs text-slate-600 dark:text-slate-300">
-            Attaching audit score <span className="font-bold text-indigo-600 dark:text-indigo-400">{audit.score.score}</span> ({audit.score.opportunityLevel}) and recommended services to this lead.
+          <div className="rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-900 p-3 text-xs text-slate-600 dark:text-slate-300">
+            Attaching audit score <span className="font-bold text-brand-600 dark:text-brand-400">{audit.score.score}</span> ({audit.score.opportunityLevel}) and recommended services to this lead.
           </div>
         )}
 
@@ -155,7 +155,7 @@ export const LeadForm: React.FC<Props> = ({ isOpen, onClose, onSaved, audit, web
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 cursor-pointer"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-60 cursor-pointer"
           >
             {saving ? 'Saving...' : 'Create Lead'}
           </motion.button>

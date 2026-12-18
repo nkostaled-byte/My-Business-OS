@@ -39,7 +39,7 @@ export const GooglePlaceBadge: React.FC<{ lead: Lead; className?: string }> = ({
   return (
     <span
       title={`Discovered via Google Places${meta.category ? ` · ${meta.category}` : ''}`}
-      className={`inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-lg bg-brand-50 dark:bg-brand-500/10 border border-brand-100 dark:border-brand-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 dark:text-brand-300 ${className}`}
     >
       {meta.rating != null && <span>{meta.rating.toFixed(1)}</span>}
       {(meta.ratingCount ?? 0) > 0 && <span className="text-[9px] opacity-70">({meta.ratingCount})</span>}
@@ -65,14 +65,14 @@ export const STATUS_LABEL: Record<LeadStatus, string> = {
 
 export const PRIORITY_STYLE: Record<LeadPriority, string> = {
   low: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400',
-  medium: 'bg-sky-100 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400',
+  medium: 'bg-brand-100 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400',
   high: 'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
   urgent: 'bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400',
 };
 
 export const STATUS_STYLE: Record<LeadStatus, string> = {
-  new: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
-  contacted: 'bg-sky-100 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400',
+  new: 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400',
+  contacted: 'bg-brand-100 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400',
   qualified: 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400',
   proposal: 'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
   won: 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400',
@@ -128,15 +128,15 @@ export const OpportunityBadge: React.FC<{ level?: string | null }> = ({ level })
 export const StageDot: React.FC<{ color?: string }> = ({ color = 'indigo' }) => {
   const map: Record<string, string> = {
     slate: 'bg-slate-400',
-    indigo: 'bg-indigo-500',
-    violet: 'bg-indigo-500',
-    blue: 'bg-sky-500',
+    indigo: 'bg-brand-500',
+    violet: 'bg-brand-500',
+    blue: 'bg-brand-500',
     emerald: 'bg-emerald-500',
     amber: 'bg-amber-500',
     green: 'bg-emerald-500',
     rose: 'bg-rose-500',
   };
-  return <span className={`inline-block w-2 h-2 rounded-full shrink-0 ${map[color] || 'bg-indigo-500'}`} />;
+  return <span className={`inline-block w-2 h-2 rounded-full shrink-0 ${map[color] || 'bg-brand-500'}`} />;
 };
 
 export const getInitials = (name: string) =>

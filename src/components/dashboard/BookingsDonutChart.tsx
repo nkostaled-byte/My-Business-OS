@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { BookingOverviewData } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays } from '../icons';
 
 interface BookingsDonutChartProps {
   overview: BookingOverviewData | null;
@@ -16,8 +16,8 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
 
   const chartData = hasData
     ? [
-        { name: 'Completed', value: overview.completed, color: '#4F46E5' },
-        { name: 'Upcoming', value: overview.upcoming, color: '#22D3EE' },
+        { name: 'Completed', value: overview.completed, color: '#FF7A1A' },
+        { name: 'Upcoming', value: overview.upcoming, color: '#EA580C' },
         { name: 'Cancelled', value: overview.cancelled, color: '#F43F5E' },
       ]
     : [];
@@ -35,7 +35,7 @@ export const BookingsDonutChart: React.FC<BookingsDonutChartProps> = ({ overview
         </h3>
         <NavLink
           to="/app/bookings"
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
         >
           View all
         </NavLink>

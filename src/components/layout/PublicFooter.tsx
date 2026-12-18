@@ -2,20 +2,18 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
 
-const PLATFORM_NAME = 'My Business OS';
-
 export const PublicFooter: React.FC = () => {
   return (
-    <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+    <footer className="bg-[#111111] text-white/65 py-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 flex items-center justify-center text-white font-bold">
-              <img src={MY_BUSINESS_OS_ICON} alt={PLATFORM_NAME} className="w-full h-full object-contain" />
+              <img src={MY_BUSINESS_OS_ICON} alt="" className="w-full h-full object-contain" />
             </div>
-            <span className="text-lg font-bold text-white">My Business <span className="text-[#22D3EE]">OS</span></span>
+            <span className="text-lg font-bold text-white">My Business <span className="text-brand-500">OS</span></span>
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-white/65 leading-relaxed">
             The complete operating system for modern business teams. Bookings, POS, Orders, Invoices, Inventory, and CRM in one platform.
           </p>
         </div>
@@ -84,7 +82,7 @@ export const PublicFooter: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-white/65">
         <p>© 2026 My Grafix Media. All rights reserved.</p>
         <p>Powered by My Grafix Media</p>
       </div>

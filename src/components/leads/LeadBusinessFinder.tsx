@@ -10,8 +10,7 @@ import { useToast } from '../../context/ToastContext';
 import { leadsApi } from '../../lib/leads-api';
 import { EmptyState } from '../common/EmptyState';
 import {
-  Search, MapPin, Star, Phone, Globe2, SearchCheck, Plus, Loader, Building2,
-} from 'lucide-react';
+  Search, MapPin, Star, Phone, Globe2, SearchCheck, Plus, Loader, Building2 } from '../icons';
 import type { PlaceBusiness } from '../../types';
 
 interface Props {
@@ -20,7 +19,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full px-3.5 py-2.5 rounded-lg glass-subtle text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
+  'w-full px-3.5 py-2.5 rounded-lg glass-subtle text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
 
 export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }) => {
   const { success, error } = useToast();
@@ -107,7 +106,7 @@ export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={searching || !query.trim()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] disabled:opacity-60 cursor-pointer"
           >
             {searching ? <Loader className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             {searching ? 'Searching…' : 'Find Businesses'}
@@ -119,7 +118,7 @@ export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }
               type="checkbox"
               checked={noWebsiteOnly}
               onChange={(e) => setNoWebsiteOnly(e.target.checked)}
-              className="w-3.5 h-3.5 accent-indigo-600 cursor-pointer"
+              className="w-3.5 h-3.5 accent-brand-600 cursor-pointer"
             />
             <Globe2 className="w-3.5 h-3.5 text-slate-400" />
             Only businesses without a website
@@ -150,7 +149,7 @@ export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }
             >
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -179,7 +178,7 @@ export const LeadBusinessFinder: React.FC<Props> = ({ onOpenAudit, onLeadSaved }
                 {b.website ? (
                   <button
                     onClick={() => onOpenAudit(b.website!, b)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 cursor-pointer"
                   >
                     <SearchCheck className="w-3.5 h-3.5" /> Audit site
                   </button>

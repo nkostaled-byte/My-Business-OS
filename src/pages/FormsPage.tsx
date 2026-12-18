@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Filter, Inbox, Mail, Archive, Trash2, CheckCircle, Eye, X, Phone, User, CalendarDays, ExternalLink } from 'lucide-react';
+import { Search, Filter, Inbox, Mail, Archive, Trash2, CheckCircle, Eye, X, Phone, User, CalendarDays, ExternalLink } from '../components/icons';
 import { useData } from '../context/DataContext';
 import { useToast } from '../context/ToastContext';
 import { FormSubmission } from '../types';
@@ -76,7 +76,7 @@ export const FormsPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name, email, or subject..." 
-              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs glass-subtle text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" 
+              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs glass-subtle text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500" 
             />
           </div>
         </div>
@@ -88,7 +88,7 @@ export const FormsPage: React.FC = () => {
               onClick={() => setStatusFilter(f)}
               className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-colors whitespace-nowrap ${
                 statusFilter === f 
-                  ? 'bg-indigo-600 text-white shadow-sm' 
+                  ? 'bg-brand-600 text-white shadow-sm' 
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -136,7 +136,7 @@ export const FormsPage: React.FC = () => {
                   >
                     <td className="p-4 font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                       {sub.status === 'unread' && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                        <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
                       )}
                       {sub.senderName || 'Unknown'}
                     </td>
@@ -150,9 +150,9 @@ export const FormsPage: React.FC = () => {
                     <td className="p-4">
                       <span className={`text-[10px] font-extrabold uppercase ${
                         sub.status === 'unread'
-                          ? 'text-indigo-700 dark:text-indigo-400'
+                          ? 'text-brand-700 dark:text-brand-400'
                           : sub.status === 'read'
-                          ? 'text-blue-700 dark:text-blue-400'
+                          ? 'text-brand-700 dark:text-brand-400'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}>
                         {sub.status}
@@ -163,7 +163,7 @@ export const FormsPage: React.FC = () => {
                         <button 
                           onClick={() => setSelectedSubmission(sub)}
                           title="View Submission"
-                          className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                          className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 transition-colors"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
@@ -200,7 +200,7 @@ export const FormsPage: React.FC = () => {
 
           {filteredSubmissions.length === 0 && (
             <div className="p-16 text-center space-y-3">
-              <div className="w-16 h-16 mx-auto rounded-full bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <div className="w-16 h-16 mx-auto rounded-full bg-brand-50 dark:bg-brand-950/50 flex items-center justify-center text-brand-600 dark:text-brand-400">
                 <Inbox className="w-8 h-8" />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">No form submissions yet.</h3>
@@ -218,7 +218,7 @@ export const FormsPage: React.FC = () => {
           <div className="w-full max-w-lg glass-strong h-full flex flex-col overflow-y-auto">
             <div className="p-6 border-b border-slate-200/50 dark:border-white/5 flex items-center justify-between sticky top-0 glass-panel z-10">
               <div>
-                <span className="text-[10px] font-extrabold uppercase text-indigo-700 dark:text-indigo-400">
+                <span className="text-[10px] font-extrabold uppercase text-brand-700 dark:text-brand-400">
                   {selectedSubmission.formName || 'Form'}
                 </span>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">{selectedSubmission.senderName || 'Unknown'}</h2>
@@ -236,7 +236,7 @@ export const FormsPage: React.FC = () => {
                 <div>
                   <span className="text-slate-400 block font-medium">Email Address</span>
                   {selectedSubmission.senderEmail ? (
-                    <a href={`mailto:${selectedSubmission.senderEmail}`} className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <a href={`mailto:${selectedSubmission.senderEmail}`} className="font-bold text-brand-600 dark:text-brand-400 hover:underline">
                       {selectedSubmission.senderEmail}
                     </a>
                   ) : (
@@ -253,7 +253,7 @@ export const FormsPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-400 block font-medium">Status</span>
-                  <span className="font-bold uppercase text-indigo-600 dark:text-indigo-400">{selectedSubmission.status}</span>
+                  <span className="font-bold uppercase text-brand-600 dark:text-brand-400">{selectedSubmission.status}</span>
                 </div>
               </div>
 
@@ -292,7 +292,7 @@ export const FormsPage: React.FC = () => {
               {selectedSubmission.senderEmail && (
                 <a 
                   href={`mailto:${selectedSubmission.senderEmail}?subject=Re: ${selectedSubmission.subject || selectedSubmission.formName || 'Your enquiry'}`}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                 >
                   <Mail className="w-4 h-4" /> Reply via Email
                 </a>

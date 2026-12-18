@@ -2,16 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Search,
-  Bell,
-  Sun,
-  Moon,
-  ChevronDown,
-  Menu,
-  Settings2,
-  LogOut,
-  Globe2,
-} from 'lucide-react';
+  Search, Bell, Sun, Moon, Monitor, ChevronDown, Menu, Settings2, LogOut, Globe2 } from '../icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useData } from '../../context/DataContext';
 import { useNotifications } from '../../context/NotificationContext';
@@ -52,7 +43,7 @@ const NOTIFICATION_ROUTES: Record<string, string> = {
 };
 
 export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, cycleTheme } = useTheme();
   const { 
     profileName, 
     profileEmail, 
@@ -234,7 +225,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           result_type: 'review',
           id: review.id,
           title: review.customerName,
-          subtitle: `${review.rating}★ ${review.serviceOrProduct || 'Review'}`.trim(),
+          subtitle: `${review.rating}/5 · ${review.serviceOrProduct || 'Review'}`.trim(),
         });
       }
     });
@@ -433,7 +424,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onChange={(e) => handleSearchChange(e.target.value)}
               onKeyDown={handleSearchKeyDown}
               onFocus={() => { if (searchQuery.trim().length >= 2) setSearchOpen(true); }}
-              className="w-full pl-9 pr-4 py-2 glass-subtle rounded-lg text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+              className="w-full pl-9 pr-4 py-2 glass-subtle rounded-lg text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             />
 
             {/* Search Results Dropdown */}
@@ -459,27 +450,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* Theme Toggle Button */}
           <button
+            type="button"
             onClick={() => {
               setSearchOpen(false);
               setMobileSearchOpen(false);
-              toggleTheme();
+              cycleTheme();
             }}
-            role="switch"
-            aria-checked={theme === 'dark'}
-            aria-label="Toggle light and dark mode"
-            className="relative h-11 w-16 shrink-0 cursor-pointer rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+            aria-label={`Theme: ${theme}. Switch theme`}
+            title={`Theme: ${theme}`}
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200/80 bg-white/60 text-slate-600 backdrop-blur transition-[background-color,color,transform] hover:bg-white hover:text-slate-900 active:scale-[0.94] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-full bg-slate-200 transition-colors duration-200 dark:bg-slate-700"
-            />
-            <span
-              className={`absolute left-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-transform duration-200 ${
-                theme === 'dark' ? 'translate-x-8' : 'translate-x-0'
-              }`}
-            >
-              {theme === 'dark' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-            </span>
+            {theme === 'dark' ? (
+              <Moon className="h-4 w-4" />
+            ) : theme === 'system' ? (
+              <Monitor className="h-4 w-4" />
+            ) : (
+              <Sun className="h-4 w-4" />
+            )}
           </button>
 
           {/* Notifications Bell Dropdown */}
@@ -498,7 +485,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-white dark:ring-[#0a0c0f] animate-pulse" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-600 ring-2 ring-white dark:ring-[#080808] animate-pulse" />
               )}
             </motion.button>
 
@@ -518,7 +505,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                       {unreadCount > 0 && (
                         <button
                           onClick={markAllAsRead}
-                          className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                          className="text-[11px] font-medium text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
                         >
                           Mark all as read
                         </button>
@@ -542,7 +529,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                         >
                           <div className="flex items-center pt-1">
                             {!n.read_at && (
-                              <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />
+                              <span className="w-2 h-2 rounded-full bg-brand-600 shrink-0" />
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -673,7 +660,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onChange={(e) => handleSearchChange(e.target.value)}
               onKeyDown={handleSearchKeyDown}
               onFocus={() => { if (searchQuery.trim().length >= 2) setSearchOpen(true); }}
-              className="w-full pl-10 pr-4 py-2.5 glass-subtle rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full pl-10 pr-4 py-2.5 glass-subtle rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/20"
             />
             {renderSearchDropdown('dashboard-mobile-search')}
           </div>

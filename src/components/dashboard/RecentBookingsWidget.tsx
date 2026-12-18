@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Booking } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays } from '../icons';
 
 interface RecentBookingsWidgetProps {
   bookings: Booking[];
@@ -21,7 +21,7 @@ export const RecentBookingsWidget: React.FC<RecentBookingsWidgetProps> = ({ book
     >
       <div className="flex items-center justify-between">
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Recent Bookings</h3>
-        <NavLink to="/app/bookings" className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View all</NavLink>
+        <NavLink to="/app/bookings" className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">View all</NavLink>
       </div>
 
       {recentBookings.length === 0 ? (
@@ -44,7 +44,7 @@ export const RecentBookingsWidget: React.FC<RecentBookingsWidgetProps> = ({ book
                   booking.status === 'completed'
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : booking.status === 'upcoming' || booking.status === 'in-progress'
-                      ? 'text-indigo-600 dark:text-indigo-400'
+                      ? 'text-brand-600 dark:text-brand-400'
                       : 'text-rose-600 dark:text-rose-400'
                 }`}
               >

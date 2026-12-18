@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { LucideIcon, TrendingUp, TrendingDown } from 'lucide-react';
+import { IconComponent, TrendingUp, TrendingDown } from '../icons';
 import { StatCardSkeleton } from '../common/Skeleton';
 
 interface StatCardProps {
@@ -8,7 +8,7 @@ interface StatCardProps {
   value: number | string | null;
   changePercent?: number | null;
   changeLabel?: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   isGradient?: boolean;
   currencyPrefix?: string;
   isLoading?: boolean;
@@ -47,7 +47,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           boxShadow: '0 2px 4px rgba(15,23,42,0.05), 0 14px 32px -8px rgba(15,23,42,0.25)',
         }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
+        className="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
       >
         {/* Background decorative sparkline pattern */}
         <div className="absolute right-4 bottom-2 opacity-20 pointer-events-none">
@@ -62,10 +62,10 @@ export const StatCard: React.FC<StatCardProps> = ({
         </div>
 
         <div className="flex items-center justify-between z-10">
-          <span className="text-xs font-semibold text-indigo-100 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-brand-100 uppercase tracking-wider">
             {title}
           </span>
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-indigo-100">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-brand-100">
             <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
@@ -75,14 +75,14 @@ export const StatCard: React.FC<StatCardProps> = ({
             {formattedValue}
           </div>
           {changePercent !== null && changePercent !== undefined ? (
-            <div className="flex items-center gap-1 mt-1 text-[10px] sm:text-xs text-indigo-100 font-medium">
+            <div className="flex items-center gap-1 mt-1 text-[10px] sm:text-xs text-brand-100 font-medium">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>
                 ↑ {Math.abs(changePercent)}% {changeLabel}
               </span>
             </div>
           ) : (
-            <span className="text-xs text-indigo-100/80 mt-1 block">No change data</span>
+            <span className="text-xs text-brand-100/80 mt-1 block">No change data</span>
           )}
         </div>
       </motion.div>
@@ -104,7 +104,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
           {title}
         </span>
-        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
           <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </div>

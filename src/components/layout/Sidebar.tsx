@@ -5,36 +5,9 @@ import { useData } from '../../context/DataContext';
 import { useFocusTrap } from '../../lib/useFocusTrap';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
 import {
-  canAccessPage,
-  getPageRequirement,
-  getRequirementLabel,
-  getEntitlementTier,
-  PLAN_NAMES,
-  type PageRequirement,
-} from '../../config/plans';
+  canAccessPage, getPageRequirement, getRequirementLabel, getEntitlementTier, PLAN_NAMES, type PageRequirement, } from '../../config/plans';
 import {
-  LayoutDashboard,
-  ChartNoAxesCombined,
-  ShoppingBag,
-  Package,
-  BriefcaseBusiness,
-  CalendarDays,
-  UsersRound,
-  Boxes,
-  UserRoundCog,
-  Images,
-  Image as ImageIcon,
-  Star,
-  FileText,
-  ReceiptText,
-  WalletCards,
-  Settings2,
-  CreditCard,
-  Globe2,
-  Lock,
-  X,
-  Target,
-} from 'lucide-react';
+  LayoutDashboard, ChartNoAxesCombined, ShoppingBag, Package, BriefcaseBusiness, CalendarDays, UsersRound, Boxes, UserRoundCog, Images, Image as ImageIcon, Star, FileText, ReceiptText, WalletCards, Settings2, CreditCard, Globe2, Lock, X, Target } from '../icons';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -192,20 +165,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                 className={({ isActive }) =>
                   `relative flex items-center gap-3 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-slate-900 dark:text-slate-50'
+                      ? 'text-brand-700 dark:text-brand-300'
                       : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-slate-200'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon className={`w-[18px] h-[18px] shrink-0 relative z-10 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : ''}`} />
+                    <Icon className={`w-[18px] h-[18px] shrink-0 relative z-10 ${isActive ? 'text-brand-600 dark:text-brand-400' : ''}`} />
                     <span className="relative z-10">{item.label}</span>
                     {isActive && (
                       <motion.div
                         layoutId="activeNavIndicator"
                         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        className="absolute inset-0 bg-slate-50 dark:bg-white/5 rounded-lg"
+                        className="absolute inset-0 bg-brand-50 dark:bg-brand-500/10 rounded-lg"
                       />
                     )}
                   </>
@@ -246,14 +219,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
             <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
               Current plan
             </span>
-            <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-400">
               {currentPlanLabel}
             </span>
           </div>
           <NavLink
             to="/app/billing"
             onClick={onCloseMobile}
-            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 rounded-lg active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-lg shadow-sm shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
           >
             Upgrade Now
           </NavLink>
@@ -285,8 +258,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                 aria-labelledby="upgrade-title"
                 className="max-w-md w-full text-center glass-strong rounded-3xl px-6 py-8 pointer-events-auto"
               >
-                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-950/50 flex items-center justify-center">
-                  <Lock className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
+                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-brand-100 dark:bg-brand-950/50 flex items-center justify-center">
+                  <Lock className="w-7 h-7 text-brand-600 dark:text-brand-400" />
                 </div>
                 <h3 id="upgrade-title" className="text-lg font-extrabold text-slate-900 dark:text-white">
                   This feature requires {upgradeRequiredName}
@@ -309,7 +282,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                   <Link
                     to="/app/billing"
                     onClick={() => setUpgradeRequired(null)}
-                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
                   >
                     View Plans &amp; Upgrade
                   </Link>

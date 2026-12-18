@@ -303,15 +303,15 @@ export function formatDateTime(iso?: string | null): string {
 
 export function scoreTone(score: number): { text: string; ring: string; bg: string } {
   if (score >= 80) return { text: 'text-emerald-600 dark:text-emerald-400', ring: 'ring-emerald-500/30', bg: 'bg-emerald-100 dark:bg-emerald-950/50' };
-  if (score >= 60) return { text: 'text-sky-600 dark:text-sky-400', ring: 'ring-sky-500/30', bg: 'bg-sky-100 dark:bg-sky-950/50' };
+  if (score >= 60) return { text: 'text-brand-600 dark:text-brand-400', ring: 'ring-brand-500/30', bg: 'bg-brand-100 dark:bg-brand-950/50' };
   if (score >= 40) return { text: 'text-amber-600 dark:text-amber-400', ring: 'ring-amber-500/30', bg: 'bg-amber-100 dark:bg-amber-950/50' };
   return { text: 'text-rose-600 dark:text-rose-400', ring: 'ring-rose-500/30', bg: 'bg-rose-100 dark:bg-rose-950/50' };
 }
 
 export const STAGE_COLORS: Record<string, string> = {
   slate: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 ring-slate-300/40',
-  indigo: 'bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 ring-indigo-500/30',
-  blue: 'bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 ring-sky-500/30',
+  indigo: 'bg-brand-100 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 ring-brand-500/30',
+  blue: 'bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 ring-brand-500/30',
   emerald: 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 ring-emerald-500/30',
   amber: 'bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 ring-amber-500/30',
   green: 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 ring-emerald-500/30',

@@ -4,7 +4,7 @@ import { Order } from '../../types';
 
 const STATUS_META: Record<string, { label: string; dot: string; bar: string }> = {
   pending: { label: 'Pending', dot: 'bg-amber-500', bar: 'bg-amber-500' },
-  processing: { label: 'Processing', dot: 'bg-sky-500', bar: 'bg-sky-500' },
+  processing: { label: 'Processing', dot: 'bg-brand-500', bar: 'bg-brand-500' },
   completed: { label: 'Completed', dot: 'bg-emerald-500', bar: 'bg-emerald-500' },
   cancelled: { label: 'Cancelled', dot: 'bg-rose-500', bar: 'bg-rose-500' },
   refunded: { label: 'Refunded', dot: 'bg-slate-400', bar: 'bg-slate-400' },

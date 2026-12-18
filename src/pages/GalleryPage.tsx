@@ -6,7 +6,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { ImageUploadInput } from '../components/common/ImageUploadInput';
 import api from '../lib/api-client';
 import type { GalleryItem } from '../types';
-import { Images as ImageIcon, Upload, Wand2, Loader2 } from 'lucide-react';
+import { Images as ImageIcon, Upload, Wand2, Loader2 } from '../components/icons';
 
 export const GalleryPage: React.FC = () => {
   const { gallery, addGalleryItem } = useData();
@@ -131,7 +131,7 @@ export const GalleryPage: React.FC = () => {
 
         <button
           onClick={() => setIsUploadOpen(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
         >
           <Upload className="w-4 h-4" />
           <span>Upload Media</span>
@@ -158,7 +158,7 @@ export const GalleryPage: React.FC = () => {
               tabIndex={0}
               aria-label={`View ${item.title}`}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setViewingItem(item); } }}
-              className="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-xs border border-slate-200 dark:border-slate-800 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-xs border border-slate-200 dark:border-slate-800 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500"
             >
               {item.imageUrl ? (
                 <img
@@ -174,7 +174,7 @@ export const GalleryPage: React.FC = () => {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent p-4 flex flex-col justify-end text-white opacity-90 group-hover:opacity-100 transition-opacity">
                 {item.category && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
                     {item.category}
                   </span>
                 )}
@@ -242,7 +242,7 @@ export const GalleryPage: React.FC = () => {
           <button
             type="button"
             onClick={openAiModal}
-            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-950/70 border border-indigo-100 dark:border-indigo-900/50 transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/40 hover:bg-brand-100 dark:hover:bg-brand-950/70 border border-brand-100 dark:border-brand-900/50 transition-colors cursor-pointer"
           >
             <Wand2 className="w-3.5 h-3.5" />
             Generate Image with AI
@@ -258,7 +258,7 @@ export const GalleryPage: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
             >
               Upload Photo
             </button>
@@ -276,7 +276,7 @@ export const GalleryPage: React.FC = () => {
       >
         {aiLoading ? (
           <div className="py-16 text-center">
-            <Loader2 className="w-7 h-7 animate-spin text-indigo-600 mx-auto mb-3" />
+            <Loader2 className="w-7 h-7 animate-spin text-brand-600 mx-auto mb-3" />
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">Creating your gallery image...</p>
             <p className="text-xs text-slate-400 mt-1">This can take a moment.</p>
           </div>
@@ -288,7 +288,7 @@ export const GalleryPage: React.FC = () => {
             <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
               <button type="button" onClick={closeAiModal} className="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">Cancel</button>
               <button type="button" onClick={generateGalleryImage} className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer">Generate Again</button>
-              <button type="button" onClick={useGeneratedImage} className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer">Use This Image</button>
+              <button type="button" onClick={useGeneratedImage} className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 cursor-pointer">Use This Image</button>
             </div>
           </div>
         ) : (
@@ -303,7 +303,7 @@ export const GalleryPage: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Background<select value={aiBackground} onChange={(e) => setAiBackground(e.target.value)} className="mt-1 w-full px-2.5 py-2 rounded-xl glass-subtle text-xs font-normal"><option>White background</option><option>Relevant real-world setting</option><option>Soft neutral background</option><option>Dark studio background</option></select></label>
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Aspect ratio<select value={aiAspectRatio} onChange={(e) => setAiAspectRatio(e.target.value)} className="mt-1 w-full px-2.5 py-2 rounded-xl glass-subtle text-xs font-normal"><option value="1:1">Square (1:1)</option><option value="4:5">Portrait (4:5)</option><option value="16:9">Landscape (16:9)</option></select></label>
             </div>
-            <button type="button" onClick={generateGalleryImage} disabled={!aiPrompt.trim()} className="w-full px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">Generate Image</button>
+            <button type="button" onClick={generateGalleryImage} disabled={!aiPrompt.trim()} className="w-full px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">Generate Image</button>
           </div>
         )}
         {aiError && <p className="mt-3 text-xs font-semibold text-rose-600 dark:text-rose-400">{aiError}</p>}

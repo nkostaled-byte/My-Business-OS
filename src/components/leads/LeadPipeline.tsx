@@ -8,7 +8,7 @@ import { motion } from 'motion/react';
 import { useToast } from '../../context/ToastContext';
 import { leadsApi, formatDate } from '../../lib/leads-api';
 import { ScoreBadge, PriorityPill, StageDot, leadNameOf } from './LeadBase';
-import { Plus, GripVertical } from 'lucide-react';
+import { Plus, GripVertical } from '../icons';
 import type { LeadStage, Lead } from '../../types';
 
 interface Props {
@@ -102,7 +102,7 @@ export const LeadPipeline: React.FC<Props> = ({ stages, total, onSelectLead, onC
             if (dragging) moveToStage(dragging, stage.name);
           }}
           className={`w-72 shrink-0 flex flex-col bg-white/40 dark:bg-white/5 backdrop-blur-md rounded-2xl border ${
-            overStage === stage.name ? 'border-indigo-400 dark:border-indigo-500 bg-indigo-50/40 dark:bg-indigo-500/5' : 'border-slate-200/70 dark:border-white/10'
+            overStage === stage.name ? 'border-brand-400 dark:border-brand-500 bg-brand-50/40 dark:bg-brand-500/5' : 'border-slate-200/70 dark:border-white/10'
           } transition-colors`}
         >
           <div className="flex items-center gap-2 px-3 py-2.5">
@@ -140,7 +140,7 @@ export const LeadPipeline: React.FC<Props> = ({ stages, total, onSelectLead, onC
       {/* Add stage / create lead pad */}
       <div className="w-72 shrink-0 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-4 gap-2">
         <p className="text-[11px] text-slate-400">{total} lead{total === 1 ? '' : 's'} in pipeline</p>
-        <button onClick={onOpenCreate} className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">+ New lead</button>
+        <button onClick={onOpenCreate} className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">+ New lead</button>
       </div>
 
       {/* Touch drag overlay */}

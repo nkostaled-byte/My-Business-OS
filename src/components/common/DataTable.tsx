@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Search, LucideIcon, Inbox } from 'lucide-react';
+import { Search, IconComponent, Inbox } from '../icons';
 import { EmptyState } from './EmptyState';
 import { TableSkeleton } from './Skeleton';
 import { ExportDropdown } from './ExportDropdown';
@@ -19,7 +19,7 @@ interface DataTableProps<T> {
   searchPlaceholder?: string;
   emptyTitle?: string;
   emptyDescription?: string;
-  emptyIcon?: LucideIcon;
+  emptyIcon?: IconComponent;
   onAddClick?: () => void;
   addButtonLabel?: string;
   isLoading?: boolean;
@@ -85,7 +85,7 @@ export function DataTable<T extends { id: string }>({
             onChange={(e) => setSearch(e.target.value)}
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
-            className="w-full pl-9 pr-4 py-2 glass-subtle rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-colors"
+            className="w-full pl-9 pr-4 py-2 glass-subtle rounded-xl text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-colors"
           />
         </div>
 
@@ -96,7 +96,7 @@ export function DataTable<T extends { id: string }>({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onAddClick}
-              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
             >
               <span aria-hidden="true">+</span>
               <span>{addButtonLabel}</span>

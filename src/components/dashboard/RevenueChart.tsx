@@ -1,17 +1,10 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts';
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, } from 'recharts';
 import { RevenueDataPoint } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { ChartNoAxesCombined } from 'lucide-react';
+import { ChartNoAxesCombined } from '../icons';
 
 interface RevenueChartProps {
   data: RevenueDataPoint[];
@@ -70,11 +63,11 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
             <AreaChart data={data} margin={{ top: 10, right: 5, left: -25, bottom: 0 }}>
               <defs>
                 <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#4F46E5" stopOpacity={0.0} />
+                  <stop offset="0%" stopColor="#FF7A1A" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="#FFC08A" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" opacity={0.4} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-chart-grid)" opacity={0.7} />
               <XAxis
                 dataKey="date"
                 axisLine={false}
@@ -93,9 +86,9 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
                   if (active && payload && payload.length) {
                     const item = payload[0].payload as RevenueDataPoint;
                     return (
-                      <div className="bg-slate-900 text-white dark:bg-[#12161c] p-3 rounded-lg shadow-popover text-xs space-y-1">
+                      <div className="bg-slate-900 text-white dark:bg-[#171717] p-3 rounded-lg shadow-popover text-xs space-y-1">
                         <p className="font-bold border-b border-slate-700 dark:border-white/10 pb-1">{item.date}</p>
-                        <p className="text-indigo-300 font-semibold">
+                        <p className="text-brand-300 font-semibold">
                           Revenue: {currencyPrefix}
                           {item.revenue.toLocaleString()}
                         </p>
@@ -111,11 +104,11 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#4F46E5"
+                stroke="#FF7A1A"
                 strokeWidth={3}
                 fillOpacity={1}
                 fill="url(#revenueGradient)"
-                activeDot={{ r: 6, fill: '#4F46E5', stroke: '#FFF', strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: '#FF7A1A', stroke: '#FFF', strokeWidth: 2 }}
                 isAnimationActive={!reduceMotion}
                 animationDuration={1200}
                 animationEasing="ease-in-out"

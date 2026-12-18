@@ -14,8 +14,8 @@ export const SalesChannelChart: React.FC<SalesChannelChartProps> = ({ orders }) 
     .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0);
 
   const data = [
-    { name: 'POS / In-store', value: posRevenue, color: '#4F46E5' },
-    { name: 'Online Orders', value: onlineRevenue, color: '#22D3EE' },
+    { name: 'POS / In-store', value: posRevenue, color: '#FF7A1A' },
+    { name: 'Online Orders', value: onlineRevenue, color: '#EA580C' },
   ];
 
   const total = posRevenue + onlineRevenue;
@@ -59,9 +59,9 @@ export const SalesChannelChart: React.FC<SalesChannelChartProps> = ({ orders }) 
                     if (!active || !payload?.length) return null;
                     const item = payload[0].payload as (typeof data)[number];
                     return (
-                      <div className="bg-slate-900 text-white dark:bg-[#12161c] p-3 rounded-lg shadow-popover text-xs space-y-1">
+                      <div className="bg-slate-900 text-white dark:bg-[#171717] p-3 rounded-lg shadow-popover text-xs space-y-1">
                         <p className="font-bold border-b border-slate-700 dark:border-white/10 pb-1">{item.name}</p>
-                        <p className="text-indigo-300 font-semibold">R{item.value.toLocaleString()}</p>
+                        <p className="text-brand-300 font-semibold">R{item.value.toLocaleString()}</p>
                         <p className="text-slate-300">{total ? Math.round((item.value / total) * 100) : 0}%</p>
                       </div>
                     );

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { BusinessHealth } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from '../icons';
 
 interface BusinessHealthCardProps {
   health: BusinessHealth | null;
@@ -47,7 +47,7 @@ export const BusinessHealthCard: React.FC<BusinessHealthCardProps> = ({ health }
                 initial={{ width: 0 }}
                 animate={{ width: `${health.profileCompleteness}%` }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="bg-indigo-600 h-2 rounded-full"
+                className="bg-brand-600 h-2 rounded-full"
               />
             </div>
           </div>
@@ -63,7 +63,7 @@ export const BusinessHealthCard: React.FC<BusinessHealthCardProps> = ({ health }
                 initial={{ width: 0 }}
                 animate={{ width: `${health.setupChecklist}%` }}
                 transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
-                className="bg-sky-500 h-2 rounded-full"
+                className="bg-brand-500 h-2 rounded-full"
               />
             </div>
           </div>
@@ -79,7 +79,7 @@ export const BusinessHealthCard: React.FC<BusinessHealthCardProps> = ({ health }
                 initial={{ width: 0 }}
                 animate={{ width: `${health.customerSatisfaction}%` }}
                 transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-                className="bg-indigo-600 h-2 rounded-full"
+                className="bg-brand-600 h-2 rounded-full"
               />
             </div>
           </div>
@@ -95,7 +95,7 @@ export const BusinessHealthCard: React.FC<BusinessHealthCardProps> = ({ health }
                 initial={{ width: 0 }}
                 animate={{ width: `${health.responseRate}%` }}
                 transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-                className="bg-sky-500 h-2 rounded-full"
+                className="bg-brand-500 h-2 rounded-full"
               />
             </div>
           </div>

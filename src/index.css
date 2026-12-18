@@ -2,94 +2,229 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─────────────────────────────────────────────────────────────
-   Design System — "Neutral + indigo" (Stripe/Apple inspired)
-   ───────────────────────────────────────────────────────────── */
+/* Amsterdam Serif (hero only). Commercial Blaze Type family: use a locally
+   installed copy for previews; add the licensed WOFF2 URL when available. */
+@font-face {
+  font-family: "Amsterdam Serif";
+  src: local("Amsterdam Serif"), local("AmsterdamSerif-Regular");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Self-hosted brand fonts (sourced via Arcotype: Libre Franklin + Newsreader). */
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/libre-franklin-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/libre-franklin-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/libre-franklin-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/libre-franklin-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Surfaces, text and chart tokens (light + dark). */
 :root {
-  /* Chart text uses a dedicated token so light/dark stay legible. */
-  --color-chart-tick: #64748b;
+  /* Surfaces & text (light) */
+  --canvas: #f5f0e8;
+  --surface: #ffffff;
+  --surface-2: #faf7f2;
+  --ink: #111111;
+  --ink-muted: #68645f;
+  --line: rgb(17 17 17 / 0.08);
+  --line-strong: rgb(17 17 17 / 0.14);
+  --color-chart-tick: #68645f;
+  --color-chart-grid: #e7dfd4;
+  color-scheme: light;
 }
 
 .dark {
-  --color-chart-tick: #94a3b8;
+  --canvas: #080808;
+  --surface: #111111;
+  --surface-2: #171717;
+  --ink: #f5f5f5;
+  --ink-muted: #a3a3a3;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --color-chart-tick: #a3a3a3;
+  --color-chart-grid: rgb(255 255 255 / 0.08);
   color-scheme: dark;
 }
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Hero-only face. Amsterdam Serif is a licensed Blaze Type family; local
+     installs are picked up here, with Newsreader as the web fallback. */
+  --font-hero: "Amsterdam Serif", "Newsreader", Georgia, "Times New Roman", serif;
 
-  /* Soft, diffuse elevation shadows instead of heavy hard shadows */
+  /* Brand orange scale (single source of truth) */
+  --color-brand-50: #fff0e5;
+  --color-brand-100: #ffe6d5;
+  --color-brand-200: #ffd2b3;
+  --color-brand-300: #ffb382;
+  --color-brand-400: #ff964d;
+  --color-brand-500: #ff7a1a;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+  --color-brand-950: #431407;
+
+  /* Warm neutral scale replacing Tailwind's cool slate, so legacy
+     slate utilities inherit the ivory / warm-black foundation. */
+  --color-slate-50: #faf7f2;
+  --color-slate-100: #f4efe8;
+  --color-slate-200: #e8e1d7;
+  --color-slate-300: #d2c9bc;
+  --color-slate-400: #928c84;
+  --color-slate-500: #68645f;
+  --color-slate-600: #4d4944;
+  --color-slate-700: #34312e;
+  --color-slate-800: #211f1d;
+  --color-slate-900: #111111;
+  --color-slate-950: #080808;
+
+  /* Soft, diffuse elevation shadows (warm neutral cast) */
   --shadow-panel:
-    0 1px 2px rgb(15 23 42 / 0.04),
-    0 1px 3px rgb(15 23 42 / 0.06);
+    0 1px 2px rgb(68 38 12 / 0.04),
+    0 1px 3px rgb(68 38 12 / 0.06);
   --shadow-panel-hover:
-    0 2px 4px rgb(15 23 42 / 0.05),
-    0 12px 28px -6px rgb(15 23 42 / 0.12);
+    0 2px 4px rgb(68 38 12 / 0.05),
+    0 12px 28px -6px rgb(68 38 12 / 0.12);
   --shadow-popover:
-    0 4px 8px rgb(15 23 42 / 0.06),
-    0 18px 40px -8px rgb(15 23 42 / 0.18);
+    0 4px 8px rgb(68 38 12 / 0.06),
+    0 18px 40px -8px rgb(68 38 12 / 0.18);
 
-  --shadow-glow-accent: 0 0 0 1px rgb(79 70 229 / 0.12), 0 4px 14px -2px rgb(79 70 229 / 0.25);
+  --shadow-glow-accent: 0 0 0 1px rgb(255 122 26 / 0.16), 0 4px 14px -2px rgb(255 122 26 / 0.3);
+}
+
+/* Runtime tokens (switch with .dark) exposed as Tailwind utilities:
+   bg-canvas, bg-surface, bg-surface-2, text-ink, text-muted, border-line, etc. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Glassmorphism system
+   Glassmorphism system — three levels
+   subtle (nav / secondary) · standard (glass-panel / glass-nav) · premium (glass-strong)
    ───────────────────────────────────────────────────────────── */
 
 @utility glass-panel {
-  background-color: rgb(255 255 255 / 0.62);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
+  background-color: rgb(255 255 255 / 0.68);
+  border: 1px solid rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   box-shadow:
-    0 1px 2px rgb(15 23 42 / 0.05),
-    0 8px 24px -6px rgb(15 23 42 / 0.1),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
+    0 1px 2px rgb(68 38 12 / 0.05),
+    0 8px 24px -8px rgb(68 38 12 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.65);
 }
 .dark .glass-panel {
-  background-color: rgb(18 22 28 / 0.6);
+  background-color: rgb(17 17 17 / 0.66);
   border-color: rgb(255 255 255 / 0.08);
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.2),
-    0 8px 24px -6px rgb(0 0 0 / 0.35),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 24px -6px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
 @utility glass-nav {
-  background-color: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.65);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  background-color: rgb(255 255 255 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 1px 2px rgb(68 38 12 / 0.04), 0 4px 16px -4px rgb(68 38 12 / 0.08);
 }
 .dark .glass-nav {
-  background-color: rgb(14 17 22 / 0.55);
+  background-color: rgb(17 17 17 / 0.62);
   border-color: rgb(255 255 255 / 0.07);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px -4px rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -4px rgb(0 0 0 / 0.35);
 }
 
 @utility glass-strong {
-  background-color: rgb(255 255 255 / 0.82);
-  border: 1px solid rgb(255 255 255 / 0.85);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 4px 10px rgb(15 23 42 / 0.06), 0 18px 40px -8px rgb(15 23 42 / 0.16);
+  background-color: rgb(255 255 255 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 4px 10px rgb(68 38 12 / 0.06), 0 18px 40px -8px rgb(68 38 12 / 0.16);
 }
 .dark .glass-strong {
-  background-color: rgb(18 22 28 / 0.8);
+  background-color: rgb(17 17 17 / 0.82);
   border-color: rgb(255 255 255 / 0.09);
-  box-shadow: 0 4px 10px rgb(0 0 0 / 0.3), 0 18px 40px -8px rgb(0 0 0 / 0.45);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.35), 0 18px 40px -8px rgb(0 0 0 / 0.5);
 }
 
 @utility glass-subtle {
-  background-color: rgb(255 255 255 / 0.35);
-  border: 1px solid rgb(255 255 255 / 0.45);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
-  backdrop-filter: blur(10px) saturate(150%);
+  background-color: rgb(255 255 255 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
 }
 .dark .glass-subtle {
   background-color: rgb(255 255 255 / 0.04);
-  border-color: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.07);
 }
 
 /* Animated gradient backdrop blobs */
@@ -113,10 +248,10 @@
   will-change: transform;
 }
 .light .app-backdrop__blob {
-  opacity: 0.55;
+  opacity: 0.34;
 }
 .dark .app-backdrop__blob {
-  opacity: 0.3;
+  opacity: 0.22;
 }
 
 @layer base {
@@ -135,12 +270,11 @@
     color-scheme: light;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
   body {
-    background-color: #f7f8fa;
-    color: #0f172a;
+    background-color: var(--canvas);
+    color: var(--ink);
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
@@ -151,8 +285,8 @@
     padding-right: env(safe-area-inset-right);
   }
   .dark body {
-    background-color: #0a0c0f;
-    color: #e8eaed;
+    background-color: var(--canvas);
+    color: var(--ink);
   }
 
   #root {
@@ -163,10 +297,10 @@
 
   /* Accent-colored selection, not the default blue */
   ::selection {
-    background: rgb(79 70 229 / 0.16);
+    background: rgb(255 122 26 / 0.22);
   }
   .dark ::selection {
-    background: rgb(99 102 241 / 0.35);
+    background: rgb(255 122 26 / 0.38);
   }
 
   /* Subtle scrollbars so panels don't look chunky */
@@ -187,19 +321,19 @@
 
   /* Keep native option lists on the active theme, not the OS theme. */
   html:not(.dark) select option {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: var(--surface);
+    color: var(--ink);
   }
 
   /* Dark mode select dropdowns */
   .dark select {
-    background-color: rgb(30 41 59);
-    color: rgb(226 232 240);
-    border-color: rgb(51 65 85);
+    background-color: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--line-strong);
   }
   .dark select option {
-    background-color: rgb(30 41 59);
-    color: rgb(226 232 240);
+    background-color: var(--surface-2);
+    color: var(--ink);
   }
 
   /* Mobile touch target improvements. Buttons (including icon-only actions)
@@ -223,17 +357,17 @@
   /* Lift low-contrast secondary text in light mode. Dark mode already has
      enough contrast for slate-400 but slate-500 needs the same lift. */
   html:not(.dark) .text-slate-400 {
-    color: #5b6b7c;
+    color: #6b655e;
   }
   html:not(.dark) .text-slate-500 {
-    color: #475569;
+    color: #544e48;
   }
   .dark .text-slate-500 {
-    color: #94a3b8;
+    color: #a3a3a3;
   }
   html:not(.dark) input::placeholder,
   html:not(.dark) textarea::placeholder {
-    color: #5b6b7c;
+    color: #6b655e;
     opacity: 1;
   }
 
@@ -333,20 +467,33 @@ input[type='number'] {
   .glass-subtle {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background-color: #ffffff;
+    background-color: var(--surface);
   }
   .dark .glass-panel,
   .dark .glass-nav,
   .dark .glass-strong,
   .dark .glass-subtle {
-    background-color: #12161c;
+    background-color: var(--surface);
+  }
+}
+
+/* Lighter blur load on small devices */
+@media (max-width: 640px) {
+  .glass-strong {
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  .glass-panel,
+  .glass-nav {
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
   }
 }
 
 @layer base {
   /* Single visible focus style; components may refine it, not remove it. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #4f46e5;
+    outline: 2px solid #ff7a1a;
     outline-offset: 2px;
   }
 }
@@ -408,20 +555,20 @@ input[type='number'] {
    utilities so low-contrast and sub-12px text is fixed without rewriting
    hundreds of class lists. */
 html:not(.dark) .text-slate-400 {
-  color: #5b6b7c;
+  color: #6b655e;
 }
 
 html:not(.dark) .text-slate-500 {
-  color: #475569;
+  color: #544e48;
 }
 
 .dark .text-slate-500 {
-  color: #94a3b8;
+  color: #a3a3a3;
 }
 
 html:not(.dark) input::placeholder,
 html:not(.dark) textarea::placeholder {
-  color: #5b6b7c;
+  color: #6b655e;
   opacity: 1;
 }
 
@@ -432,4 +579,12 @@ html:not(.dark) textarea::placeholder {
 .text-\[10px\],
 .text-\[11px\] {
   font-size: 0.75rem;
+}
+
+/* Orange text links stay AA-legible on the warm ivory canvas. */
+html:not(.dark) .text-brand-500 {
+  color: #ea580c;
+}
+html:not(.dark) .text-brand-600 {
+  color: #c2410c;
 }

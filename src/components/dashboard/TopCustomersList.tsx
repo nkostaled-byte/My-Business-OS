@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { Customer } from '../../types';
 import { EmptyState } from '../common/EmptyState';
-import { UsersRound } from 'lucide-react';
+import { UsersRound } from '../icons';
 
 interface TopCustomersListProps {
   customers: Customer[];
@@ -29,7 +29,7 @@ export const TopCustomersList: React.FC<TopCustomersListProps> = ({
         </h3>
         <NavLink
           to="/app/customers"
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
         >
           View all
         </NavLink>
@@ -53,7 +53,7 @@ export const TopCustomersList: React.FC<TopCustomersListProps> = ({
               className="py-3 flex items-center justify-between gap-3 group hover:bg-white/50 dark:hover:bg-white/5 px-2 rounded-lg transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold text-xs flex items-center justify-center shrink-0">
                   {cust.name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()}
                 </div>
                 <div className="min-w-0">

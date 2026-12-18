@@ -9,25 +9,7 @@ import { useFocusTrap } from '../lib/useFocusTrap';
 import { MotionCard } from '../components/common/MotionCard';
 import { ExportDropdown } from '../components/common/ExportDropdown';
 import {
-  CreditCard,
-  Search,
-  Plus,
-  Minus,
-  Trash2,
-  Banknote,
-  Building2,
-  CheckCircle2,
-  Receipt,
-  RotateCcw,
-  History,
-  Printer,
-  Eye,
-  ShoppingBag,
-  TrendingUp,
-  FileText,
-  DollarSign,
-  Package,
-} from 'lucide-react';
+  CreditCard, Search, Plus, Minus, Trash2, Banknote, Building2, CheckCircle2, Receipt, RotateCcw, History, Printer, Eye, ShoppingBag, TrendingUp, FileText, DollarSign, Package } from '../components/icons';
 
 export const POSPage: React.FC = () => {
   const { products, services, orders, customers, businessName, addOrder, updateResource } = useData();
@@ -244,7 +226,7 @@ export const POSPage: React.FC = () => {
     switch (method) {
       case 'card':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/50">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/50">
             <CreditCard className="w-3 h-3" /> Card
           </span>
         );
@@ -257,7 +239,7 @@ export const POSPage: React.FC = () => {
       case 'eft':
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/50">
             <Building2 className="w-3 h-3" /> EFT
           </span>
         );
@@ -283,7 +265,7 @@ export const POSPage: React.FC = () => {
             onClick={() => setViewMode('register')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               viewMode === 'register'
-                ? 'glass-panel text-indigo-600 dark:text-indigo-400'
+                ? 'glass-panel text-brand-600 dark:text-brand-400'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -294,13 +276,13 @@ export const POSPage: React.FC = () => {
             onClick={() => setViewMode('history')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
               viewMode === 'history'
-                ? 'glass-panel text-indigo-600 dark:text-indigo-400'
+                ? 'glass-panel text-brand-600 dark:text-brand-400'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             <History className="w-4 h-4" />
             <span>POS History</span>
-            <span className="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">
+            <span className="px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300">
               {posOrders.length}
             </span>
           </button>
@@ -340,7 +322,7 @@ export const POSPage: React.FC = () => {
                       onClick={() => setActiveCategory(cat)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         activeCategory === cat
-                          ? 'bg-indigo-600 text-white shadow-xs'
+                          ? 'bg-brand-600 text-white shadow-xs'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
@@ -367,7 +349,7 @@ export const POSPage: React.FC = () => {
                       whileHover={{ scale: 1.01, y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => addToCart(item)}
-                      className="glass-panel p-3 rounded-2xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex flex-col justify-between group"
+                      className="glass-panel p-3 rounded-2xl hover:border-brand-400 dark:hover:border-brand-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer flex flex-col justify-between group"
                     >
                       <div>
                         <div className="relative h-24 rounded-xl overflow-hidden mb-2 bg-slate-100 dark:bg-slate-800">
@@ -393,10 +375,10 @@ export const POSPage: React.FC = () => {
                       </div>
 
                       <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                        <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+                        <span className="text-xs font-extrabold text-brand-600 dark:text-brand-400">
                           R{item.price.toLocaleString()}
                         </span>
-                        <div className="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <div className="w-6 h-6 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
                           <Plus className="w-3.5 h-3.5" />
                         </div>
                       </div>
@@ -410,7 +392,7 @@ export const POSPage: React.FC = () => {
             <div ref={cartPanelRef} className="lg:col-span-5 xl:col-span-4 glass-panel rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Receipt className="w-5 h-5 text-indigo-600" />
+                  <Receipt className="w-5 h-5 text-brand-600" />
                   <span>Current Order</span>
                 </h3>
                 {cart.length > 0 && (
@@ -513,7 +495,7 @@ export const POSPage: React.FC = () => {
 
                   <div className="flex justify-between text-base font-extrabold text-slate-900 dark:text-slate-100 pt-2 border-t border-slate-200 dark:border-slate-700">
                     <span>Total</span>
-                    <span className="text-indigo-600 dark:text-indigo-400">
+                    <span className="text-brand-600 dark:text-brand-400">
                       R{grandTotal.toFixed(2)}
                     </span>
                   </div>
@@ -522,7 +504,7 @@ export const POSPage: React.FC = () => {
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setIsCheckoutOpen(true)}
-                    className="w-full py-3 mt-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+                    className="w-full py-3 mt-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
                   >
                     Proceed to Payment
                   </motion.button>
@@ -538,7 +520,7 @@ export const POSPage: React.FC = () => {
                 onClick={() =>
                   cartPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }
-                className="lg:hidden fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] z-30 flex min-h-12 items-center justify-between rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white shadow-lg shadow-indigo-500/30"
+                className="lg:hidden fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] z-30 flex min-h-12 items-center justify-between rounded-xl bg-brand-600 px-4 text-sm font-bold text-white shadow-lg shadow-brand-500/30"
               >
                 <span>
                   {cart.reduce((sum, item) => sum + item.quantity, 0)} items · R
@@ -562,7 +544,7 @@ export const POSPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <MotionCard delay={0.05} className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                     <DollarSign className="w-5 h-5" />
                   </div>
                   <div>
@@ -578,7 +560,7 @@ export const POSPage: React.FC = () => {
 
               <MotionCard delay={0.1} className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                     <ShoppingBag className="w-5 h-5" />
                   </div>
                   <div>
@@ -594,7 +576,7 @@ export const POSPage: React.FC = () => {
 
               <MotionCard delay={0.15} className="p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                     <CreditCard className="w-5 h-5" />
                   </div>
                   <div>
@@ -646,7 +628,7 @@ export const POSPage: React.FC = () => {
                       onClick={() => setHistoryPaymentFilter(pm)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         historyPaymentFilter === pm
-                          ? 'glass-panel text-indigo-600 dark:text-indigo-400'
+                          ? 'glass-panel text-brand-600 dark:text-brand-400'
                           : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
@@ -713,7 +695,7 @@ export const POSPage: React.FC = () => {
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
                               onClick={() => setSelectedReceipt(order)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View Receipt</span>
@@ -822,7 +804,7 @@ export const POSPage: React.FC = () => {
                         onClick={() => setPaymentMethod(pm.id as PaymentMethod)}
                         className={`p-3 rounded-2xl border flex flex-col items-center gap-2 cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                           paymentMethod === pm.id
-                            ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-bold'
+                            ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
                         }`}
                       >
@@ -844,7 +826,7 @@ export const POSPage: React.FC = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={handleCompleteSale}
-                    className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
                   >
                     Complete Sale
                   </motion.button>
@@ -872,7 +854,7 @@ export const POSPage: React.FC = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => completedOrder && setSelectedReceipt(completedOrder)}
-                  className="w-full py-3 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full py-3 rounded-xl text-xs font-bold text-brand-600 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <Receipt className="w-4 h-4" />
                   <span>View Receipt</span>
@@ -882,7 +864,7 @@ export const POSPage: React.FC = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={resetPOS}
-                  className="w-full py-3 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                  className="w-full py-3 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 flex items-center justify-center gap-2 cursor-pointer shadow-md"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Start New POS Sale</span>
@@ -966,7 +948,7 @@ export const POSPage: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-sm font-extrabold text-slate-900 dark:text-slate-100 pt-2 border-t border-slate-200 dark:border-slate-700">
                   <span>TOTAL PAID:</span>
-                  <span className="text-indigo-600 dark:text-indigo-400">
+                  <span className="text-brand-600 dark:text-brand-400">
                     R{selectedReceipt.totalAmount.toFixed(2)}
                   </span>
                 </div>
@@ -989,7 +971,7 @@ export const POSPage: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedReceipt(null)}
-                className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer shadow-md shadow-indigo-500/20"
+                className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer shadow-md shadow-brand-500/20"
               >
                 Close
               </motion.button>

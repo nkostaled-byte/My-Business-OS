@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../common/Modal';
 import { BillingCycleToggle } from '../common/BillingCycleToggle';
 import { PRICING_PLANS } from '../../data/pricingData';
-import { Check, Zap, Shield } from 'lucide-react';
+import { Check, Zap, Shield } from '../icons';
 import { useToast } from '../../context/ToastContext';
 import { api } from '../../lib/api-client';
 
@@ -44,7 +44,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
       <div className="space-y-6 max-h-[80vh] overflow-y-auto pr-1">
         {/* Header & Toggle */}
         <div className="text-center space-y-3 pb-2">
-          <div className="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+          <div className="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-300 text-xs font-extrabold">
             <Zap className="w-3.5 h-3.5" />
             <span>Unlock Advanced My Business OS Capabilities</span>
           </div>
@@ -70,15 +70,10 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                 key={plan.id}
                 className={`glass-panel rounded-2xl p-5 flex flex-col justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] relative ${
                   plan.isPopular
-                    ? 'border-2 border-indigo-500 shadow-indigo-500/10'
+                    ? 'border-2 border-brand-500 shadow-brand-500/10'
                     : ''
                 }`}
               >
-                {plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[9px] font-extrabold uppercase tracking-wider shadow-xs">
-                    {plan.badge}
-                  </div>
-                )}
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -108,7 +103,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   <div className="w-full h-px bg-slate-200/60 dark:bg-slate-800" />
 
                   {plan.includedFromPrevious && (
-                    <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 block">
+                    <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 block">
                       {plan.includedFromPrevious}
                     </span>
                   )}
@@ -116,7 +111,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                     {plan.features.map((feat, i) => (
                       <li key={i} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-brand-600 shrink-0" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -147,7 +142,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                       disabled={loadingPlanId !== null}
                       className={`w-full py-2.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
-                          ? 'text-white bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/20'
+                          ? 'text-white bg-brand-600 hover:bg-brand-500 shadow-brand-500/20'
                           : 'text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
@@ -163,7 +158,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         {/* Security / Guarantee Footer */}
         <div className="glass-subtle p-4 rounded-2xl flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-indigo-600" />
+            <Shield className="w-4 h-4 text-brand-600" />
             <span>Secure 256-bit SSL checkout powered by Cloudflare</span>
           </div>
           <span className="font-semibold text-slate-700 dark:text-slate-300">Cancel anytime</span>

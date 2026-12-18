@@ -1,15 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Download,
-  Image as ImageIcon,
-  Loader2,
-  RefreshCw,
-  Clock,
-  Wand2,
-  AlertTriangle,
-  Check,
-} from 'lucide-react';
+  Download, Image as ImageIcon, Loader2, RefreshCw, Clock, Wand2, AlertTriangle, Check } from '../components/icons';
 import api from '../lib/api-client';
 import { useToast } from '../context/ToastContext';
 import { Modal } from '../components/common/Modal';
@@ -220,7 +212,7 @@ export const ImageStudioPage: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400">
               <ImageIcon className="h-4 w-4" />
             </span>
             <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
@@ -274,7 +266,7 @@ export const ImageStudioPage: React.FC = () => {
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className={`h-full rounded-full ${
-              remaining === 0 ? 'bg-rose-500' : remaining <= 2 ? 'bg-amber-500' : 'bg-indigo-600'
+              remaining === 0 ? 'bg-rose-500' : remaining <= 2 ? 'bg-amber-500' : 'bg-brand-600'
             }`}
           />
         </div>
@@ -309,7 +301,7 @@ export const ImageStudioPage: React.FC = () => {
               onChange={(e) => setPrompt(e.target.value.slice(0, 1200))}
               rows={6}
               placeholder="A premium skincare bottle on a sunlit stone ledge, soft shadows, editorial calm..."
-              className="mt-3 w-full resize-y rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="mt-3 w-full resize-y rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] px-3.5 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
             />
 
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -318,7 +310,7 @@ export const ImageStudioPage: React.FC = () => {
                   key={idea}
                   type="button"
                   onClick={() => setPrompt(idea)}
-                  className="rounded-full border border-slate-200/80 dark:border-white/10 px-2.5 py-1 text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="rounded-lg border border-slate-200/80 dark:border-white/10 px-2.5 py-1 text-[10px] font-medium text-slate-500 dark:text-slate-400 hover:border-brand-300 hover:text-brand-600 dark:hover:text-brand-300 transition-colors cursor-pointer"
                 >
                   {idea.length > 42 ? `${idea.slice(0, 42)}…` : idea}
                 </button>
@@ -337,7 +329,7 @@ export const ImageStudioPage: React.FC = () => {
                       key={option.id}
                       type="button"
                       onClick={() => setStyle(option.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         active
                           ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
                           : 'border border-slate-200/80 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20'
@@ -365,7 +357,7 @@ export const ImageStudioPage: React.FC = () => {
                       onClick={() => setAspectRatio(ratio.id)}
                       className={`flex flex-col items-center gap-0.5 rounded-xl border px-1 py-2 text-center transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                         active
-                          ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
+                          ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300'
                           : 'border-slate-200/80 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/20'
                       }`}
                     >
@@ -381,7 +373,7 @@ export const ImageStudioPage: React.FC = () => {
               type="button"
               onClick={handleGenerate}
               disabled={generating || exhausted || prompt.trim().length < 3}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-indigo-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-brand-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {generating ? (
                 <>
@@ -431,7 +423,7 @@ export const ImageStudioPage: React.FC = () => {
                     exit={{ opacity: 0 }}
                     className="flex w-full flex-col items-center justify-center gap-4 px-6 py-20 text-center"
                   >
-                    <div className="relative h-56 w-56 overflow-hidden rounded-2xl border border-white/40 bg-gradient-to-br from-indigo-100 via-white to-slate-100 dark:border-white/10 dark:from-indigo-950/40 dark:via-slate-900 dark:to-black">
+                    <div className="relative h-56 w-56 overflow-hidden rounded-2xl border border-white/40 bg-gradient-to-br from-brand-100 via-white to-slate-100 dark:border-white/10 dark:from-brand-950/40 dark:via-slate-900 dark:to-black">
                       <motion.div
                         initial={{ x: '-120%' }}
                         animate={{ x: '120%' }}
@@ -439,7 +431,7 @@ export const ImageStudioPage: React.FC = () => {
                         className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/70 to-transparent dark:via-white/10"
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <ImageIcon className="h-8 w-8 text-indigo-500/70" />
+                        <ImageIcon className="h-8 w-8 text-brand-500/70" />
                       </div>
                     </div>
                     <div>

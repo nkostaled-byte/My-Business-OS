@@ -1,6 +1,6 @@
 import React from 'react';
 import { useData } from '../context/DataContext';
-import { Star, MessageSquare } from 'lucide-react';
+import { Star, MessageSquare } from '../components/icons';
 import { EmptyState } from '../components/common/EmptyState';
 
 export const ReviewsPage: React.FC = () => {
@@ -59,7 +59,7 @@ export const ReviewsPage: React.FC = () => {
               {rev.serviceOrProduct && (
                 <div className="pt-2 flex items-center justify-between border-t border-slate-200/50 dark:border-white/5 text-[11px] text-slate-400">
                   <span>Service: {rev.serviceOrProduct}</span>
-                  <span className="text-indigo-600 dark:text-indigo-400 flex items-center gap-1 font-semibold">
+                  <span className="text-brand-600 dark:text-brand-400 flex items-center gap-1 font-semibold">
                     <MessageSquare className="w-3 h-3" /> Reply
                   </span>
                 </div>

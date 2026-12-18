@@ -1,5 +1,5 @@
 import React from 'react';
-import { Settings2, Code, ChartNoAxesCombined, Trash2, Copy, FileText } from 'lucide-react';
+import { Settings2, Code, ChartNoAxesCombined, Trash2, Copy, FileText } from '../icons';
 
 export const FormCard: React.FC<{ form: any }> = ({ form }) => (
     <div className="glass-panel rounded-3xl p-6 space-y-4">

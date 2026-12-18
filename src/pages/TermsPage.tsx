@@ -1,20 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { FileText, Shield } from 'lucide-react';
+import { FileText, Shield } from '../components/icons';
 
 export const TermsPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-canvas text-slate-900 dark:text-slate-100 transition-colors">
       {/* Hero */}
       <section className="relative overflow-hidden pt-24 pb-16 lg:pt-32 lg:pb-20 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Terms of Service</h1>
+          <h1 className="font-display text-4xl sm:text-6xl font-normal tracking-[-0.02em] leading-[0.95]">Terms of Service</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">Last Updated: August 13, 2026</p>
-          <div className="flex flex-wrap justify-center gap-3 pt-4">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">POPIA Compliant</span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200 dark:border-blue-800">GDPR Compliant</span>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400 border border-purple-200 dark:border-purple-800">International</span>
-          </div>
         </div>
       </section>
 
@@ -24,27 +19,27 @@ export const TermsPage: React.FC = () => {
         <div className="hidden lg:block lg:col-span-1 space-y-3 sticky top-24 self-start">
           <h4 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-4">Table of Contents</h4>
           <ul className="space-y-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-            <li><a href="#acceptance" className="hover:text-indigo-600">1. Acceptance of Terms</a></li>
-            <li><a href="#accounts" className="hover:text-indigo-600">2. Accounts & Security</a></li>
-            <li><a href="#subscriptions" className="hover:text-indigo-600">3. Subscriptions & Billing</a></li>
-            <li><a href="#cancellations" className="hover:text-indigo-600">4. Cancellations & Refunds</a></li>
-            <li><a href="#acceptable" className="hover:text-indigo-600">5. Acceptable Use</a></li>
-            <li><a href="#ip" className="hover:text-indigo-600">6. Intellectual Property</a></li>
-            <li><a href="#data" className="hover:text-indigo-600">7. Data Protection & Privacy</a></li>
-            <li><a href="#breach" className="hover:text-indigo-600">8. Data Breach Notification</a></li>
-            <li><a href="#liability" className="hover:text-indigo-600">9. Limitation of Liability</a></li>
-            <li><a href="#indemnity" className="hover:text-indigo-600">10. Indemnification</a></li>
-            <li><a href="#termination" className="hover:text-indigo-600">11. Termination</a></li>
-            <li><a href="#force-majeure" className="hover:text-indigo-600">12. Force Majeure</a></li>
-            <li><a href="#disputes" className="hover:text-indigo-600">13. Dispute Resolution</a></li>
-            <li><a href="#governing" className="hover:text-indigo-600">14. Governing Law</a></li>
-            <li><a href="#general" className="hover:text-indigo-600">15. General Provisions</a></li>
+            <li><a href="#acceptance" className="hover:text-brand-600">1. Acceptance of Terms</a></li>
+            <li><a href="#accounts" className="hover:text-brand-600">2. Accounts & Security</a></li>
+            <li><a href="#subscriptions" className="hover:text-brand-600">3. Subscriptions & Billing</a></li>
+            <li><a href="#cancellations" className="hover:text-brand-600">4. Cancellations & Refunds</a></li>
+            <li><a href="#acceptable" className="hover:text-brand-600">5. Acceptable Use</a></li>
+            <li><a href="#ip" className="hover:text-brand-600">6. Intellectual Property</a></li>
+            <li><a href="#data" className="hover:text-brand-600">7. Data Protection & Privacy</a></li>
+            <li><a href="#breach" className="hover:text-brand-600">8. Data Breach Notification</a></li>
+            <li><a href="#liability" className="hover:text-brand-600">9. Limitation of Liability</a></li>
+            <li><a href="#indemnity" className="hover:text-brand-600">10. Indemnification</a></li>
+            <li><a href="#termination" className="hover:text-brand-600">11. Termination</a></li>
+            <li><a href="#force-majeure" className="hover:text-brand-600">12. Force Majeure</a></li>
+            <li><a href="#disputes" className="hover:text-brand-600">13. Dispute Resolution</a></li>
+            <li><a href="#governing" className="hover:text-brand-600">14. Governing Law</a></li>
+            <li><a href="#general" className="hover:text-brand-600">15. General Provisions</a></li>
           </ul>
         </div>
 
         {/* Main Body */}
         <div className="lg:col-span-3 space-y-12 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-          <div className="p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 text-xs text-indigo-900 dark:text-indigo-200 space-y-2">
+          <div className="p-6 rounded-3xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/50 text-xs text-brand-900 dark:text-brand-200 space-y-2">
             <p className="font-bold">Important Notice</p>
             <p>These Terms of Service govern your use of My Business OS. By accessing or using our platform, you agree to be bound by these terms. Please read them carefully. These terms comply with the Protection of Personal Information Act (POPIA) of South Africa, the General Data Protection Regulation (GDPR) of the European Union, and other applicable international laws.</p>
           </div>

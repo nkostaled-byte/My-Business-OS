@@ -1,19 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Palette,
-  Layout,
-  CheckSquare,
-  Type,
-  Mail,
-  Shield,
-  Sliders,
-  MoveUp,
-  MoveDown,
-  Eye,
-  Check,
-  HelpCircle,
-  Zap,
-} from 'lucide-react';
+import { Palette, Layout, CheckSquare, Type, Mail, Shield, Sliders, MoveUp, MoveDown, Eye, Check, HelpCircle, Zap } from '../icons';
 import { useToast } from '../../context/ToastContext';
 
 export interface FormFieldConfig {
@@ -108,7 +94,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer ${
                 isActive
-                  ? 'glass-subtle text-indigo-600 dark:text-indigo-400'
+                  ? 'glass-subtle text-brand-600 dark:text-brand-400'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -338,7 +324,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                         type="checkbox"
                         checked={field.required}
                         onChange={() => handleFieldRequiredToggle(field.id)}
-                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                        className="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-3.5 h-3.5"
                       />
                       <span>Req.</span>
                     </label>
@@ -350,7 +336,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                         onChange={() => handleFieldToggle(field.id)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-indigo-600"></div>
+                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-brand-600"></div>
                     </label>
                   </div>
                 </div>
@@ -469,11 +455,11 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
             </div>
 
             {/* Resend Integration Card */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-indigo-500/10 to-indigo-500/10 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-brand-500/10 via-brand-500/10 to-brand-500/10 border border-brand-200 dark:border-brand-800/60 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                    ✓
+                  <div className="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                    <Mail className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
                     Powered by Resend
@@ -535,7 +521,7 @@ export const FormBuilderPanel: React.FC<FormBuilderPanelProps> = ({ config, onCh
                       onChange={(e) => updateConfig({ [item.key]: e.target.checked })}
                       className="sr-only peer"
                     />
-                    <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-indigo-600"></div>
+                    <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-[color,background-color,border-color,box-shadow,transform,opacity] peer-checked:bg-brand-600"></div>
                   </label>
                 </div>
               ))}

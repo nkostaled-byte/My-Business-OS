@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, CreditCard, Package, CalendarDays, ReceiptText, X } from 'lucide-react';
+import { Plus, CreditCard, Package, CalendarDays, ReceiptText, X } from '../icons';
 import { useNavigate } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 
@@ -21,7 +21,7 @@ export const FloatingActionButton: React.FC = () => {
     {
       label: 'Add Product',
       icon: Package,
-      color: 'bg-blue-500 text-white',
+      color: 'bg-brand-500 text-white',
       onClick: () => navigate('/app/products'),
       minPlan: 'starter',
       minHosting: 'hosting-ecommerce',
@@ -29,7 +29,7 @@ export const FloatingActionButton: React.FC = () => {
     {
       label: 'New Booking',
       icon: CalendarDays,
-      color: 'bg-indigo-500 text-white',
+      color: 'bg-brand-500 text-white',
       onClick: () => navigate('/app/bookings'),
       minPlan: 'free',
     },
@@ -83,7 +83,7 @@ export const FloatingActionButton: React.FC = () => {
                   }}
                   className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl glass-strong text-slate-800 dark:text-slate-100 text-xs font-semibold cursor-pointer group"
                 >
-                  <span className="group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <span className="group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                     {act.label}
                   </span>
                   <div
@@ -102,10 +102,10 @@ export const FloatingActionButton: React.FC = () => {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative z-40 w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-500/30 cursor-pointer transition-colors ${
+        className={`relative z-40 w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-500/30 cursor-pointer transition-colors ${
           isOpen
             ? 'bg-slate-800 dark:bg-slate-700'
-            : 'bg-indigo-600 hover:bg-indigo-500'
+            : 'bg-brand-600 hover:bg-brand-500'
         }`}
         title="Quick Actions"
         aria-label="Quick actions"

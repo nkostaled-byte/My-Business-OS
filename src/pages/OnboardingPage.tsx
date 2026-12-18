@@ -15,22 +15,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Building2,
-  KeyRound,
-  ArrowLeft,
-  Check,
-  Loader2,
-  AlertCircle,
-  CheckCircle,
-  Globe2,
-  Clock,
-  Landmark,
-  Mail,
-  FileText,
-  Smartphone,
-  LogOut,
-  ExternalLink,
-} from 'lucide-react';
+  Building2, KeyRound, ArrowLeft, Check, Loader2, AlertCircle, CheckCircle, Globe2, Clock, Landmark, Mail, FileText, Smartphone, LogOut, ExternalLink } from '../components/icons';
 import {
   createBusiness,
   claimWithInviteCode,
@@ -107,13 +92,12 @@ const TIMEZONES = [
 // ─── Color Palette Presets ────────────────────────────────────────
 
 const COLOR_PRESETS = [
-  { label: 'Indigo', value: '#4f46e5' },
-  { label: 'Blue', value: '#2563eb' },
+  { label: 'Orange', value: '#ff7a1a' },
+  { label: 'Deep Orange', value: '#ea580c' },
+  { label: 'Burnt Orange', value: '#c2410c' },
   { label: 'Emerald', value: '#059669' },
   { label: 'Amber', value: '#d97706' },
   { label: 'Rose', value: '#e11d48' },
-  { label: 'Cyan', value: '#0891b2' },
-  { label: 'Indigo', value: '#4f46e5' },
   { label: 'Slate', value: '#475569' },
 ];
 
@@ -147,7 +131,7 @@ export const OnboardingPage: React.FC = () => {
   const [businessEmail, setBusinessEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
-  const [primaryColor, setPrimaryColor] = useState('#4f46e5');
+  const [primaryColor, setPrimaryColor] = useState('#ff7a1a');
 
   // ─── Claim Business Form State ─────────────────────────────────
 
@@ -244,7 +228,7 @@ export const OnboardingPage: React.FC = () => {
   // ─── Render ────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-indigo-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/30 to-brand-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center p-4 font-sans">
       <div className="w-full max-w-2xl">
         {/* Logo */}
         <div className="flex justify-center mb-8">
@@ -252,7 +236,7 @@ export const OnboardingPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 flex items-center justify-center shadow-lg shadow-indigo-500/10 border border-slate-100 dark:border-slate-800"
+            className="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 p-2 flex items-center justify-center shadow-lg shadow-brand-500/10 border border-slate-100 dark:border-slate-800"
           >
             <img
               src={MY_BUSINESS_OS_ICON}
@@ -286,10 +270,10 @@ export const OnboardingPage: React.FC = () => {
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setStep('create')}
-                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
+                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center mb-4 group-hover:bg-indigo-200 dark:group-hover:bg-indigo-900/60 transition-colors">
-                    <Building2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+                  <div className="w-12 h-12 rounded-xl bg-brand-100 dark:bg-brand-950/60 flex items-center justify-center mb-4 group-hover:bg-brand-200 dark:group-hover:bg-brand-900/60 transition-colors">
+                    <Building2 className="w-6 h-6 text-brand-600 dark:text-brand-400" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">
                     Create New Business
@@ -297,7 +281,7 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                     Start using My Business OS immediately. You can connect a My Grafix Media website later.
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]">
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 group-hover:gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity]">
                     <span>Create Business</span>
                     <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
                   </div>
@@ -307,7 +291,7 @@ export const OnboardingPage: React.FC = () => {
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setStep('claim')}
-                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
+                  className="text-left p-6 sm:p-8 rounded-2xl glass-panel border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center mb-4 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900/60 transition-colors">
                     <KeyRound className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
@@ -355,7 +339,7 @@ export const OnboardingPage: React.FC = () => {
                     await signOut();
                     await signInWithGoogle();
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Switch Google Account</span>
@@ -424,7 +408,7 @@ export const OnboardingPage: React.FC = () => {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Premium Barbershop &amp; Spa"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                     />
                   </div>
                 </div>
@@ -438,7 +422,7 @@ export const OnboardingPage: React.FC = () => {
                     <select
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                     >
                       <option value="">Select your business type</option>
                       {BUSINESS_TYPES.map((t) => (
@@ -458,7 +442,7 @@ export const OnboardingPage: React.FC = () => {
                       <select
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                       >
                         {COUNTRIES.map((c) => (
                           <option key={c.code} value={c.code}>{c.name}</option>
@@ -476,7 +460,7 @@ export const OnboardingPage: React.FC = () => {
                       <select
                         value={currency}
                         onChange={(e) => setCurrency(e.target.value)}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                       >
                         {CURRENCIES.map((c) => (
                           <option key={c.code} value={c.code}>{c.label}</option>
@@ -495,7 +479,7 @@ export const OnboardingPage: React.FC = () => {
                     <select
                       value={timezone}
                       onChange={(e) => setTimezone(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] appearance-none"
                     >
                       {TIMEZONES.map((tz) => (
                         <option key={tz} value={tz}>{tz.replace('_', ' ')}</option>
@@ -516,7 +500,7 @@ export const OnboardingPage: React.FC = () => {
                         value={businessEmail}
                         onChange={(e) => setBusinessEmail(e.target.value)}
                         placeholder={userEmail || "business@example.com"}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       />
                     </div>
                   </div>
@@ -532,7 +516,7 @@ export const OnboardingPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+27 82 123 4567"
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       />
                     </div>
                   </div>
@@ -547,7 +531,7 @@ export const OnboardingPage: React.FC = () => {
                     value={logoUrl}
                     onChange={(e) => setLogoUrl(e.target.value)}
                     placeholder="https://example.com/logo.png"
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+                    className="w-full px-3.5 py-2.5 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                   />
                 </div>
 
@@ -583,7 +567,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -684,7 +668,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>

@@ -4,14 +4,7 @@ import { motion } from 'motion/react';
 import { ActivityItem } from '../../types';
 import { EmptyState } from '../common/EmptyState';
 import {
-  ShoppingBag,
-  CalendarDays,
-  CreditCard,
-  User,
-  Package,
-  BellRing,
-  Activity,
-} from 'lucide-react';
+  ShoppingBag, CalendarDays, CreditCard, User, Package, BellRing, Activity } from '../icons';
 
 interface RecentActivityFeedProps {
   activities: ActivityItem[];
@@ -21,13 +14,13 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({ activiti
   const getActivityIcon = (type: ActivityItem['type']) => {
     switch (type) {
       case 'order':
-        return <ShoppingBag className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <ShoppingBag className="w-4 h-4 text-brand-600 dark:text-brand-400" />;
       case 'booking':
-        return <CalendarDays className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
+        return <CalendarDays className="w-4 h-4 text-brand-600 dark:text-brand-400" />;
       case 'payment':
         return <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
       case 'customer':
-        return <User className="w-4 h-4 text-blue-600 dark:text-blue-400" />;
+        return <User className="w-4 h-4 text-brand-600 dark:text-brand-400" />;
       case 'product':
         return <Package className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
       default:
@@ -53,7 +46,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({ activiti
         </div>
         <NavLink
           to="/app/orders"
-          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
         >
           View all
         </NavLink>

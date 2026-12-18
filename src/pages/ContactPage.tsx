@@ -4,17 +4,7 @@ import { useToast } from '../context/ToastContext';
 import api from '../lib/api-client';
 import { CONTACT_FAQS as faqs } from '../data/faqs';
 import { 
-  Mail, 
-  MapPin, 
-  Clock, 
-  Send, 
-  CheckCircle2, 
-  HelpCircle, 
-  Building, 
-  UsersRound, 
-  Handshake, 
-  MessageSquare
-} from 'lucide-react';
+  Mail, MapPin, Clock, Send, CheckCircle2, HelpCircle, Building, UsersRound, Handshake, MessageSquare } from '../components/icons';
 
 export const ContactPage: React.FC = () => {
   const { addToast } = useToast();
@@ -84,19 +74,19 @@ export const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-canvas text-slate-900 dark:text-slate-100 transition-colors">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-24 pb-20 lg:pt-32 lg:pb-28 border-b border-slate-200 dark:border-slate-800">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-indigo-500/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-brand-500/5 to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto"
+            className="font-display text-[46px] sm:text-7xl font-normal tracking-[-0.02em] leading-[0.95] max-w-4xl mx-auto"
           >
-            Contact <span className="text-indigo-600 dark:text-indigo-400">My Business OS</span>
+            Contact <em className="italic text-brand-600 dark:text-brand-400">My Business OS</em>
           </motion.h1>
 
           <motion.p 
@@ -117,9 +107,9 @@ export const ContactPage: React.FC = () => {
             {contactCards.map((c, idx) => {
               const Icon = c.icon;
               return (
-                <div key={idx} className="glass-panel rounded-3xl p-6 space-y-3 hover:border-indigo-400/50 transition-colors flex flex-col justify-between">
+                <div key={idx} className="glass-panel rounded-3xl p-6 space-y-3 hover:border-brand-400/50 transition-colors flex flex-col justify-between">
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-2xl bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{c.title}</h3>
@@ -128,7 +118,7 @@ export const ContactPage: React.FC = () => {
                   <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
                     <a
                       href={`mailto:${c.contact}`}
-                      className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                      className="text-xs font-mono font-bold text-brand-600 dark:text-brand-400 hover:underline"
                     >
                       {c.contact}
                     </a>
@@ -162,7 +152,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="John Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
@@ -173,7 +163,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="My Business"
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -188,7 +178,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="john@business.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
@@ -199,7 +189,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="+27 82 123 4567"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -210,7 +200,7 @@ export const ContactPage: React.FC = () => {
                     id="contact-subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                   >
                     <option>General Enquiry</option>
                     <option>Sales & Pricing</option>
@@ -228,21 +218,21 @@ export const ContactPage: React.FC = () => {
                     placeholder="Tell us how we can help you..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-3 rounded-xl glass-subtle text-xs text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                  className="w-full py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-lg shadow-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   <Send className="w-4 h-4" /> {submitting ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             ) : (
               <div className="py-16 text-center space-y-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold">Message sent</h3>
@@ -251,7 +241,7 @@ export const ContactPage: React.FC = () => {
                   day. If you need to reach us directly, email{' '}
                   <a
                     href="mailto:hello@mygrafixmedia.com"
-                    className="font-semibold text-indigo-600 hover:underline"
+                    className="font-semibold text-brand-600 hover:underline"
                   >
                     hello@mygrafixmedia.com
                   </a>
@@ -259,7 +249,7 @@ export const ContactPage: React.FC = () => {
                 </p>
                 <button
                   onClick={() => setFormSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-md cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md cursor-pointer"
                 >
                   Send Another Message
                 </button>
@@ -274,7 +264,7 @@ export const ContactPage: React.FC = () => {
               
               <div className="space-y-4 text-xs">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-slate-100">Cape Town Office</p>
                     <p className="text-slate-500 mt-0.5">124 Long Street, Cape Town City Centre, 8001, South Africa</p>
@@ -282,7 +272,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-slate-100">Business Hours</p>
                     <p className="text-slate-500 mt-0.5">Monday - Friday: 08:00 - 18:00 SAST<br />Saturday: 09:00 - 14:00 SAST</p>
@@ -290,7 +280,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-slate-900 dark:text-slate-100">Email & Support</p>
                     <p className="text-slate-500 mt-0.5">

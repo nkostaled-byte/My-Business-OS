@@ -7,11 +7,19 @@ import { AppBackdrop } from '../common/AppBackdrop';
 
 export const PublicLayout: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors overflow-x-hidden flex flex-col justify-between">
+    <div className="relative min-h-screen bg-canvas text-ink font-sans transition-colors overflow-x-hidden flex flex-col justify-between">
+      <a
+        href="#public-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900 focus:shadow-lg dark:focus:bg-slate-900 dark:focus:text-white"
+      >
+        Skip to content
+      </a>
       <AppBackdrop />
       <div className="relative z-10">
         <PublicHeader />
-        <Outlet />
+        <main id="public-main" tabIndex={-1}>
+          <Outlet />
+        </main>
       </div>
       <PublicFooter />
       <CookiesBanner />

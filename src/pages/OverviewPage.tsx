@@ -8,7 +8,7 @@ import { TopProductsList } from '../components/dashboard/TopProductsList';
 import { RecentBookingsWidget } from '../components/dashboard/RecentBookingsWidget';
 import { BusinessHealthCard } from '../components/dashboard/BusinessHealthCard';
 import { DashboardUpgradeCard } from '../components/dashboard/DashboardUpgradeCard';
-import { CalendarDays, Plus, CircleDollarSign, ShoppingBag, UserRoundPlus } from 'lucide-react';
+import { CalendarDays, Plus, CircleDollarSign, ShoppingBag, UserRoundPlus } from '../components/icons';
 import { NewBookingModal } from '../components/dashboard/NewBookingModal';
 
 export const OverviewPage: React.FC = () => {
@@ -59,7 +59,7 @@ export const OverviewPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsBookingModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>New Booking</span>

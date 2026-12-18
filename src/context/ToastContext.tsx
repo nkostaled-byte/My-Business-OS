@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, AlertCircle, Info, X, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Info, X, AlertTriangle } from '../components/icons';
 
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
 
@@ -95,7 +95,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   </div>
                 )}
                 {toast.type === 'info' && (
-                  <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                     <Info className="w-4 h-4" />
                   </div>
                 )}
@@ -135,7 +135,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     ? 'bg-rose-500'
                     : toast.type === 'warning'
                     ? 'bg-amber-500'
-                    : 'bg-indigo-500'
+                    : 'bg-brand-500'
                 }`}
               />
             </motion.div>

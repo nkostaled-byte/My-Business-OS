@@ -9,6 +9,17 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8" />
+    <!-- Apply the saved theme before first paint so the page never flashes the wrong palette. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('grafix_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = saved === 'dark' || ((!saved || saved === 'system') && prefersDark);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Bookings, POS, Orders & Inventory Software | My Business OS</title>
     <meta name="description" content="My Business OS brings bookings, point of sale, orders, inventory, invoicing, customers and analytics into one platform for growing South African businesses." />
@@ -36,16 +47,12 @@
     <meta name="twitter:image" content="https://dashboard.mygrafixmedia.com/brand/social/my-business-os-og.png" />
     <meta name="twitter:image:alt" content="My Business OS — One System. Every Business Function." />
 
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fa" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c0f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080808" />
 
     <meta name="format-detection" content="telephone=no" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="icon"
       type="image/svg+xml"

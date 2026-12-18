@@ -4,7 +4,7 @@ import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { Modal } from '../common/Modal';
 import { Booking } from '../../types';
-import { CalendarPlus, User, Phone, Clock, Banknote, BriefcaseBusiness } from 'lucide-react';
+import { CalendarPlus, User, Phone, Clock, Banknote, BriefcaseBusiness } from '../icons';
 
 interface NewBookingModalProps {
   isOpen: boolean;
@@ -79,7 +79,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({ isOpen, onClos
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition-colors focus:outline-hidden focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500';
+    'w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition-colors focus:outline-hidden focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500';
 
   return (
     <Modal
@@ -216,7 +216,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({ isOpen, onClos
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 cursor-pointer disabled:opacity-60"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer disabled:opacity-60"
           >
             {saving ? 'Creating...' : 'Create Booking'}
           </motion.button>

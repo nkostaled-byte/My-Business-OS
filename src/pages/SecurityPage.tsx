@@ -1,16 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { 
-  ShieldCheck, 
-  Lock, 
-  Server, 
-  Key, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Mail,
-  ShieldAlert,
-  UsersRound
-} from 'lucide-react';
+  ShieldCheck, Lock, Server, Key, CheckCircle2, AlertTriangle, Mail, ShieldAlert, UsersRound } from '../components/icons';
 
 export const SecurityPage: React.FC = () => {
   const securityCards = [
@@ -56,14 +47,14 @@ export const SecurityPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-canvas text-slate-900 dark:text-slate-100 transition-colors">
       {/* Hero */}
       <section className="relative overflow-hidden pt-24 pb-20 lg:pt-32 lg:pb-28 border-b border-slate-200 dark:border-slate-800">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-indigo-500/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-brand-500/5 to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto">
-            Security &amp; <span className="text-indigo-600 dark:text-indigo-400">Data Protection</span>
+          <h1 className="font-display text-[46px] sm:text-7xl font-normal tracking-[-0.02em] leading-[0.95] max-w-4xl mx-auto">
+            Security &amp; <em className="italic text-brand-600 dark:text-brand-400">Data Protection</em>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
@@ -84,8 +75,8 @@ export const SecurityPage: React.FC = () => {
             {securityCards.map((c, idx) => {
               const Icon = c.icon;
               return (
-                <div key={idx} className="glass-panel rounded-3xl p-8 space-y-4 hover:border-indigo-500/50 transition-colors">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <div key={idx} className="glass-panel rounded-3xl p-8 space-y-4 hover:border-brand-500/50 transition-colors">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{c.title}</h3>
@@ -150,7 +141,7 @@ export const SecurityPage: React.FC = () => {
           </div>
           <a
             href="mailto:hello@mygrafixmedia.com"
-            className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity]"
+            className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           >
             Contact Security Team
           </a>

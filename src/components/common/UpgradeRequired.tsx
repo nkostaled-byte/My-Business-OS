@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Lock } from 'lucide-react';
+import { Lock } from '../icons';
 import { useData } from '../../context/DataContext';
 import { HOSTING_NAMES, PLAN_NAMES } from '../../config/plans';
 
@@ -23,8 +23,8 @@ export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
       <div className="max-w-md w-full text-center px-4">
-        <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center">
-          <Lock className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+        <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center">
+          <Lock className="w-8 h-8 text-brand-600 dark:text-brand-400" />
         </div>
         <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
           This feature requires {requiredName}
@@ -48,7 +48,7 @@ export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({
         </p>
         <Link
           to="/app/billing"
-          className="mt-6 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+          className="mt-6 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
         >
           View Plans &amp; Upgrade
         </Link>

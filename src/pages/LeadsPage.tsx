@@ -15,25 +15,23 @@ import { LeadBusinessFinder } from '../components/leads/LeadBusinessFinder';
 import { ScoreBadge, PriorityPill, StatusPill } from '../components/leads/LeadBase';
 import { EmptyState } from '../components/common/EmptyState';
 import {
-  SearchCheck, LayoutGrid, Database, UsersRound, ArrowDownToLine, Search, Globe2, Trash2,
-  ChartNoAxesCombined, PieChart, CircleDollarSign, Trophy, Plus, Compass,
-} from 'lucide-react';
+  SearchCheck, LayoutGrid, Database, UsersRound, ArrowDownToLine, Search, Globe2, Trash2, ChartNoAxesCombined, PieChart, CircleDollarSign, Trophy, Plus, Compass } from '../components/icons';
 import type { Lead, LeadPipeline as PipelineData, LeadStatus } from '../types';
 
 type Tab = 'pipeline' | 'table' | 'find' | 'overview';
 
 const STATUSES: LeadStatus[] = ['new', 'contacted', 'qualified', 'proposal', 'won', 'lost'];
 const STATUS_BAR: Record<LeadStatus, string> = {
-  new: 'bg-indigo-500',
-  contacted: 'bg-sky-500',
+  new: 'bg-brand-500',
+  contacted: 'bg-brand-500',
   qualified: 'bg-emerald-500',
   proposal: 'bg-amber-500',
-  won: 'bg-teal-500',
+  won: 'bg-emerald-500',
   lost: 'bg-rose-500',
 };
 
 const inputCls =
-  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
+  'w-full px-3.5 py-2 rounded-xl glass-subtle text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-500/30 transition-[color,background-color,border-color,box-shadow,transform,opacity]';
 
 export const LeadsPage: React.FC = () => {
   const { success, error } = useToast();
@@ -126,7 +124,7 @@ export const LeadsPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => { setAuditInitialUrl(''); setAuditOpen(true); }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 cursor-pointer"
           >
             <SearchCheck className="w-4 h-4" /> New Audit
           </motion.button>
@@ -172,7 +170,7 @@ export const LeadsPage: React.FC = () => {
               key === 'find'
                 ? tab === 'find'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-panel'
-                  : 'text-indigo-600 dark:text-indigo-400 hover:bg-white dark:hover:bg-white/5'
+                  : 'text-brand-600 dark:text-brand-400 hover:bg-white dark:hover:bg-white/5'
                 : tab === key
                   ? 'glass-panel text-slate-900 dark:text-slate-100'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -224,7 +222,7 @@ export const LeadsPage: React.FC = () => {
 
 const StatCard: React.FC<{ icon: React.ComponentType<{ className?: string }>; label: string; value: number; tone: 'indigo' | 'emerald' | 'amber' }> = ({ icon: Icon, label, value, tone }) => {
   const toneCls =
-    tone === 'indigo' ? 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
+    tone === 'indigo' ? 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400'
     : tone === 'emerald' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
     : 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400';
   return (
@@ -265,8 +263,8 @@ const LeadsTable: React.FC<{ leads: Lead[]; loading: boolean; onSelect: (id: str
   };
 
   const colorOf = (name: string) => {
-    const map: Record<string, string> = { slate: 'bg-slate-400', violet: 'bg-indigo-500', blue: 'bg-sky-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500', green: 'bg-emerald-500', rose: 'bg-rose-500' };
-    return map[stageColor(name)] || 'bg-indigo-500';
+    const map: Record<string, string> = { slate: 'bg-slate-400', violet: 'bg-brand-500', blue: 'bg-brand-500', emerald: 'bg-emerald-500', amber: 'bg-amber-500', green: 'bg-emerald-500', rose: 'bg-rose-500' };
+    return map[stageColor(name)] || 'bg-brand-500';
   };
 
   return (
@@ -283,7 +281,7 @@ const LeadsTable: React.FC<{ leads: Lead[]; loading: boolean; onSelect: (id: str
       </div>
 
       {loading ? (
-        <div className="p-16 flex items-center justify-center"><div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="p-16 flex items-center justify-center"><div className="w-8 h-8 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" /></div>
       ) : filtered.length === 0 ? (
         <div className="p-6"><EmptyState icon={Database} title="No leads found" description="Try a different search, add a lead, or run an audit." /></div>
       ) : (
@@ -338,7 +336,7 @@ const OverviewTab: React.FC<{ leads: Lead[]; totals: { total: number; byStatus: 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <div className="lg:col-span-2 glass-panel rounded-xl p-5">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2"><PieChart className="w-4 h-4 text-indigo-500" /> Pipeline breakdown</h3>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-4 flex items-center gap-2"><PieChart className="w-4 h-4 text-brand-500" /> Pipeline breakdown</h3>
         {totals.total === 0 ? (
           <p className="text-xs text-slate-400">No leads yet.</p>
         ) : (

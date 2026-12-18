@@ -62,7 +62,7 @@ export const BillingCycleToggle: React.FC<BillingCycleToggleProps> = ({
         <span className="relative z-10">Yearly</span>
         <span
           className={`relative z-10 ml-1.5 text-[10px] font-extrabold uppercase tracking-wide ${
-            yearly ? 'text-indigo-600 dark:text-indigo-300' : 'text-indigo-600/70 dark:text-indigo-400'
+            yearly ? 'text-brand-600 dark:text-brand-300' : 'text-brand-600/70 dark:text-brand-400'
           }`}
         >
           Save 20%
