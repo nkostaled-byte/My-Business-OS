@@ -145,10 +145,11 @@ export const ImageUploadInput: React.FC<ImageUploadInputProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/80 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950/80 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0"
             title="Remove Image"
+            aria-label="Remove image"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 max-md:h-5 max-md:w-5" />
           </button>
         </div>
       ) : (

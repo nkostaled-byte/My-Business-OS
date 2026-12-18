@@ -126,8 +126,97 @@ export const SubmissionsCRMTable: React.FC<SubmissionsCRMTableProps> = ({
         </div>
       </div>
 
+      {/* Mobile cards keep row actions visible without horizontal panning. */}
+      <div className="md:hidden">
+        {isLoading ? (
+          <div className="py-12 text-center text-xs text-slate-400">Loading submissions...</div>
+        ) : filteredSubmissions.length === 0 ? (
+          <div className="px-4 py-14 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+              <FileText className="w-6 h-6" />
+            </div>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">No enquiries yet.</h3>
+            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+              Submissions from your website contact forms or consultation widgets will appear here instantly.
+            </p>
+          </div>
+        ) : (
+          <div className="divide-y divide-slate-200/50 dark:divide-white/5">
+            {filteredSubmissions.map((row) => (
+              <article
+                key={row.id}
+                onClick={() => onSelectSubmission(row)}
+                className="p-4 space-y-3 cursor-pointer"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-bold flex items-center justify-center text-xs shrink-0">
+                    {row.senderName.substring(0, 2).toUpperCase()}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold text-slate-900 dark:text-slate-100 truncate">{row.senderName}</p>
+                    <p className="text-[11px] text-slate-500 truncate">{row.senderEmail}</p>
+                  </div>
+                  <span
+                    className={`shrink-0 text-[10px] font-extrabold uppercase tracking-wider ${
+                      row.status === 'unread'
+                        ? 'text-rose-600'
+                        : row.status === 'replied'
+                        ? 'text-emerald-600'
+                        : row.status === 'archived'
+                        ? 'text-slate-500'
+                        : 'text-amber-600'
+                    }`}
+                  >
+                    {row.status === 'unread' ? 'New' : row.status}
+                  </span>
+                </div>
+                <div className="space-y-1 text-xs">
+                  <p className="font-semibold text-slate-700 dark:text-slate-300">{row.formName}</p>
+                  <p className="text-slate-600 dark:text-slate-300 line-clamp-2">
+                    {row.subject || JSON.stringify(row.dataSummary)}
+                  </p>
+                  <p className="text-[11px] text-slate-500">{row.submittedAt}</p>
+                </div>
+                <div
+                  className="flex flex-wrap items-center gap-2 border-t border-slate-200/50 pt-3 dark:border-white/5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onSelectSubmission(row)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors dark:bg-slate-800 dark:text-slate-100"
+                    title="View Submission"
+                    aria-label={`View submission from ${row.senderName}`}
+                  >
+                    <Eye className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onUpdateStatus(row.id, 'replied')}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 transition-colors dark:bg-brand-950/60 dark:text-brand-300"
+                    title="Quick Reply"
+                    aria-label={`Mark submission from ${row.senderName} as replied`}
+                  >
+                    <Send className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDelete(row.id)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors dark:bg-rose-950/50 dark:text-rose-300"
+                    title="Delete"
+                    aria-label={`Delete submission from ${row.senderName}`}
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Table */}
-      <div className="overflow-x-auto">
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-slate-200/50 dark:border-white/5 bg-slate-50/60 dark:bg-white/5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">

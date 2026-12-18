@@ -273,27 +273,27 @@ export const ServicesPage: React.FC = () => {
                   <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md">
                     Active
                   </span>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 max-md:gap-2">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={(e) => { e.stopPropagation(); openEditModal(s); }}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-brand-50 max-md:text-brand-700 dark:max-md:bg-brand-950/60 dark:max-md:text-brand-300"
                       title="Edit service"
                       aria-label={`Edit ${s.name}`}
                     >
-                      <Edit3 className="w-3.5 h-3.5" />
+                      <Edit3 className="w-3.5 h-3.5 max-md:h-5 max-md:w-5" />
                     </motion.button>
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={(e) => { e.stopPropagation(); handleDelete(s.id, s.name); }}
                       disabled={deleting === s.id}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer disabled:opacity-50"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer disabled:opacity-50 max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-rose-50 max-md:text-rose-700 dark:max-md:bg-rose-950/60 dark:max-md:text-rose-300"
                       title="Delete service"
                       aria-label={`Delete ${s.name}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5 max-md:h-5 max-md:w-5" />
                     </motion.button>
                   </div>
                 </div>
@@ -543,7 +543,7 @@ export const ServicesPage: React.FC = () => {
                 onClick={() => { const service = viewingService; setViewingService(null); if (service) openEditModal(service); }}
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-600 cursor-pointer"
               >
-                <Edit3 className="w-3.5 h-3.5" />
+                <Edit3 className="w-3.5 h-3.5 max-md:h-5 max-md:w-5" />
                 Edit Service
               </button>
             </div>

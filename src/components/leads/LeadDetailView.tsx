@@ -371,11 +371,11 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         <div className="flex items-start justify-between gap-2">
                           <p className="flex-1 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap">{n.body}</p>
                           <div className="flex gap-1 shrink-0">
-                            <button onClick={() => { setEditingNoteId(n.id); setEditingNoteBody(n.body); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
-                              <Pencil className="w-3 h-3" />
+                            <button onClick={() => { setEditingNoteId(n.id); setEditingNoteBody(n.body); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-brand-50 max-md:text-brand-700 dark:max-md:bg-brand-950/60 dark:max-md:text-brand-300" title="Edit">
+                              <Pencil className="w-3 h-3 max-md:h-4 max-md:w-4" />
                             </button>
-                            <button onClick={() => deleteNote(n.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
-                              <Trash2 className="w-3 h-3" />
+                            <button onClick={() => deleteNote(n.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-rose-50 max-md:text-rose-700 dark:max-md:bg-rose-950/60 dark:max-md:text-rose-300" title="Delete">
+                              <Trash2 className="w-3 h-3 max-md:h-4 max-md:w-4" />
                             </button>
                           </div>
                         </div>
@@ -413,11 +413,11 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         </button>
                         <span className={`flex-1 text-xs ${t.status === 'completed' ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}`}>{t.title}</span>
                         {t.dueDate && <span className="text-[10px] text-slate-400">{formatDateTime(t.dueDate)}</span>}
-                        <button onClick={() => { setEditingTaskId(t.id); setEditingTaskTitle(t.title); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
-                          <Pencil className="w-3 h-3" />
+                        <button onClick={() => { setEditingTaskId(t.id); setEditingTaskTitle(t.title); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-brand-50 max-md:text-brand-700 dark:max-md:bg-brand-950/60 dark:max-md:text-brand-300" title="Edit">
+                          <Pencil className="w-3 h-3 max-md:h-4 max-md:w-4" />
                         </button>
-                        <button onClick={() => deleteTask(t.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
-                          <Trash2 className="w-3 h-3" />
+                        <button onClick={() => deleteTask(t.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-rose-50 max-md:text-rose-700 dark:max-md:bg-rose-950/60 dark:max-md:text-rose-300" title="Delete">
+                          <Trash2 className="w-3 h-3 max-md:h-4 max-md:w-4" />
                         </button>
                       </div>
                     )}
@@ -455,11 +455,11 @@ export const LeadDetailView: React.FC<Props> = ({ leadId, onClose, onUpdated }) 
                         <span className="flex-1 text-xs text-slate-700 dark:text-slate-200">{f.note || 'Follow-up'}</span>
                         <span className="text-[10px] text-slate-400">{formatDateTime(f.dueAt)}</span>
                         <span className={`text-[10px] font-semibold px-2 py-0.5 rounded capitalize ${f.status === 'completed' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50' : 'bg-amber-100 text-amber-600 dark:bg-amber-950/50'}`}>{f.status}</span>
-                        <button onClick={() => { setEditingFollowupId(f.id); setEditingFollowupNote(f.note || ''); setEditingFollowupDue(f.dueAt ? new Date(f.dueAt).toISOString().slice(0, 16) : ''); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer" title="Edit">
-                          <Pencil className="w-3 h-3" />
+                        <button onClick={() => { setEditingFollowupId(f.id); setEditingFollowupNote(f.note || ''); setEditingFollowupDue(f.dueAt ? new Date(f.dueAt).toISOString().slice(0, 16) : ''); }} className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-brand-50 max-md:text-brand-700 dark:max-md:bg-brand-950/60 dark:max-md:text-brand-300" title="Edit">
+                          <Pencil className="w-3 h-3 max-md:h-4 max-md:w-4" />
                         </button>
-                        <button onClick={() => deleteFollowup(f.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer" title="Delete">
-                          <Trash2 className="w-3 h-3" />
+                        <button onClick={() => deleteFollowup(f.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer max-md:inline-flex max-md:h-9 max-md:w-9 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-rose-50 max-md:text-rose-700 dark:max-md:bg-rose-950/60 dark:max-md:text-rose-300" title="Delete">
+                          <Trash2 className="w-3 h-3 max-md:h-4 max-md:w-4" />
                         </button>
                       </div>
                     )}

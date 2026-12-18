@@ -1,8 +1,11 @@
 {
+  "id": "/",
   "name": "My Business OS",
   "short_name": "My Business OS",
   "description": "Bookings, orders, point of sale, inventory and analytics in one platform.",
-  "start_url": "/",
+  "lang": "en-ZA",
+  "start_url": "/app",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F5F0E8",
   "theme_color": "#FF7A1A",

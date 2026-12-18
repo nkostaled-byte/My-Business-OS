@@ -208,7 +208,90 @@ export const BookingsPage: React.FC = () => {
       ) : viewMode === 'list' ? (
         /* List View Table */
         <div className="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden">
-          <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
+          {/* Mobile booking cards keep row actions visible without horizontal panning. */}
+          <div className="md:hidden divide-y divide-slate-200/50 dark:divide-white/5">
+            {filteredBookings.map((b) => (
+              <article
+                key={b.id}
+                onClick={() => setSelectedBooking(b)}
+                className="p-4 space-y-3 cursor-pointer"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-bold text-slate-900 dark:text-slate-100 truncate">{b.clientName}</p>
+                    <p className="text-[11px] text-slate-500">{b.clientPhone || b.bookingCode}</p>
+                  </div>
+                  {getStatusBadge(b.status)}
+                </div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Service</p>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200 truncate">{b.serviceName}</p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Staff</p>
+                    <p className="text-slate-600 dark:text-slate-400 truncate">{b.staffName || 'Unassigned'}</p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Date & time</p>
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{b.date}, {b.time}</p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Amount</p>
+                    <p className="font-bold text-slate-900 dark:text-slate-100">R{b.amount}</p>
+                  </div>
+                </div>
+                <div
+                  className="flex flex-wrap items-center gap-2 border-t border-slate-200/50 pt-3 dark:border-white/5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBooking(b)}
+                    title="View Details"
+                    aria-label={`View booking for ${b.clientName}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors dark:bg-slate-800 dark:text-slate-100"
+                  >
+                    <Eye className="h-5 w-5" />
+                  </button>
+                  {b.status === 'confirmed' && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleMarkUpcoming(b.id, e)}
+                      title="Mark as Upcoming"
+                      aria-label={`Mark booking for ${b.clientName} as upcoming`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 transition-colors dark:bg-brand-950/50 dark:text-brand-300"
+                    >
+                      <CalendarIcon className="h-5 w-5" />
+                    </button>
+                  )}
+                  {b.status !== 'completed' && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleMarkComplete(b.id, e)}
+                      title="Mark Complete"
+                      aria-label={`Mark booking for ${b.clientName} as complete`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors dark:bg-emerald-950/50 dark:text-emerald-300"
+                    >
+                      <CheckCircle className="h-5 w-5" />
+                    </button>
+                  )}
+                  {b.status !== 'cancelled' && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleCancelBooking(b.id, e)}
+                      title="Cancel Booking"
+                      aria-label={`Cancel booking for ${b.clientName}`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors dark:bg-rose-950/50 dark:text-rose-300"
+                    >
+                      <XCircle className="h-5 w-5" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="hidden md:block overflow-x-auto -webkit-overflow-scrolling-touch">
             <table className="w-full text-left text-xs min-w-[600px]">
               <thead className="bg-slate-50/60 dark:bg-white/5 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>

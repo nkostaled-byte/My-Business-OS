@@ -285,7 +285,61 @@ const LeadsTable: React.FC<{ leads: Lead[]; loading: boolean; onSelect: (id: str
       ) : filtered.length === 0 ? (
         <div className="p-6"><EmptyState icon={Database} title="No leads found" description="Try a different search, add a lead, or run an audit." /></div>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+          {/* Mobile lead cards keep row actions visible without horizontal panning. */}
+          <div className="md:hidden divide-y divide-slate-200/50 dark:divide-white/5">
+            {filtered.map((l) => (
+              <article
+                key={l.id}
+                onClick={() => onSelect(l.id)}
+                className="p-4 space-y-3 cursor-pointer"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-bold text-slate-900 dark:text-slate-100 truncate">{l.leadName}</p>
+                    <p className="text-[11px] text-slate-400 flex items-center gap-1 truncate">
+                      <Globe2 className="w-3 h-3 shrink-0" />
+                      {l.domain || l.website || 'No website'}
+                    </p>
+                  </div>
+                  <StatusPill status={l.status} />
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <span className="flex items-center gap-1.5">
+                    <span className={`w-2 h-2 rounded-full ${colorOf(l.stage)}`} />
+                    {l.stage}
+                  </span>
+                  <PriorityPill priority={l.priority} />
+                  <ScoreBadge score={l.score} />
+                  {l.estimatedValue ? (
+                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      {formatCurrency(l.estimatedValue)}
+                    </span>
+                  ) : null}
+                </div>
+                {l.nextFollowupAt && (
+                  <p className="text-[11px] text-slate-500">Next follow-up {formatDate(l.nextFollowupAt)}</p>
+                )}
+                <div
+                  className="flex items-center gap-2 border-t border-slate-200/50 pt-3 dark:border-white/5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); remove(l); }}
+                    disabled={deleting === l.id}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors disabled:opacity-50 cursor-pointer dark:bg-rose-950/50 dark:text-rose-300"
+                    title="Delete"
+                    aria-label={`Delete lead ${l.leadName}`}
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
               <tr className="bg-slate-50/60 dark:bg-white/5 border-b border-slate-200/50 dark:border-white/5 text-slate-500 dark:text-slate-400 font-medium">
@@ -317,7 +371,7 @@ const LeadsTable: React.FC<{ leads: Lead[]; loading: boolean; onSelect: (id: str
                   <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300">{l.estimatedValue ? formatCurrency(l.estimatedValue) : '—'}</td>
                   <td className="py-3.5 px-4 text-xs text-slate-500">{l.nextFollowupAt ? formatDate(l.nextFollowupAt) : '—'}</td>
                   <td className="py-3.5 px-4">
-                    <button onClick={(e) => { e.stopPropagation(); remove(l); }} disabled={deleting === l.id} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 disabled:opacity-50 cursor-pointer" title="Delete">
+                    <button onClick={(e) => { e.stopPropagation(); remove(l); }} disabled={deleting === l.id} className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 disabled:opacity-50 cursor-pointer max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-rose-50 max-md:text-rose-700 dark:max-md:bg-rose-950/60 dark:max-md:text-rose-300" title="Delete">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </td>
@@ -325,7 +379,8 @@ const LeadsTable: React.FC<{ leads: Lead[]; loading: boolean; onSelect: (id: str
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

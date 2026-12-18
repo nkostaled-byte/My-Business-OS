@@ -130,9 +130,12 @@ export function DataTable<T extends { id: string }>({
               <div key={row.id} className="p-4 space-y-1.5">
                 {columns.map((col, idx) => {
                   const content = renderCell(row, col);
-                  if (!col.header) {
+                  if (!col.header || /^actions?$/i.test(col.header.trim())) {
                     return (
-                      <div key={idx} className="pt-2">
+                      <div
+                        key={idx}
+                        className="flex flex-wrap items-center gap-2 pt-3 mt-1 border-t border-slate-200/50 dark:border-white/5"
+                      >
                         {content}
                       </div>
                     );

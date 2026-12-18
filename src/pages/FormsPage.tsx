@@ -114,7 +114,85 @@ export const FormsPage: React.FC = () => {
       ) : (
         /* Submissions Table */
         <div className="glass-panel rounded-3xl overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile submission cards keep row actions visible without horizontal panning. */}
+          <div className="md:hidden divide-y divide-slate-200/50 dark:divide-white/5">
+            {filteredSubmissions.map((sub) => (
+              <article
+                key={sub.id}
+                onClick={() => setSelectedSubmission(sub)}
+                className="p-4 space-y-3 cursor-pointer"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                      {sub.status === 'unread' && (
+                        <span className="w-2 h-2 rounded-full bg-brand-600 shrink-0" aria-hidden="true" />
+                      )}
+                      <span className="truncate">{sub.senderName || 'Unknown'}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{sub.submittedAt}</p>
+                  </div>
+                  <span className={`shrink-0 text-[10px] font-extrabold uppercase ${
+                    sub.status === 'unread' || sub.status === 'read'
+                      ? 'text-brand-700 dark:text-brand-400'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}>
+                    {sub.status}
+                  </span>
+                </div>
+                <div className="space-y-1 text-xs">
+                  <p className="font-semibold text-slate-800 dark:text-slate-200">{sub.formName || 'Form'}</p>
+                  {sub.subject && <p className="text-slate-500 line-clamp-2">{sub.subject}</p>}
+                  <p className="text-slate-500 truncate">{sub.senderEmail || 'No email'}</p>
+                  {sub.senderPhone && <p className="text-slate-500">{sub.senderPhone}</p>}
+                </div>
+                <div
+                  className="flex flex-wrap items-center gap-2 border-t border-slate-200/50 pt-3 dark:border-white/5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSubmission(sub)}
+                    title="View Submission"
+                    aria-label={`View submission from ${sub.senderName || 'customer'}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors dark:bg-slate-800 dark:text-slate-100"
+                  >
+                    <Eye className="h-5 w-5" />
+                  </button>
+                  {sub.status === 'unread' && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleMarkAsRead(sub.id, e)}
+                      title="Mark as Read"
+                      aria-label={`Mark submission from ${sub.senderName || 'customer'} as read`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors dark:bg-emerald-950/50 dark:text-emerald-300"
+                    >
+                      <CheckCircle className="h-5 w-5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => handleArchive(sub.id, e)}
+                    title="Archive"
+                    aria-label={`Archive submission from ${sub.senderName || 'customer'}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors dark:bg-amber-950/50 dark:text-amber-300"
+                  >
+                    <Archive className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => handleDelete(sub.id, e)}
+                    title="Delete"
+                    aria-label={`Delete submission from ${sub.senderName || 'customer'}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors dark:bg-rose-950/50 dark:text-rose-300"
+                  >
+                    <Trash2 className="h-5 w-5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/60 dark:bg-white/5 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>

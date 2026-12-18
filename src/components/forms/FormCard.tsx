@@ -14,10 +14,10 @@ export const FormCard: React.FC<{ form: any }> = ({ form }) => (
             <div>Submissions: <span className="font-bold text-slate-900 dark:text-slate-100">{form.submissions}</span></div>
         </div>
         <div className="flex gap-2 pt-2">
-            <button aria-label="Form settings" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"><Settings2 className="w-4 h-4" /></button>
-            <button aria-label="Embed code" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"><Code className="w-4 h-4" /></button>
-            <button aria-label="Form analytics" className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200"><ChartNoAxesCombined className="w-4 h-4" /></button>
-            <button aria-label="Delete form" className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 ml-auto"><Trash2 className="w-4 h-4" /></button>
+            <button aria-label="Form settings" className="p-2 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:rounded-xl"><Settings2 className="w-4 h-4 max-md:h-5 max-md:w-5" /></button>
+            <button aria-label="Embed code" className="p-2 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:rounded-xl"><Code className="w-4 h-4 max-md:h-5 max-md:w-5" /></button>
+            <button aria-label="Form analytics" className="p-2 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:rounded-xl"><ChartNoAxesCombined className="w-4 h-4 max-md:h-5 max-md:w-5" /></button>
+            <button aria-label="Delete form" className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 ml-auto max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:rounded-xl"><Trash2 className="w-4 h-4 max-md:h-5 max-md:w-5" /></button>
         </div>
     </div>
 );

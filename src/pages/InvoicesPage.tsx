@@ -268,25 +268,25 @@ export const InvoicesPage: React.FC = () => {
     {
       header: '',
       cell: (row) => (
-        <div className="flex gap-1">
+        <div className="flex gap-1 max-md:gap-2">
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={(e) => { e.stopPropagation(); setSelectedInvoice(row); }}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors cursor-pointer max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-brand-50 max-md:text-brand-700 dark:max-md:bg-brand-950/60 dark:max-md:text-brand-300"
             title="View invoice details"
           >
-            <Eye className="w-4 h-4" />
+            <Eye className="w-4 h-4 max-md:h-5 max-md:w-5" />
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={(e) => { e.stopPropagation(); handleDownloadPdf(row); }}
             disabled={downloading === row.id}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer disabled:opacity-50"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer disabled:opacity-50 max-md:inline-flex max-md:h-10 max-md:w-10 max-md:items-center max-md:justify-center max-md:shrink-0 max-md:rounded-xl max-md:bg-emerald-50 max-md:text-emerald-700 dark:max-md:bg-emerald-950/60 dark:max-md:text-emerald-300"
             title="Download PDF"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 max-md:h-5 max-md:w-5" />
           </motion.button>
         </div>
       ),
@@ -663,7 +663,7 @@ export const InvoicesPage: React.FC = () => {
                 disabled={downloading === selectedInvoice.id}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-md shadow-brand-500/20 cursor-pointer disabled:opacity-50"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 max-md:h-5 max-md:w-5" />
                 <span>{downloading === selectedInvoice.id ? 'Generating PDF...' : 'Download PDF'}</span>
               </motion.button>
             </div>

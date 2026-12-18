@@ -652,7 +652,36 @@ export const POSPage: React.FC = () => {
               </div>
             ) : (
               <div className="glass-panel rounded-2xl overflow-hidden">
-                <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
+                {/* Mobile receipt cards keep the view action visible without horizontal panning. */}
+                <div className="md:hidden divide-y divide-slate-200/50 dark:divide-white/5">
+                  {filteredHistoryOrders.map((order) => (
+                    <article key={order.id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="font-mono font-bold text-slate-900 dark:text-slate-100">{order.orderNumber}</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">{order.createdAt}</p>
+                        </div>
+                        <span className="font-extrabold text-slate-900 dark:text-slate-100">
+                          R{order.totalAmount.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">{order.customerName}</span>
+                        <span>{order.itemsCount} {order.itemsCount === 1 ? 'item' : 'items'}</span>
+                        {getPaymentBadge(order.paymentMethod)}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedReceipt(order)}
+                        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-50 px-4 py-2.5 text-xs font-bold text-brand-700 transition-colors hover:bg-brand-100 dark:bg-brand-950/60 dark:text-brand-300 cursor-pointer"
+                      >
+                        <Eye className="h-5 w-5" />
+                        <span>View Receipt</span>
+                      </button>
+                    </article>
+                  ))}
+                </div>
+                <div className="hidden md:block overflow-x-auto -webkit-overflow-scrolling-touch">
                   <table className="w-full text-left border-collapse min-w-[600px]">
                     <thead>
                       <tr className="border-b border-slate-200/50 dark:border-white/5 bg-slate-50/60 dark:bg-white/5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">

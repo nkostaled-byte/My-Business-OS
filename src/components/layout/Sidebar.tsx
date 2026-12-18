@@ -3,11 +3,12 @@ import { Link, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useData } from '../../context/DataContext';
 import { useFocusTrap } from '../../lib/useFocusTrap';
+import { promptInstall, subscribeInstallPrompt } from '../../lib/pwa';
 import { MY_BUSINESS_OS_ICON } from '../../constants';
 import {
   canAccessPage, getPageRequirement, getRequirementLabel, getEntitlementTier, PLAN_NAMES, type PageRequirement, } from '../../config/plans';
 import {
-  LayoutDashboard, ChartNoAxesCombined, ShoppingBag, Package, BriefcaseBusiness, CalendarDays, UsersRound, Boxes, UserRoundCog, Images, Image as ImageIcon, Star, FileText, ReceiptText, WalletCards, Settings2, CreditCard, Globe2, Lock, X, Target } from '../icons';
+  LayoutDashboard, ChartNoAxesCombined, ShoppingBag, Package, BriefcaseBusiness, CalendarDays, UsersRound, Boxes, UserRoundCog, Images, Image as ImageIcon, Star, FileText, ReceiptText, WalletCards, Settings2, CreditCard, Globe2, Lock, X, Target, Download } from '../icons';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -43,11 +44,14 @@ export const navItems = [
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, role }) => {
   const { businessName, businessLogo, plan, planTier, hostingPlan, hostingPlanName } = useData();
   const [upgradeRequired, setUpgradeRequired] = useState<PageRequirement | null>(null);
+  const [canInstall, setCanInstall] = useState(false);
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
   );
   const asideRef = useRef<HTMLElement>(null);
   const upgradeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => subscribeInstallPrompt(setCanInstall), []);
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
@@ -215,6 +219,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
 
         {/* Bottom Upgrade Button */}
         <div className="p-3 border-t border-slate-100 dark:border-slate-800">
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => {
+                void promptInstall();
+                onCloseMobile();
+              }}
+              className="lg:hidden mb-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-200 bg-brand-50 py-2.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100 active:scale-[0.98] cursor-pointer dark:border-brand-500/30 dark:bg-brand-950/40 dark:text-brand-300"
+            >
+              <Download className="w-4 h-4" />
+              <span>Install app</span>
+            </button>
+          )}
           <div className="mb-2 flex items-center justify-between px-1">
             <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
               Current plan
