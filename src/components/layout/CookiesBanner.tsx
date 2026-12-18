@@ -45,7 +45,7 @@ export const CookiesBanner: React.FC = () => {
           <button
             type="button"
             onClick={handleAccept}
-            className="min-h-11 flex-1 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 transition-colors cursor-pointer"
+            className="min-h-11 flex-1 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-600 transition-colors cursor-pointer"
           >
             Accept All
           </button>

@@ -504,7 +504,7 @@ export const POSPage: React.FC = () => {
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setIsCheckoutOpen(true)}
-                    className="w-full py-3 mt-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
+                    className="w-full py-3 mt-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-md shadow-brand-500/20 cursor-pointer"
                   >
                     Proceed to Payment
                   </motion.button>
@@ -826,7 +826,7 @@ export const POSPage: React.FC = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={handleCompleteSale}
-                    className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-md shadow-brand-500/20 cursor-pointer"
                   >
                     Complete Sale
                   </motion.button>

@@ -145,7 +145,7 @@ export const LoginPage: React.FC = () => {
                 className="w-full h-full object-contain"
               />
             </div>
-            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+            <h2 className="font-display text-3xl font-medium text-slate-900 dark:text-slate-100 tracking-[-0.02em] leading-[1.05]">
               {isClaimMode ? 'Claim Your Account' : 'Welcome to My Business OS'}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -252,7 +252,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isLoading ? (
                     <>
@@ -328,7 +328,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
               >
                 {isLoading ? (
                   <>

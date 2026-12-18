@@ -226,7 +226,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
           <NavLink
             to="/app/billing"
             onClick={onCloseMobile}
-            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-lg shadow-sm shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+            className="block w-full py-2.5 text-center text-xs font-semibold text-white bg-brand-700 hover:bg-brand-600 rounded-lg shadow-sm shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
           >
             Upgrade Now
           </NavLink>
@@ -282,7 +282,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, rol
                   <Link
                     to="/app/billing"
                     onClick={() => setUpgradeRequired(null)}
-                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+                    className="inline-block px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-700 hover:bg-brand-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
                   >
                     View Plans &amp; Upgrade
                   </Link>

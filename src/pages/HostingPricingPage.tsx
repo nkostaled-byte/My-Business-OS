@@ -176,7 +176,7 @@ export const HostingPricingPage: React.FC = () => {
                   onClick={() => handleCheckout(plan)}
                   className={`w-full min-h-11 py-3 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                     plan.isPopular
-                      ? 'text-white bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500'
+                      ? 'text-white bg-brand-700 hover:bg-brand-600'
                       : 'text-brand-700 dark:text-brand-300 border-2 border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-950/40'
                   }`}
                 >

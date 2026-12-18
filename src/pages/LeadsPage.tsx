@@ -124,7 +124,7 @@ export const LeadsPage: React.FC = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => { setAuditInitialUrl(''); setAuditOpen(true); }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-700 hover:bg-brand-600 cursor-pointer"
           >
             <SearchCheck className="w-4 h-4" /> New Audit
           </motion.button>

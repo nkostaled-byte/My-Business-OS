@@ -48,7 +48,7 @@ export const UpgradeRequired: React.FC<UpgradeRequiredProps> = ({
         </p>
         <Link
           to="/app/billing"
-          className="mt-6 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+          className="mt-6 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white bg-brand-700 hover:bg-brand-600 shadow-md shadow-brand-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
         >
           View Plans &amp; Upgrade
         </Link>

@@ -3,7 +3,6 @@ import { Outlet } from 'react-router-dom';
 import { PublicHeader } from './PublicHeader';
 import { PublicFooter } from './PublicFooter';
 import { CookiesBanner } from './CookiesBanner';
-import { AppBackdrop } from '../common/AppBackdrop';
 
 export const PublicLayout: React.FC = () => {
   return (
@@ -14,7 +13,7 @@ export const PublicLayout: React.FC = () => {
       >
         Skip to content
       </a>
-      <AppBackdrop />
+      <div aria-hidden="true" className="public-grain pointer-events-none fixed inset-0 z-[45]" />
       <div className="relative z-10">
         <PublicHeader />
         <main id="public-main" tabIndex={-1}>

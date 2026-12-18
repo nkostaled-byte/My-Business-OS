@@ -92,7 +92,7 @@ export const MarketingPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="mx-auto max-w-5xl font-hero text-[40px] font-normal leading-[0.92] tracking-[-0.03em] text-[#15110e] dark:text-slate-100 sm:text-[68px] lg:text-[104px]">
+            <h1 className="mx-auto max-w-5xl font-display text-[40px] font-normal leading-[0.92] tracking-[-0.03em] text-[#15110e] dark:text-slate-100 sm:text-[68px] lg:text-[104px]">
               Your entire business.
               <span className="block">One workspace.</span>
             </h1>
@@ -447,7 +447,7 @@ export const MarketingPage: React.FC = () => {
               </div>
 
               <div className="relative mt-4 w-full max-w-[280px] sm:absolute sm:bottom-5 sm:right-5 sm:mt-0 sm:w-[250px] sm:max-w-none lg:w-[272px]">
-                <div className="rounded-[24px] bg-gradient-to-br from-brand-600 to-brand-500 p-5 text-white shadow-[0_24px_50px_-24px_rgba(234,88,12,0.8)]">
+                <div className="rounded-[24px] bg-brand-700 p-5 text-white shadow-[0_24px_50px_-24px_rgba(234,88,12,0.8)]">
                   <p className="font-display text-[38px] leading-none">One record.</p>
                   <p className="mt-2 text-xs leading-relaxed text-white/90">
                     Bookings, orders, stock and invoices stay in step, so nobody re-enters the same job.
@@ -567,7 +567,7 @@ export const MarketingPage: React.FC = () => {
                       </span>
                       <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">R300</span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-[11px] font-bold text-white shadow-[0_10px_20px_-12px_rgba(234,88,12,0.8)]">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-4 py-2 text-[11px] font-bold text-white shadow-[0_10px_20px_-12px_rgba(234,88,12,0.8)]">
                       Charge R300
                     </span>
                   </div>
@@ -697,7 +697,7 @@ export const MarketingPage: React.FC = () => {
                 <div className="shrink-0 lg:text-right">
                   <NavLink
                     to="/login"
-                    className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-5 py-3 text-sm font-bold text-white shadow-[0_16px_32px_-16px_rgba(234,88,12,0.7)] transition-[filter,transform] hover:brightness-105 active:scale-[0.98]"
+                    className="inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-[0_16px_32px_-16px_rgba(194,65,12,0.55)] transition-[background-color,transform] active:scale-[0.98]"
                   >
                     Generate Image
                   </NavLink>
@@ -734,7 +734,7 @@ export const MarketingPage: React.FC = () => {
                   key={plan.id}
                   className={`relative flex flex-col rounded-[28px] p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 ${
                     featured
-                      ? 'border border-brand-500 bg-gradient-to-b from-brand-600 to-brand-700 text-white shadow-[0_32px_66px_-30px_rgba(194,65,12,0.7)]'
+                      ? 'border border-brand-600 bg-gradient-to-b from-brand-700 to-brand-800 text-white shadow-[0_32px_66px_-30px_rgba(154,52,18,0.65)]'
                       : 'border border-brand-900/10 bg-white/80 text-slate-900 shadow-[0_20px_44px_-34px_rgba(68,38,12,0.4)] backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
                   }`}
                 >
@@ -807,7 +807,7 @@ export const MarketingPage: React.FC = () => {
       <section className="bg-canvas pb-20 sm:pb-24 lg:pb-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-brand-600 via-brand-600 to-brand-700 px-6 py-14 text-center text-white shadow-[0_36px_80px_-40px_rgba(194,65,12,0.75)] sm:px-12 sm:py-20">
+            <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-brand-700 via-brand-700 to-brand-800 px-6 py-14 text-center text-white shadow-[0_36px_80px_-40px_rgba(194,65,12,0.75)] sm:px-12 sm:py-20">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full border-[36px] border-white/10"

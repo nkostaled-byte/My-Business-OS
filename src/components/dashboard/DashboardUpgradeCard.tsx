@@ -23,7 +23,7 @@ export const DashboardUpgradeCard: React.FC = () => {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 text-white p-6 sm:p-8 shadow-panel relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10"
+        className="rounded-xl bg-gradient-to-br from-brand-700 to-brand-600 text-white p-6 sm:p-8 shadow-panel relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10"
       >
         <div className="absolute -right-10 -bottom-10 w-60 h-60 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 

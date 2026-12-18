@@ -47,7 +47,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           boxShadow: '0 2px 4px rgba(15,23,42,0.05), 0 14px 32px -8px rgba(15,23,42,0.25)',
         }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
+        className="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-700 to-brand-600 p-4 sm:p-6 text-white shadow-panel flex flex-col justify-between h-28 sm:h-38"
       >
         {/* Background decorative sparkline pattern */}
         <div className="absolute right-4 bottom-2 opacity-20 pointer-events-none">

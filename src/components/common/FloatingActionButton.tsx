@@ -105,7 +105,7 @@ export const FloatingActionButton: React.FC = () => {
         className={`relative z-40 w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-500/30 cursor-pointer transition-colors ${
           isOpen
             ? 'bg-slate-800 dark:bg-slate-700'
-            : 'bg-brand-600 hover:bg-brand-500'
+            : 'bg-brand-700 hover:bg-brand-600'
         }`}
         title="Quick Actions"
         aria-label="Quick actions"

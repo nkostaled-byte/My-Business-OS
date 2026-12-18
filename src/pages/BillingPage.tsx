@@ -409,7 +409,7 @@ export const BillingPage: React.FC = () => {
                       onClick={() => handleCheckout(plan, 'hosting')}
                       className={`w-full py-3 rounded-xl text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
-                          ? 'text-white bg-brand-600 hover:bg-brand-500'
+                          ? 'text-white bg-brand-700 hover:bg-brand-600'
                           : 'text-brand-600 dark:text-brand-400 border-2 border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-950/40'
                       }`}
                     >

@@ -155,7 +155,7 @@ export const LeadForm: React.FC<Props> = ({ isOpen, onClose, onSaved, audit, web
             whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 disabled:opacity-60 cursor-pointer"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brand-700 hover:bg-brand-600 disabled:opacity-60 cursor-pointer"
           >
             {saving ? 'Saving...' : 'Create Lead'}
           </motion.button>

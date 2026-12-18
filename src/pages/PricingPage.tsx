@@ -201,7 +201,7 @@ export const PricingPage: React.FC = () => {
                       onClick={() => handleCheckout(plan)}
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
-                          ? 'text-white bg-brand-600 hover:bg-brand-500 shadow-brand-500/20'
+                          ? 'text-white bg-brand-700 hover:bg-brand-600 shadow-brand-500/20'
                           : 'text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
                       }`}
                     >
@@ -216,16 +216,16 @@ export const PricingPage: React.FC = () => {
 
         {/* Feature Highlights Grid Under Prices */}
         <div className="pt-8 max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="glass-panel rounded-3xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-brand-900/10 dark:bg-white/10">
             {[...sideFeaturesLeft, ...sideFeaturesRight].map((feat, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="glass-panel p-6 rounded-3xl"
+                className="bg-[#fdfbf7] dark:bg-[#12100d] p-6 sm:p-7"
               >
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">{feat.title}</h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {feat.desc}
@@ -360,7 +360,7 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Final CTA Banner */}
-        <div className="rounded-3xl bg-brand-600 text-white p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl bg-brand-700 text-white p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
           <div className="relative z-10 max-w-2xl mx-auto space-y-4">
             <h2 className="font-display text-[34px] sm:text-5xl font-normal tracking-[-0.02em] leading-none">
               Ready to grow your business?

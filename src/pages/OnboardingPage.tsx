@@ -257,7 +257,7 @@ export const OnboardingPage: React.FC = () => {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="text-center mb-8">
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                <h1 className="font-display text-4xl sm:text-5xl font-normal text-slate-900 dark:text-slate-100 tracking-[-0.02em] leading-[0.98]">
                   Welcome to My Business OS
                 </h1>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
@@ -366,7 +366,7 @@ export const OnboardingPage: React.FC = () => {
                 <span>Back</span>
               </button>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight mb-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-medium text-slate-900 dark:text-slate-100 tracking-[-0.02em] leading-tight mb-1">
                 Create Your Business
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
@@ -567,7 +567,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -609,7 +609,7 @@ export const OnboardingPage: React.FC = () => {
                   <KeyRound className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                  <h2 className="font-display text-2xl font-medium text-slate-900 dark:text-slate-100 tracking-[-0.02em] leading-tight">
                     Claim Your Business
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -668,7 +668,7 @@ export const OnboardingPage: React.FC = () => {
                     whileTap={{ scale: 0.99 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-700 hover:bg-brand-600 shadow-lg shadow-brand-500/20 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>

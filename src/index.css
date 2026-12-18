@@ -2,16 +2,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Amsterdam Serif (hero only). Commercial Blaze Type family: use a locally
-   installed copy for previews; add the licensed WOFF2 URL when available. */
-@font-face {
-  font-family: "Amsterdam Serif";
-  src: local("Amsterdam Serif"), local("AmsterdamSerif-Regular");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 /* Self-hosted brand fonts (sourced via Arcotype: Libre Franklin + Newsreader). */
 @font-face {
   font-family: "Libre Franklin";
@@ -109,9 +99,6 @@
 @theme {
   --font-sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  /* Hero-only face. Amsterdam Serif is a licensed Blaze Type family; local
-     installs are picked up here, with Newsreader as the web fallback. */
-  --font-hero: "Amsterdam Serif", "Newsreader", Georgia, "Times New Roman", serif;
 
   /* Brand orange scale (single source of truth) */
   --color-brand-50: #fff0e5;
@@ -172,7 +159,7 @@
    ───────────────────────────────────────────────────────────── */
 
 @utility glass-panel {
-  background-color: rgb(255 255 255 / 0.68);
+  background-color: rgb(255 251 244 / 0.76);
   border: 1px solid rgb(255 255 255 / 0.74);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
@@ -191,7 +178,7 @@
 }
 
 @utility glass-nav {
-  background-color: rgb(255 255 255 / 0.62);
+  background-color: rgb(255 250 242 / 0.72);
   border: 1px solid rgb(255 255 255 / 0.7);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
@@ -204,7 +191,7 @@
 }
 
 @utility glass-strong {
-  background-color: rgb(255 255 255 / 0.86);
+  background-color: rgb(255 251 245 / 0.9);
   border: 1px solid rgb(255 255 255 / 0.86);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   backdrop-filter: blur(24px) saturate(160%);
@@ -217,7 +204,7 @@
 }
 
 @utility glass-subtle {
-  background-color: rgb(255 255 255 / 0.42);
+  background-color: rgb(255 250 243 / 0.52);
   border: 1px solid rgb(255 255 255 / 0.55);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
@@ -225,6 +212,19 @@
 .dark .glass-subtle {
   background-color: rgb(255 255 255 / 0.04);
   border-color: rgb(255 255 255 / 0.07);
+}
+
+/* Static paper grain for public pages: keeps the editorial surface tactile
+   without animated blobs or extra paint work. Overlay sits below the header. */
+.public-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+  opacity: 0.055;
+}
+.dark .public-grain {
+  mix-blend-mode: screen;
+  opacity: 0.05;
 }
 
 /* Animated gradient backdrop blobs */

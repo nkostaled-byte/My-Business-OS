@@ -142,7 +142,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                       disabled={loadingPlanId !== null}
                       className={`w-full py-2.5 rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
                         plan.isPopular
-                          ? 'text-white bg-brand-600 hover:bg-brand-500 shadow-brand-500/20'
+                          ? 'text-white bg-brand-700 hover:bg-brand-600 shadow-brand-500/20'
                           : 'text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >

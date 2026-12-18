@@ -28,7 +28,7 @@ export const ResourcesPage: React.FC = () => {
         </p>
         <NavLink
           to="/contact"
-          className="inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-xs font-bold text-white shadow-md transition-colors hover:bg-brand-500"
+          className="inline-flex items-center rounded-xl bg-brand-700 px-5 py-3 text-xs font-bold text-white shadow-md transition-colors hover:bg-brand-600"
         >
           Talk to us
         </NavLink>

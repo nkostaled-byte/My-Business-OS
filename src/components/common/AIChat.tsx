@@ -196,7 +196,7 @@ export const AIChat: React.FC = () => {
               className={`flex-1 px-3 py-1.5 rounded-lg text-[11px] font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 ${
                 action.destructive
                   ? 'bg-rose-600 hover:bg-rose-500'
-                  : 'bg-brand-600 hover:bg-brand-500'
+                  : 'bg-brand-700 hover:bg-brand-600'
               }`}
             >
               {isBooking ? 'Confirm booking' : 'Confirm'}
@@ -422,7 +422,7 @@ export const AIChat: React.FC = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     disabled={!input.trim() || isProcessing}
-                    className="w-8 h-8 rounded-lg bg-brand-600 hover:bg-brand-500 text-white flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
+                    className="w-8 h-8 rounded-lg bg-brand-700 hover:bg-brand-600 text-white flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-30 disabled:cursor-default transition-colors"
                     aria-label="Send message"
                   >
                     <Send className="w-3.5 h-3.5" />

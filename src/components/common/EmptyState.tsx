@@ -45,7 +45,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={onAction}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-700 hover:bg-brand-600 transition-[color,background-color,border-color,box-shadow,transform,opacity] cursor-pointer"
         >
           {actionLabel}
         </motion.button>

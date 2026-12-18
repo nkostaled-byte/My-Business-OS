@@ -20,6 +20,7 @@ export const CompanyPage: React.FC = () => {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="glass-panel p-8 rounded-3xl"
         >
+          <div className="mb-5 h-px w-10 bg-brand-600/70" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Security & Reliability</h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Encrypted data storage and managed cloud infrastructure.
@@ -32,6 +33,7 @@ export const CompanyPage: React.FC = () => {
           transition={{ duration: 0.25, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           className="glass-panel p-8 rounded-3xl"
         >
+          <div className="mb-5 h-px w-10 bg-brand-600/70" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Customer First</h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Customer support for onboarding, training and setup questions.
@@ -44,6 +46,7 @@ export const CompanyPage: React.FC = () => {
           transition={{ duration: 0.25, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="glass-panel p-8 rounded-3xl"
         >
+          <div className="mb-5 h-px w-10 bg-brand-600/70" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Constant Innovation</h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Regular feature updates driven by user feedback and business requirements.

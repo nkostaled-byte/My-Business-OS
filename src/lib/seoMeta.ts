@@ -9,7 +9,7 @@
 export const SITE_URL = 'https://dashboard.mygrafixmedia.com';
 export const SITE_NAME = 'My Business OS';
 export const OG_IMAGE = `${SITE_URL}/brand/social/my-business-os-og.png`;
-export const OG_IMAGE_ALT = 'My Business OS — One System. Every Business Function.';
+export const OG_IMAGE_ALT = 'My Business OS — One workspace. Every business function.';
 export const INDEXABLE_ROBOTS =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
@@ -32,13 +32,13 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title: 'Bookings, POS, Orders & Inventory Software | My Business OS',
+    title: 'Your entire business. One workspace. | My Business OS',
     description:
-      'My Business OS brings bookings, point of sale, orders, inventory, invoicing, customers and analytics into one platform for growing South African businesses.',
+      'Manage bookings, customers, products, orders and business performance from one connected platform. My Business OS for South African service and product businesses.',
     priority: 1.0,
     changefreq: 'weekly',
     staticContent: {
-      heading: 'Run bookings, POS, orders and inventory in one business OS',
+      heading: 'Your entire business. One workspace.',
       paragraphs: [
         'My Business OS is a business management platform for service and product businesses. It replaces disconnected booking, point-of-sale, order, inventory, invoicing and customer tools with one workspace.',
         'Use it to take bookings, sell in person, manage online orders, track stock, invoice clients and see revenue analytics. Plans start free, with Starter, Business and Professional tiers for growing teams.',

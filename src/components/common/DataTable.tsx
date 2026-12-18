@@ -96,7 +96,7 @@ export function DataTable<T extends { id: string }>({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onAddClick}
-              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20 cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-brand-700 hover:bg-brand-600 shadow-md shadow-brand-500/20 cursor-pointer"
             >
               <span aria-hidden="true">+</span>
               <span>{addButtonLabel}</span>

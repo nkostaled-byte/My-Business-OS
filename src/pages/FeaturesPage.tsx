@@ -16,7 +16,7 @@ export const FeaturesPage: React.FC = () => {
           <em className="italic text-brand-600 dark:text-brand-400">in one workspace.</em>
         </h1>
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          A single unified platform replacing 5+ separate software subscriptions with automated efficiency.
+          One connected platform for bookings, point of sale, orders, inventory, invoicing and customer records.
         </p>
       </div>
 
@@ -30,6 +30,12 @@ export const FeaturesPage: React.FC = () => {
             transition={{ delay: idx * 0.1 }}
             className="glass-panel p-8 rounded-3xl hover:border-brand-400/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
           >
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-px flex-1 bg-brand-900/10 dark:bg-white/10" />
+              <span className="text-[11px] font-bold tracking-[0.18em] text-brand-600 dark:text-brand-400">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+            </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
               {feat.title}
             </h3>
@@ -41,7 +47,7 @@ export const FeaturesPage: React.FC = () => {
       </div>
 
       {/* CTA */}
-      <div className="rounded-3xl bg-brand-600 text-white p-10 text-center space-y-6 shadow-xl">
+      <div className="rounded-3xl bg-brand-700 text-white p-10 text-center space-y-6 shadow-xl">
         <h2 className="font-display text-4xl sm:text-5xl font-normal leading-none tracking-[-0.02em]">Ready to explore My Business OS?</h2>
         <p className="text-brand-100 max-w-xl mx-auto">
           Pick a plan that fits your business and start running today. No hidden fees.
